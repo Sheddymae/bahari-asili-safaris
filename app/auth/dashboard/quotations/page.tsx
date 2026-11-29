@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Download, Mail, RefreshCw, Search, X } from 'lucide-react';
 import AdminShell from '@/components/admin/AdminShell';
 
@@ -45,9 +45,9 @@ export default function QuotationsPage() {
   const [busy, setBusy] = useState('');
   const [toast, setToast] = useState('');
 
-  function notify(s: string) { setToast(s); setTimeout(() => setToast(''), 3500); }
+  const notify = useCallback((s: string) => { setToast(s); setTimeout(() => setToast(''), 3500); }, []);
 
-  async function load() {
+  const load = useCallback(async () => {
     setLoading(true);
     try {
       const params = new URLSearchParams();
@@ -61,9 +61,9 @@ export default function QuotationsPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [search, status, notify]);
 
-  useEffect(() => { load(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [search, status]);
+  useEffect(() => { void load(); }, [load]);
 
   const filtered = useMemo(() => quotations, [quotations]);
 

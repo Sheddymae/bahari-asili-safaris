@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
 import { Clock3, MapPin, Pencil, Plus, Save, Search, Star, Trash2, X } from 'lucide-react';
 import AdminShell from '@/components/admin/AdminShell';
 import MediaPicker from '@/components/admin/MediaPicker';
@@ -22,13 +23,13 @@ export default function PackagesPage() {
   const [message, setMessage] = useState('');
   const [openDay, setOpenDay] = useState(0);
 
-  async function load() {
+  const load = useCallback(async () => {
     const r = await fetch(`/api/admin/programs?locale=${locale}`, { cache: 'no-store' });
     const d = await r.json();
     if (d.success) setPrograms([...(d.programs || []), ...(d.custom || [])]);
     else setMessage(d.error || 'Unable to load programs.');
-  }
-  useEffect(() => { load(); }, [locale]);
+  }, [locale]);
+  useEffect(() => { void load(); }, [load]);
   const visible = useMemo(() => programs.filter(s => `${s.name} ${s.tagline} ${(s.parks || []).join(' ')}`.toLowerCase().includes(q.toLowerCase())), [programs, q]);
   const update = (key: keyof Form, value: any) => setSelected(p => p ? { ...p, [key]: value } : p);
 
@@ -58,7 +59,7 @@ export default function PackagesPage() {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between"><div><p className="text-xs font-bold uppercase tracking-[.16em] text-cyan-700">Product management</p><h2 className="text-2xl font-bold">Safari Programs</h2><p className="text-sm text-slate-500">Manage safari details, images and day-by-day itineraries.</p></div><div className="flex gap-2"><select value={locale} onChange={e => setLocale(e.target.value)} className="rounded-xl border bg-white px-3 py-2.5 text-sm"><option value="en">English</option><option value="it">Italiano</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="ar">العربية</option><option value="zh">中文</option><option value="sw">Kiswahili</option></select><button onClick={() => setSelected(blank())} className="rounded-xl bg-cyan-700 px-4 py-2.5 text-sm font-semibold text-white"><Plus className="mr-2 inline h-4 w-4" />New safari</button></div></div>
       <div className="flex gap-3"><div className="relative flex-1"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Search safari programs..." className="w-full rounded-xl border bg-white py-3 pl-9 pr-3 text-sm" /></div>{message && <div className="rounded-xl bg-slate-900 px-4 py-3 text-xs text-white">{message}</div>}</div>
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{visible.map(s => <button key={s.id} onClick={() => { setSelected({ ...s, itinerary: [...(s.itinerary || [])] }); setOpenDay(0); }} className="rounded-2xl border bg-white p-5 text-left shadow-sm hover:shadow-md"><div className="flex gap-3"><div className="h-20 w-28 shrink-0 overflow-hidden rounded-lg bg-slate-100">{s.image ? <img src={s.image} alt="" className="h-full w-full object-cover" /> : null}</div><div className="min-w-0"><h3 className="font-bold">{s.name}</h3><p className="mt-1 text-xs text-slate-500">{s.tagline}</p><p className="mt-3 text-xs text-slate-500"><Clock3 className="mr-1 inline h-3 w-3" />{s.days}D/{s.nights}N · <MapPin className="mr-1 inline h-3 w-3" />{s.parks.join(', ')}</p></div></div><div className="mt-4 border-t pt-3 text-xs text-cyan-700"><Pencil className="mr-1 inline h-3.5 w-3.5" />Edit program & itinerary</div></button>)}</div>
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{visible.map(s => <button key={s.id} onClick={() => { setSelected({ ...s, itinerary: [...(s.itinerary || [])] }); setOpenDay(0); }} className="rounded-2xl border bg-white p-5 text-left shadow-sm hover:shadow-md"><div className="flex gap-3"><div className="h-20 w-28 shrink-0 overflow-hidden rounded-lg bg-slate-100">{s.image ? <Image src={s.image} alt="" width={112} height={80} unoptimized className="h-full w-full object-cover" /> : null}</div><div className="min-w-0"><h3 className="font-bold">{s.name}</h3><p className="mt-1 text-xs text-slate-500">{s.tagline}</p><p className="mt-3 text-xs text-slate-500"><Clock3 className="mr-1 inline h-3 w-3" />{s.days}D/{s.nights}N · <MapPin className="mr-1 inline h-3 w-3" />{s.parks.join(', ')}</p></div></div><div className="mt-4 border-t pt-3 text-xs text-cyan-700"><Pencil className="mr-1 inline h-3.5 w-3.5" />Edit program & itinerary</div></button>)}</div>
       {!visible.length && <div className="rounded-2xl border bg-white p-12 text-center text-sm text-slate-500">No safari programs found.</div>}
     </div>
     {selected && <div className="fixed inset-0 z-[70] bg-slate-950/50 p-3 sm:p-6"><div className="mx-auto flex h-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"><div className="flex items-center justify-between border-b p-5"><div><p className="text-xs uppercase tracking-wider text-cyan-700">{locale} safari editor</p><h3 className="text-xl font-bold">{selected.name}</h3></div><button onClick={() => setSelected(null)}><X /></button></div><div className="flex-1 overflow-y-auto p-5"><div className="grid gap-4 md:grid-cols-2">

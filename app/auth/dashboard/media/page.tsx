@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Image from 'next/image';
 import { Check, Copy, Image as ImageIcon, Search, Trash2, Upload, X } from 'lucide-react';
 import AdminShell from '@/components/admin/AdminShell';
 import { useAdminData } from '@/components/admin/useAdminData';
@@ -35,17 +36,20 @@ export default function MediaPage() {
   const [message, setMessage] = useState('');
   const [copied, setCopied] = useState<string | null>(null);
 
-  const load = async () => {
+  const searchTerm = useRef(q);
+  useEffect(() => { searchTerm.current = q; }, [q]);
+
+  const load = useCallback(async () => {
     const params = new URLSearchParams();
     if (category !== 'all') params.set('category', category);
-    if (q.trim()) params.set('q', q.trim());
+    if (searchTerm.current.trim()) params.set('q', searchTerm.current.trim());
     const response = await fetch(`/api/admin/media?${params}`, { cache: 'no-store' });
     const data = await response.json();
     if (data.success) setItems(data.items || []);
     else setMessage(data.error || 'Unable to load media.');
-  };
+  }, [category]);
 
-  useEffect(() => { load(); }, [category]);
+  useEffect(() => { void load(); }, [load]);
 
   const visible = useMemo(() => {
     if (!q.trim()) return items;
@@ -108,7 +112,7 @@ export default function MediaPage() {
 
       {message && <div className="flex items-center justify-between rounded-xl bg-slate-900 px-4 py-3 text-xs text-white"><span>{message}</span><button onClick={() => setMessage('')} aria-label="Dismiss"><X className="h-4 w-4" /></button></div>}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{visible.map(item => <article key={item.id} className="overflow-hidden rounded-2xl border bg-white shadow-sm"><div className="aspect-[4/3] bg-slate-100"><img src={item.public_url} alt={item.alt_text || item.filename} className="h-full w-full object-cover" loading="lazy" /></div><div className="p-4"><div className="flex items-start justify-between gap-2"><div className="min-w-0"><p className="truncate text-sm font-semibold" title={item.filename}>{item.filename}</p><p className="mt-1 text-[11px] text-slate-400">{formatSize(item.size_bytes)} · {item.category}</p></div><ImageIcon className="h-4 w-4 shrink-0 text-slate-400" /></div><div className="mt-3 flex gap-2"><button onClick={() => copyUrl(item)} className="flex-1 rounded-lg border px-2.5 py-2 text-xs font-semibold hover:bg-slate-50">{copied === item.id ? <><Check className="mr-1 inline h-3.5 w-3.5" />Copied</> : <><Copy className="mr-1 inline h-3.5 w-3.5" />Copy URL</>}</button><button onClick={() => remove(item)} disabled={busy} className="rounded-lg border border-red-200 px-2.5 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-50" aria-label={`Delete ${item.filename}`}><Trash2 className="h-3.5 w-3.5" /></button></div></div></article>)}</div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{visible.map(item => <article key={item.id} className="overflow-hidden rounded-2xl border bg-white shadow-sm"><div className="aspect-[4/3] bg-slate-100"><Image src={item.public_url} alt={item.alt_text || item.filename} width={400} height={300} unoptimized className="h-full w-full object-cover" /></div><div className="p-4"><div className="flex items-start justify-between gap-2"><div className="min-w-0"><p className="truncate text-sm font-semibold" title={item.filename}>{item.filename}</p><p className="mt-1 text-[11px] text-slate-400">{formatSize(item.size_bytes)} · {item.category}</p></div><ImageIcon className="h-4 w-4 shrink-0 text-slate-400" /></div><div className="mt-3 flex gap-2"><button onClick={() => copyUrl(item)} className="flex-1 rounded-lg border px-2.5 py-2 text-xs font-semibold hover:bg-slate-50">{copied === item.id ? <><Check className="mr-1 inline h-3.5 w-3.5" />Copied</> : <><Copy className="mr-1 inline h-3.5 w-3.5" />Copy URL</>}</button><button onClick={() => remove(item)} disabled={busy} className="rounded-lg border border-red-200 px-2.5 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-50" aria-label={`Delete ${item.filename}`}><Trash2 className="h-3.5 w-3.5" /></button></div></div></article>)}</div>
       {!visible.length && <div className="rounded-2xl border bg-white p-14 text-center text-sm text-slate-500"><ImageIcon className="mx-auto mb-3 h-8 w-8 text-slate-300" />No media found. Upload your first production image.</div>}
     </div>
   </AdminShell>;

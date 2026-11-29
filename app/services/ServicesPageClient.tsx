@@ -1,6 +1,7 @@
 'use client';
 
 import { ArrowUpRight, Banknote, CarFront, Mail, MessageCircle, Plane, Smartphone, Compass } from 'lucide-react';
+import Image from 'next/image';
 import PageShell from '@/components/PageShell';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { serviceHubCopy } from '@/lib/service-hub-i18n';
@@ -73,7 +74,7 @@ export default function ServicesPageClient() {
                       </div>
                       {isEta && (
                         <a href="https://etakenya.go.ke/" target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center gap-2 rounded-xl border border-border bg-white px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-700" aria-label={copy.etaAria}>
-                          <img src="https://etakenya.go.ke/images/ke_coa.png" alt={copy.etaLogoAlt} width="40" height="40" loading="lazy" decoding="async" className="h-10 w-10 object-contain" />
+                          <Image src="https://etakenya.go.ke/images/ke_coa.png" alt={copy.etaLogoAlt} width={40} height={40} unoptimized className="h-10 w-10 object-contain" />
                           <span className="max-w-24 font-inter text-[11px] font-semibold leading-tight text-foreground">{copy.etaBadge}</span>
                         </a>
                       )}

@@ -63,13 +63,12 @@ export default function Footer() {
               className="inline-flex min-h-16 items-center gap-3 rounded-xl border border-white/10 bg-white px-4 py-3 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-safari-400"
               aria-label="Visit the Tourism Regulatory Authority website"
             >
-              <img
+              <Image
                 src="https://tourkenya.go.ke/wp-content/uploads/2024/06/tra-1.jpg"
                 alt="Tourism Regulatory Authority (TRA) logo"
-                width="76"
-                height="58"
-                loading="lazy"
-                decoding="async"
+                width={76}
+                height={58}
+                unoptimized
                 className="h-12 w-[76px] object-contain"
               />
               <span className="max-w-48 font-inter text-xs font-semibold text-slate-800">Tourism Regulatory Authority (TRA)</span>
@@ -81,13 +80,12 @@ export default function Footer() {
               className="inline-flex min-h-16 items-center gap-3 rounded-xl border border-white/10 bg-white px-4 py-3 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-safari-400"
               aria-label="Visit the official Kenya Electronic Travel Authorisation website"
             >
-              <img
+              <Image
                 src="https://etakenya.go.ke/images/ke_coa.png"
                 alt="Kenya coat of arms used on the official eTA portal"
-                width="48"
-                height="48"
-                loading="lazy"
-                decoding="async"
+                width={48}
+                height={48}
+                unoptimized
                 className="h-12 w-12 object-contain"
               />
               <span className="max-w-48 font-inter text-xs font-semibold text-slate-800">Kenya Electronic Travel Authorisation (eTA)</span>

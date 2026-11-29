@@ -73,14 +73,16 @@ export default function BookingOverlay({
 
   // Handle children count change
   useEffect(() => {
-    const newList = childrenList.slice(0, children);
-    while (newList.length < children) {
-      newList.push({
-        id: `child-${Date.now()}-${newList.length}`,
-        age: 5,
-      });
-    }
-    setChildrenList(newList);
+    setChildrenList(prev => {
+      const next = prev.slice(0, children);
+      while (next.length < children) {
+        next.push({
+          id: `child-${Date.now()}-${next.length}`,
+          age: 5,
+        });
+      }
+      return next.length === prev.length ? prev : next;
+    });
   }, [children]);
 
   // Close on Escape

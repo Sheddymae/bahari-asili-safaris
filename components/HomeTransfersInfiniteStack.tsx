@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
 import { ArrowRight, Car, CheckCircle2, Plane, MapPin } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -138,10 +139,12 @@ export default function HomeTransfersInfiniteStack({
                 <div className="absolute inset-0 bg-gradient-to-br from-white/65 via-white/25 to-ocean-700/10" />
                 <div className="relative grid h-full grid-rows-[40%_60%]">
                   <div className="relative overflow-hidden">
-                    <img
+                    <Image
                       src={card.image}
                       alt={card.title}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      fill
+                      sizes="(max-width: 640px) 92vw, 560px"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
                     <div className="absolute bottom-5 left-5 right-5 flex items-end justify-center gap-3 text-center">
