@@ -6,6 +6,7 @@ import PageShell from '@/components/PageShell';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { richTextToHtml } from '@/lib/rich-text';
 import { DEFAULT_LOCALE, isLocale, localizedPath } from '@/lib/i18n-routing';
+import type { Locale } from '@/lib/i18n';
 import { SITE_URL } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
@@ -61,7 +62,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       .filter((item: { locale: string; slug: string }) => isLocale(item.locale))
       .map((item: { locale: string; slug: string }) => [
         item.locale,
-        new URL(localizedPath(`/blog/${encodeURIComponent(item.slug)}`, item.locale), SITE_URL).toString(),
+        new URL(localizedPath(`/blog/${encodeURIComponent(item.slug)}`, item.locale as Locale), SITE_URL).toString(),
       ]),
   );
   if (languageAlternates.en) languageAlternates['x-default'] = languageAlternates.en;
