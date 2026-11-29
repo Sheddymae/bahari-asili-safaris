@@ -7,6 +7,7 @@ import { hubGuides, getHubGuide } from '@/lib/guides';
 import { safaris } from '@/lib/safari-catalogue';
 import { destinations } from '@/lib/destinations-data';
 import { SITE_URL } from '@/lib/site';
+import { safariRouteSlug } from '@/lib/safari-slugs';
 
 
 type PageProps = { params: Promise<{ slug: string }> };
