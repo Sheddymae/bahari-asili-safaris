@@ -630,3 +630,48 @@ const guideUiTranslations: Record<string, Record<string, string>> = {
 for (const [locale, entries] of Object.entries(guideUiTranslations)) {
   hardcodedUiTranslations[locale] = { ...(hardcodedUiTranslations[locale] || {}), ...entries };
 }
+
+// Noscript headings and shared guide-section labels that live outside the
+// main translation catalogue. Exact-match only; dynamic content is never rewritten.
+Object.assign(hardcodedUiTranslations, {
+  en: {
+    'Explore all safari itineraries': 'Explore all safari itineraries',
+    'Explore all day excursions': 'Explore all day excursions',
+    'Prepare: packing, health and travel insurance': 'Prepare: packing, health and travel insurance',
+  },
+  it: {
+    'Explore all safari itineraries': 'Esplora tutti gli itinerari safari',
+    'Explore all day excursions': 'Esplora tutte le escursioni giornaliere',
+    'Prepare: packing, health and travel insurance': 'Preparazione: bagaglio, salute e assicurazione di viaggio',
+  },
+  fr: {
+    'Explore all safari itineraries': "Découvrez tous les itinéraires safari",
+    'Explore all day excursions': "Découvrez toutes les excursions d'une journée",
+    'Prepare: packing, health and travel insurance': 'Préparer : bagages, santé et assurance voyage',
+  },
+  es: {
+    'Explore all safari itineraries': 'Explora todos los itinerarios de safari',
+    'Explore all day excursions': 'Explora todas las excursiones de un día',
+    'Prepare: packing, health and travel insurance': 'Preparación: equipaje, salud y seguro de viaje',
+  },
+  de: {
+    'Explore all safari itineraries': 'Alle Safari-Routen entdecken',
+    'Explore all day excursions': 'Alle Tagesausflüge entdecken',
+    'Prepare: packing, health and travel insurance': 'Vorbereitung: Packliste, Gesundheit und Reiseversicherung',
+  },
+  ar: {
+    'Explore all safari itineraries': 'استكشف جميع خطط السفاري',
+    'Explore all day excursions': 'استكشف جميع الرحلات اليومية',
+    'Prepare: packing, health and travel insurance': 'التحضير: الأمتعة والصحة والتأمين على السفر',
+  },
+  zh: {
+    'Explore all safari itineraries': '浏览所有 Safari 行程',
+    'Explore all day excursions': '浏览所有一日游',
+    'Prepare: packing, health and travel insurance': '出行准备：行李、健康与旅行保险',
+  },
+  sw: {
+    'Explore all safari itineraries': 'Gundua ratiba zote za safari',
+    'Explore all day excursions': 'Gundua matembezi yote ya siku',
+    'Prepare: packing, health and travel insurance': 'Maandalizi: mizigo, afya na bima ya safari',
+  },
+});

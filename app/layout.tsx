@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = isLocale(localeValue) ? localeValue : 'en';
   const pathname = requestHeaders.get('x-bahari-path') || '/';
   const canonical = new URL(localizedPath(pathname, locale), SITE_URL).toString();
-  const openGraphLocale: Record<string, string> = {
+  const openGraphLocale: Record<Locale, string> = {
     en: 'en_KE', it: 'it_IT', fr: 'fr_FR', es: 'es_ES',
     de: 'de_DE', ar: 'ar', zh: 'zh_CN', sw: 'sw_KE',
   };
@@ -39,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
     icons: { icon: [{ url: '/images/logo/icon-192.png', sizes: '192x192', type: 'image/png' }, { url: '/images/logo/icon-512.png', sizes: '512x512', type: 'image/png' }], apple: '/images/logo/apple-touch-icon.png' },
-    openGraph: { type: 'website', locale: openGraphLocale[locale] || 'en_KE', url: canonical, siteName: 'Bahari Asili Safaris', title: 'Bahari Asili Safaris | Kenya Safaris from Watamu', description: 'Private Kenya safaris, coastal experiences and transfers planned from Watamu with local support.', images: [{ url: '/images/logo/icon-512.png', width: 512, height: 512, alt: 'Bahari Asili Safaris' }] },
+    openGraph: { type: 'website', locale: openGraphLocale[locale], url: canonical, siteName: 'Bahari Asili Safaris', title: 'Bahari Asili Safaris | Kenya Safaris from Watamu', description: 'Private Kenya safaris, coastal experiences and transfers planned from Watamu with local support.', images: [{ url: '/images/logo/icon-512.png', width: 512, height: 512, alt: 'Bahari Asili Safaris' }] },
     twitter: { card: 'summary_large_image', title: 'Bahari Asili Safaris | Kenya Safaris from Watamu', description: 'Private Kenya safaris, coastal experiences and transfers planned from Watamu.', images: ['/images/logo/icon-512.png'] },
   };
 }

@@ -10,6 +10,9 @@ export interface SafariDetailTranslation {
   shareTitle: string;
   shareCopied: string;
   shareError: string;
+  whoItSuits: string;
+  faqs: string;
+  drivingDisclaimer: string;
 }
 
 export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> = {
@@ -23,6 +26,9 @@ export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> =
     shareTitle: 'Share itinerary',
     shareCopied: 'Safari link copied.',
     shareError: 'Could not share this safari link.',
+    whoItSuits: 'Who it suits',
+    faqs: 'FAQs',
+    drivingDisclaimer: 'Approximate daily driving hours have not yet been verified for this programme. Please confirm the driving schedule with our team before booking.',
   },
   it: {
     quoteTitle: 'Richiedi un preventivo gratuito',
@@ -34,6 +40,9 @@ export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> =
     shareTitle: 'Condividi itinerario',
     shareCopied: 'Link del safari copiato.',
     shareError: 'Impossibile condividere il link del safari.',
+    whoItSuits: 'A chi è adatto',
+    faqs: 'Domande frequenti',
+    drivingDisclaimer: 'I tempi di percorrenza giornalieri non sono ancora stati verificati per questo programma. Ti preghiamo di confermare gli orari di viaggio con il nostro team prima di prenotare.',
   },
   fr: {
     quoteTitle: 'Demander un devis gratuit',
@@ -45,6 +54,9 @@ export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> =
     shareTitle: 'Partager l’itinéraire',
     shareCopied: 'Lien du safari copié.',
     shareError: 'Impossible de partager ce lien de safari.',
+    whoItSuits: 'À qui s’adresse ce safari',
+    faqs: 'Questions fréquentes',
+    drivingDisclaimer: 'Les temps de trajet quotidiens n’ont pas encore été vérifiés pour ce programme. Merci de confirmer le programme de route avec notre équipe avant de réserver.',
   },
   es: {
     quoteTitle: 'Solicita un presupuesto gratuito',
@@ -56,6 +68,9 @@ export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> =
     shareTitle: 'Compartir itinerario',
     shareCopied: 'Enlace del safari copiado.',
     shareError: 'No se pudo compartir el enlace del safari.',
+    whoItSuits: 'Para quién es',
+    faqs: 'Preguntas frecuentes',
+    drivingDisclaimer: 'Los tiempos de viaje diarios aún no se han verificado para este programa. Confirma el itinerario de ruta con nuestro equipo antes de reservar.',
   },
   de: {
     quoteTitle: 'Kostenloses Angebot anfragen',
@@ -67,6 +82,9 @@ export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> =
     shareTitle: 'Reiseplan teilen',
     shareCopied: 'Safari-Link kopiert.',
     shareError: 'Der Safari-Link konnte nicht geteilt werden.',
+    whoItSuits: 'Für wen geeignet',
+    faqs: 'Häufige Fragen',
+    drivingDisclaimer: 'Die ungefähren täglichen Fahrzeiten für dieses Programm wurden noch nicht geprüft. Bitte bestätigen Sie den Fahrplan vor der Buchung mit unserem Team.',
   },
   ar: {
     quoteTitle: 'احصل على عرض مجاني',
@@ -78,6 +96,9 @@ export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> =
     shareTitle: 'مشاركة خط الرحلة',
     shareCopied: 'تم نسخ رابط الرحلة.',
     shareError: 'تعذرت مشاركة رابط الرحلة.',
+    whoItSuits: 'لمن تناسب هذه الرحلة',
+    faqs: 'الأسئلة الشائعة',
+    drivingDisclaimer: 'لم يتم التحقق بعد من أوقات القيادة اليومية التقريبية لهذا البرنامج. يرجى تأكيد جدول التنقل مع فريقنا قبل الحجز.',
   },
   zh: {
     quoteTitle: '获取免费报价',
@@ -89,6 +110,9 @@ export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> =
     shareTitle: '分享行程',
     shareCopied: '已复制 Safari 链接。',
     shareError: '无法分享此 Safari 链接。',
+    whoItSuits: '适合人群',
+    faqs: '常见问题',
+    drivingDisclaimer: '此行程的每日大致行车时间尚未核实。预订前请与我们的团队确认行车安排。',
   },
   sw: {
     quoteTitle: 'Pata Nukuu ya Bure',
@@ -100,5 +124,8 @@ export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> =
     shareTitle: 'Shiriki ratiba',
     shareCopied: 'Kiungo cha safari kimenakiliwa.',
     shareError: 'Imeshindikana kushiriki kiungo cha safari.',
+    whoItSuits: 'Inafaa kwa nani',
+    faqs: 'Maswali yanayoulizwa mara kwa mara',
+    drivingDisclaimer: 'Muda wa kuendesha gari kila siku kwa programu hii bado haujathibitishwa. Tafadhali thibitisha ratiba ya safari na timu yetu kabla ya kuweka nafasi.',
   },
 };

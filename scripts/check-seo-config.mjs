@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(path, 'utf8');
+// Schema assertions apply to emitted code, not to explanatory comments.
+const stripComments = (source) => source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');
 const site = read('lib/site.ts');
 const robots = read('app/robots.ts');
 const sitemap = read('app/sitemap.ts');
@@ -27,7 +29,7 @@ for (const route of ['/about', '/contact', '/faq', '/blog', '/destinations', '/t
 }
 assert.match(sitemap, /publicSafaris\.map/);
 assert.match(sitemap, /publicExcursions\.map/);
-assert.match(sitemap, /publishedBlogPosts\.map/);
+assert.match(sitemap, /\.\.\.publishedBlogPosts/);
 assert.match(sitemap, /publicSafariBlu\.map/);
 assert.match(sitemap, /safariRouteSlug/);
 assert.match(sitemap, /lastReviewedAt/);
@@ -47,7 +49,7 @@ assert.match(safariSlugs, /8-day-complete-kenya-safari/);
 assert.match(programMarkdownRoute, /findSafariByRouteSlug/);
 assert.match(programMarkdownRoute, /Response\.redirect/);
 assert.match(excursionsApi, /getPublicSafariBlu/);
-assert.doesNotMatch(programSchema, /AggregateRating|Offer/);
+assert.doesNotMatch(stripComments(programSchema), /AggregateRating|Offer/);
 assert.match(otaGenerator, /ota-excursion-listings\.md/);
 assert.match(tours, /<noscript>/);
 assert.match(tours, /safaris\.map/);

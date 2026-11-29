@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import Link from 'next/link';
 import ToursPageClient from './ToursPageClient';
 import { safaris, excursions } from '@/lib/safari-catalogue';
 import { safariRouteSlug } from '@/lib/safari-slugs';
+import { isLocale } from '@/lib/i18n-routing';
+import { hardcodedUiTranslations } from '@/lib/auto-translations';
 
 export const metadata: Metadata = {
   title: 'Kenya Safaris & Day Excursions — Tsavo, Amboseli, Masai Mara',
@@ -23,13 +26,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ToursPage() {
+export default async function ToursPage() {
+  const requestHeaders = await headers();
+  const localeValue = requestHeaders.get('x-bahari-locale') || 'en';
+  const locale = isLocale(localeValue) ? localeValue : 'en';
+  const ui = { ...hardcodedUiTranslations.en, ...hardcodedUiTranslations[locale] };
+
   return (
     <>
       <ToursPageClient />
       <noscript>
         <section aria-label="Safari and excursion itineraries" className="mx-auto max-w-7xl px-4 py-10">
-          <h2>Explore all safari itineraries</h2>
+          <h2>{ui['Explore all safari itineraries']}</h2>
           <ul>
             {safaris.map((safari) => (
               <li key={safari.id}>
@@ -39,7 +47,7 @@ export default function ToursPage() {
               </li>
             ))}
           </ul>
-          <h2>Explore all day excursions</h2>
+          <h2>{ui['Explore all day excursions']}</h2>
           <ul>
             {excursions.map((excursion) => (
               <li key={excursion.id}>
