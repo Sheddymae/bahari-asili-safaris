@@ -6,6 +6,7 @@ import { hubGuides } from '@/lib/guides';
 import { getPublicExcursions, getPublicSafariBlu } from '@/lib/public-content';
 import { SITE_URL } from '@/lib/site';
 import { DEFAULT_LOCALE, isLocale, localeAlternates, localizedPath } from '@/lib/i18n-routing';
+import type { Locale } from '@/lib/i18n';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { getPublicSafaris } from '@/lib/public-content';
 import { safariRouteSlug } from '@/lib/safari-slugs';
@@ -73,11 +74,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         const sameArticle = publishedBlogPosts.filter((candidate) => candidate.slug === post.slug && isLocale(candidate.locale));
         const languages = Object.fromEntries(sameArticle.map((candidate) => [
           candidate.locale,
-          new URL(localizedPath(`/blog/${encodeURIComponent(candidate.slug)}`, candidate.locale), SITE_URL).toString(),
+          new URL(localizedPath(`/blog/${encodeURIComponent(candidate.slug)}`, candidate.locale as Locale), SITE_URL).toString(),
         ]));
         if (languages[DEFAULT_LOCALE]) languages['x-default'] = languages[DEFAULT_LOCALE];
         return routeEntry(
-          localizedPath(`/blog/${encodeURIComponent(post.slug)}`, post.locale),
+          localizedPath(`/blog/${encodeURIComponent(post.slug)}`, post.locale as Locale),
           post.updated_at || undefined,
           languages,
         );
