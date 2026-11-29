@@ -1,12 +1,12 @@
 import './globals.css';
 import './responsive.css';
+import 'flag-icons/css/flag-icons.min.css';
 import type { Metadata } from 'next';
 import { cookies, headers } from 'next/headers';
 import { translations, type Locale } from '@/lib/i18n';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { Toaster } from '@/components/ui/toaster';
-import LanguageFloatingSelector from '@/components/LanguageFloatingSelector';
 import CookieConsent from '@/components/CookieConsent';
 import Analytics from '@/components/Analytics';
 import WhatsAppButton from '@/components/WhatsAppButton';
@@ -59,7 +59,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <LanguageProvider initialLocale={initialLocale}>
             <SessionGuard />
             {children}
-            <LanguageFloatingSelector />
             <WhatsAppButton />
             <CookieConsent />
           </LanguageProvider>
