@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { MapPin, Phone, Mail, MessageCircle } from 'lucide-react';
 import PageShell from '@/components/PageShell';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { PHONE_TEL, whatsappHref } from '@/lib/contact-info';
 
 const BookingModal = dynamic(() => import('@/components/BookingModal'), { ssr: false });
 
@@ -13,8 +14,6 @@ export default function ContactPageClient() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const openBooking = useCallback(() => setIsBookingOpen(true), []);
   const closeBooking = useCallback(() => setIsBookingOpen(false), []);
-
-  const whatsappNumber = t.footer.phone.replace(/[^\d+]/g, '');
 
   return (
     <PageShell>
@@ -43,7 +42,7 @@ export default function ContactPageClient() {
               <div className="w-11 h-11 mx-auto rounded-full bg-ocean-50 flex items-center justify-center mb-3">
                 <Phone className="w-5 h-5 text-ocean-700" />
               </div>
-              <a href={`tel:${t.footer.phone}`} className="font-inter text-sm text-foreground hover:text-ocean-700">
+              <a href={`tel:${PHONE_TEL}`} className="font-inter text-sm text-foreground hover:text-ocean-700">
                 {t.footer.phone}
               </a>
             </div>
@@ -56,7 +55,7 @@ export default function ContactPageClient() {
               </a>
             </div>
             <a
-              href={`https://wa.me/${whatsappNumber}`}
+              href={whatsappHref('Hello Bahari Asili Safaris, I would like to enquire about a safari.')}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-white rounded-[4px] p-6 border border-border shadow-none text-center hover:border-safari-300 transition-colors"

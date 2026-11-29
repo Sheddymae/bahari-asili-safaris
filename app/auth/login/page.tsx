@@ -3,6 +3,7 @@
 import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Anchor, Lock, User, Loader2 } from 'lucide-react';
+import { getSafeRedirect } from '@/lib/auth-config';
 
 function LoginForm() {
   const router = useRouter();
@@ -28,7 +29,7 @@ function LoginForm() {
         setLoading(false);
         return;
       }
-      const redirect = searchParams.get('redirect') || '/auth/dashboard';
+      const redirect = getSafeRedirect(searchParams.get('redirect'), '/auth/dashboard');
       router.push(redirect);
       router.refresh();
     } catch {

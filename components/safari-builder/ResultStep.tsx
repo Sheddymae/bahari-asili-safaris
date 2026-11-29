@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { supabase } from '@/lib/supabase';
 import { durationLabel } from '@/lib/format';
+import { whatsappHref } from '@/lib/contact-info';
 import type { SafariBuilderResult } from '@/lib/quotation-pricing';
 import type { BookingCurrency } from '@/lib/managed-safari-pricing';
 
@@ -32,6 +33,17 @@ const currencyLabels: Record<string, Record<BookingCurrency, string>> = {
   ar: { KES: 'شلن كيني (KES)', USD: 'دولار أمريكي (USD)', EUR: 'يورو (EUR)' },
   zh: { KES: '肯尼亚先令 (KES)', USD: '美元 (USD)', EUR: '欧元 (EUR)' },
   sw: { KES: 'Shilingi ya Kenya (KES)', USD: 'Dola ya Marekani (USD)', EUR: 'Euro (EUR)' },
+};
+
+const emailFailureCopy: Record<string, string> = {
+  en: 'Your quotation is ready, but the email copy could not be sent. Please contact us on WhatsApp so we can confirm receipt.',
+  it: 'Il preventivo è pronto, ma la copia via email non è stata inviata. Contattaci su WhatsApp per confermare la ricezione.',
+  fr: 'Votre devis est prêt, mais la copie par e-mail n’a pas pu être envoyée. Contactez-nous sur WhatsApp pour confirmer la réception.',
+  es: 'Tu presupuesto está listo, pero no se pudo enviar la copia por correo. Contáctanos por WhatsApp para confirmar la recepción.',
+  de: 'Ihr Angebot ist bereit, aber die E-Mail-Kopie konnte nicht gesendet werden. Bitte kontaktieren Sie uns über WhatsApp.',
+  ar: 'عرضك جاهز، لكن لم يمكن إرسال نسخة بالبريد الإلكتروني. يرجى التواصل معنا عبر واتساب لتأكيد الاستلام.',
+  zh: '您的报价已准备好，但电子邮件副本未能发送。请通过 WhatsApp 联系我们确认收到。',
+  sw: 'Nukuu yako iko tayari, lakini nakala ya barua pepe haikutumwa. Tafadhali wasiliana nasi kwa WhatsApp.',
 };
 
 const intlLocales: Record<string, string> = {
@@ -62,6 +74,7 @@ export default function ResultStep({ plan, planLoading, planError, requestPayloa
   });
   const [submitState, setSubmitState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
   const [submitError, setSubmitError] = useState('');
+  const [emailDelivered, setEmailDelivered] = useState(true);
 
   if (planLoading) return <div className="flex flex-col items-center justify-center py-24 gap-3"><Loader2 className="w-8 h-8 text-ocean-700 animate-spin" /><p className="font-inter text-sm text-muted-foreground">{t.safariBuilder.result.calculatingTitle}</p></div>;
   if (planError || !plan) return <div className="flex flex-col items-center justify-center py-24 gap-3 text-center"><AlertTriangle className="w-8 h-8 text-destructive" /><p className="font-inter text-sm text-foreground max-w-sm">{planError || t.safariBuilder.result.errorTitle}</p></div>;
@@ -92,12 +105,13 @@ export default function ResultStep({ plan, planLoading, planError, requestPayloa
         anchor.remove();
       }
 
+      setEmailDelivered(data.emailSent !== false);
       setSubmitState('done');
       onSubmitted(data.quotation_ref);
     } catch { setSubmitError(t.common.error); setSubmitState('error'); }
   }
 
-  if (submitState === 'done') return <div className="flex flex-col items-center justify-center py-20 gap-4 text-center"><div className="w-16 h-16 rounded-full bg-[var(--brand-primary)]/10 flex items-center justify-center"><CheckCircle2 className="w-9 h-9 text-primary" /></div><h2 className="font-poppins font-bold text-2xl text-foreground">{t.safariBuilder.result.quoteSuccessTitle}</h2><p className="font-inter text-sm text-muted-foreground max-w-sm">{t.safariBuilder.result.quoteSuccessSubtitle}</p></div>;
+  if (submitState === 'done') return <div className="flex flex-col items-center justify-center py-20 gap-4 text-center"><div className="w-16 h-16 rounded-full bg-[var(--brand-primary)]/10 flex items-center justify-center"><CheckCircle2 className="w-9 h-9 text-primary" /></div><h2 className="font-poppins font-bold text-2xl text-foreground">{t.safariBuilder.result.quoteSuccessTitle}</h2><p className="font-inter text-sm text-muted-foreground max-w-sm">{emailDelivered ? t.safariBuilder.result.quoteSuccessSubtitle : emailFailureCopy[locale] || emailFailureCopy.en}</p>{!emailDelivered && <a href={whatsappHref('Hello Bahari Asili Safaris, I submitted a safari quotation request and would like to confirm receipt.')} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 font-semibold text-white">WhatsApp us</a>}</div>;
 
   return (
     <div className="space-y-10">

@@ -54,8 +54,8 @@ export async function POST(req: NextRequest, { params }: RouteContext) {
     );
 
     await logAdminAction({
-      username: req.headers.get('x-admin-username') || 'unknown',
-      role: (req.headers.get('x-admin-role') as 'owner' | 'staff') || null,
+      username: session.username,
+      role: session.role,
       action: 'resend_email',
       targetType: 'booking',
       targetId: id,

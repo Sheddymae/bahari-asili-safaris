@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Phone, X, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { PHONE_TEL, whatsappHref } from '@/lib/contact-info';
 
 const copy = {
   en: { button: 'Request a call back', title: 'We can call you', text: 'Just leave your name and phone number. Our team will call you back.', name: 'Your name', phone: 'Phone number', submit: 'Request call', sending: 'Sending…', done: 'Request received', doneText: 'Thank you. Our team will call you back.', close: 'Close', error: 'We could not send the request. Please call or WhatsApp us.' },
@@ -49,7 +50,7 @@ export default function CallbackRequest({ inline = false }: CallbackRequestProps
             <form onSubmit={submit} className="mt-6 space-y-4">
               <div><label className="block text-sm font-medium mb-1.5">{c.name}</label><input required value={name} onChange={e => setName(e.target.value)} className="w-full rounded-xl border border-border px-4 py-3 outline-none focus:ring-2 focus:ring-ocean-200" /></div>
               <div><label className="block text-sm font-medium mb-1.5">{c.phone}</label><input required type="tel" value={phone} onChange={e => setPhone(e.target.value)} className="w-full rounded-xl border border-border px-4 py-3 outline-none focus:ring-2 focus:ring-ocean-200" /></div>
-              {status === 'error' && <div className="flex gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"><AlertCircle className="w-4 h-4 shrink-0" />{c.error}</div>}
+              {status === 'error' && <div className="flex gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"><AlertCircle className="w-4 h-4 shrink-0" /><div><p>{c.error}</p><p className="mt-2 flex flex-wrap gap-3"><a className="font-semibold underline" href={`tel:${PHONE_TEL}`}>Call {PHONE_TEL}</a><a className="font-semibold underline" href={whatsappHref('Hello Bahari Asili Safaris, please call me back.')} target="_blank" rel="noopener noreferrer">WhatsApp us</a></p></div></div>}
               <button disabled={status === 'loading'} className="w-full rounded-xl bg-ocean-700 hover:bg-ocean-800 disabled:opacity-60 text-white py-3 font-semibold flex items-center justify-center gap-2">{status === 'loading' && <Loader2 className="w-4 h-4 animate-spin" />}{status === 'loading' ? c.sending : c.submit}</button>
             </form>
           </>}

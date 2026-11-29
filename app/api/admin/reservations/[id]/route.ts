@@ -123,8 +123,8 @@ export async function PATCH(
     }
 
     await logAdminAction({
-      username: req.headers.get('x-admin-username') || 'unknown',
-      role: (req.headers.get('x-admin-role') as 'owner' | 'staff') || null,
+      username: session.username,
+      role: session.role,
       action: 'reservation_status_change',
       targetType: 'booking',
       targetId: id,
@@ -183,8 +183,8 @@ export async function PATCH(
         }
 
         await logAdminAction({
-          username: req.headers.get('x-admin-username') || 'unknown',
-          role: 'owner', action: 'reservation_restore', targetType: 'booking', targetId: id,
+          username: session.username,
+          role: session.role, action: 'reservation_restore', targetType: 'booking', targetId: id,
           ip: getClientIp(req), userAgent: req.headers.get('user-agent') || undefined,
           metadata: { booking_ref: deletedBooking.booking_ref },
         });
@@ -204,8 +204,8 @@ export async function PATCH(
       }
 
       await logAdminAction({
-        username: req.headers.get('x-admin-username') || 'unknown',
-        role: 'owner', action: 'reservation_permanent_delete', targetType: 'booking', targetId: id,
+        username: session.username,
+        role: session.role, action: 'reservation_permanent_delete', targetType: 'booking', targetId: id,
         ip: getClientIp(req), userAgent: req.headers.get('user-agent') || undefined,
         metadata: { booking_ref: deletedBooking.booking_ref },
       });
@@ -1136,8 +1136,8 @@ export async function DELETE(
     }
 
     await logAdminAction({
-      username: req.headers.get('x-admin-username') || 'unknown',
-      role: 'owner',
+      username: session.username,
+      role: session.role,
       action: 'reservation_delete',
       targetType: 'booking',
       targetId: id,

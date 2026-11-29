@@ -24,6 +24,14 @@ interface HeroBookingModalProps {
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
+interface BookingResponse {
+  success?: boolean;
+  bookingRef?: string;
+  invoiceNumber?: string;
+  emailSent?: boolean;
+  error?: string;
+}
+
 interface FormState {
   firstName: string;
   lastName: string;
@@ -50,12 +58,14 @@ export default function HeroBookingModal({ isOpen, onClose, initialSelection }: 
   const [errorDetail, setErrorDetail] = useState('');
   const [bookingRef, setBookingRef] = useState('');
   const [emailSent, setEmailSent] = useState(false);
+  const [kidsAges, setKidsAges] = useState<(number | '')[]>([]);
+  const [kidsAgesError, setKidsAgesError] = useState(false);
   const [invoiceNumber, setInvoiceNumber] = useState(''); const [showAuth, setShowAuth] = useState(false); const [currency, setCurrency] = useState<'KES'|'USD'|'EUR'>('USD');
 
   useEffect(() => {
     if (!isOpen) return;
     setForm({ ...emptyForm, destination: initialSelection?.destination || '', adults: String(initialSelection?.adults || 2), arrivalDate: initialSelection?.arrivalDate || '' });
-    setStatus('idle'); setErrorDetail(''); setBookingRef(''); setInvoiceNumber(''); setEmailSent(false);
+    setStatus('idle'); setErrorDetail(''); setBookingRef(''); setInvoiceNumber(''); setEmailSent(false); setKidsAgesError(false);
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = ''; };
   }, [isOpen, initialSelection]);
@@ -67,7 +77,28 @@ export default function HeroBookingModal({ isOpen, onClose, initialSelection }: 
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose]);
 
+  const childCount = Math.min(Math.max(parseInt(form.children, 10) || 0, 0), 10);
+  const resolvedKidsAges = kidsAges.filter((age): age is number => age !== '');
   const update = (name: keyof FormState, value: string) => setForm((previous) => ({ ...previous, [name]: value }));
+
+  useEffect(() => {
+    setKidsAges((previous) => {
+      if (previous.length === childCount) return previous;
+      return childCount < previous.length
+        ? previous.slice(0, childCount)
+        : [...previous, ...Array(childCount - previous.length).fill('')];
+    });
+    setKidsAgesError(false);
+  }, [childCount]);
+
+  const handleKidsAgeChange = (index: number, value: string) => {
+    setKidsAges((previous) => {
+      const next = [...previous];
+      next[index] = value === '' ? '' : Math.max(0, Math.min(17, parseInt(value, 10) || 0));
+      return next;
+    });
+    setKidsAgesError(false);
+  };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault(); setErrorDetail('');
@@ -77,18 +108,23 @@ export default function HeroBookingModal({ isOpen, onClose, initialSelection }: 
       setErrorDetail('Please select your nationality from the country list.');
       return;
     }
+    if (childCount > 0 && resolvedKidsAges.length !== childCount) {
+      setKidsAgesError(true);
+      setStatus('error');
+      setErrorDetail(t.safariBuilder.validation.childAgesRequired);
+      return;
+    }
     setStatus('loading');
-    const children = Math.max(0, parseInt(form.children, 10) || 0);
     const adults = Math.min(30, Math.max(1, parseInt(form.adults, 10) || 1));
     try {
-      const messageParts = [form.message.trim(), form.departureDate ? `Departure date: ${form.departureDate}` : '', 'Homepage booking request from the hero booking bar.'].filter(Boolean);
+      const messageParts = [form.message.trim(), form.departureDate ? `Departure date: ${form.departureDate}` : '', childCount ? `Children ages: ${resolvedKidsAges.join(', ')}` : '', 'Homepage booking request from the hero booking bar.'].filter(Boolean);
       const selectedItinerary = safaris.find((s) => s.name === form.destination) || excursions.find((e) => e.nameIt === form.destination) || null;
       const response = await fetch('/api/booking', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fullName: (form.firstName + ' ' + form.lastName).trim(), travelers: { adults, children, kidsAges: [] }, dates: { arrival: form.arrivalDate }, firstName: form.firstName.trim(), lastName: form.lastName.trim(), email: form.email.trim(), whatsapp: form.whatsapp.trim(), nationality, adults, children, kidsAges: [], arrivalDate: form.arrivalDate, safariName: form.destination.trim(), message: messageParts.join('\n'), userId: user?.id || null, locale, itinerary: selectedItinerary || { id: form.destination, name: form.destination, title: form.destination, type: 'service' }, total: 0, currency }),
+        body: JSON.stringify({ fullName: (form.firstName + ' ' + form.lastName).trim(), travelers: { adults, children: childCount, kidsAges: resolvedKidsAges }, dates: { arrival: form.arrivalDate }, firstName: form.firstName.trim(), lastName: form.lastName.trim(), email: form.email.trim(), whatsapp: form.whatsapp.trim(), nationality, adults, children: childCount, kidsAges: resolvedKidsAges, arrivalDate: form.arrivalDate, safariName: form.destination.trim(), message: messageParts.join('\n'), userId: user?.id || null, locale, itinerary: selectedItinerary || { id: form.destination, name: form.destination, title: form.destination, type: 'service' }, total: 0, currency }),
       });
-      let data: any = null;
-      try { data = await response.json(); } catch { data = null; }
+      let data: BookingResponse | null = null;
+      try { data = await response.json() as BookingResponse; } catch { data = null; }
       if (!response.ok || !data?.success || !data?.bookingRef) throw new Error(data?.error || 'We could not save your booking. Please try again.');
       setBookingRef(String(data.bookingRef)); setInvoiceNumber(String(data.invoiceNumber || '')); setEmailSent(data.emailSent === true); setStatus('success');
     } catch (error) {
@@ -98,6 +134,8 @@ export default function HeroBookingModal({ isOpen, onClose, initialSelection }: 
   };
 
   if (!isOpen) return null;
+
+  const childAgeLabel = (index: number) => locale === 'it' ? `Età bambino ${index + 1}` : locale === 'fr' ? `Âge enfant ${index + 1}` : locale === 'es' ? `Edad niño ${index + 1}` : locale === 'de' ? `Alter Kind ${index + 1}` : locale === 'ar' ? `عمر الطفل ${index + 1}` : locale === 'zh' ? `儿童 ${index + 1} 年龄` : locale === 'sw' ? `Umri wa mtoto ${index + 1}` : `Child ${index + 1} age`;
 
   return (
     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-6">
@@ -113,10 +151,10 @@ export default function HeroBookingModal({ isOpen, onClose, initialSelection }: 
         </div>
 
         {status === 'success' ? (
-          <div className="p-6 sm:p-8"><InquiryStatusDisplay bookingRef={bookingRef} firstName={form.firstName} email={form.email} whatsapp={form.whatsapp} emailSent={emailSent} status="pending" />{invoiceNumber && <p className="mt-4 text-center text-sm font-semibold text-ocean-700">Invoice {invoiceNumber}</p>}{!user && <button type="button" onClick={()=>setShowAuth(true)} className="mt-4 w-full rounded-[4px] bg-[var(--brand-primary)] px-5 py-3.5 font-poppins font-semibold text-white">Create Account to Track</button>}{user && <button type="button" onClick={()=>window.location.href='/dashboard'} className="mt-4 w-full rounded-[4px] bg-[var(--brand-primary)] px-5 py-3.5 font-poppins font-semibold text-white">View Invoice in Dashboard</button>}<button type="button" onClick={onClose} className="mt-3 w-full brand-button brand-button-secondary px-5 py-3.5 font-poppins font-semibold text-foreground">Continue</button></div>
+          <div className="p-6 sm:p-8"><InquiryStatusDisplay bookingRef={bookingRef} firstName={form.firstName} email={form.email} emailSent={emailSent} status="pending" />{invoiceNumber && <p className="mt-4 text-center text-sm font-semibold text-ocean-700">Invoice {invoiceNumber}</p>}{!user && <button type="button" onClick={()=>setShowAuth(true)} className="mt-4 w-full rounded-[4px] bg-[var(--brand-primary)] px-5 py-3.5 font-poppins font-semibold text-white">Create Account to Track</button>}{user && <button type="button" onClick={()=>window.location.href='/dashboard'} className="mt-4 w-full rounded-[4px] bg-[var(--brand-primary)] px-5 py-3.5 font-poppins font-semibold text-white">View Invoice in Dashboard</button>}<button type="button" onClick={onClose} className="mt-3 w-full brand-button brand-button-secondary px-5 py-3.5 font-poppins font-semibold text-foreground">Continue</button></div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-6 p-6 sm:p-8">
-            <div className="rounded-[4px] border border-ocean-100 bg-sand-50 p-4"><div className="flex flex-wrap gap-x-6 gap-y-2 font-inter text-sm text-foreground"><span><strong>Destination:</strong> {form.destination || 'Not selected'}</span><span><strong>Guests:</strong> {form.adults}</span><span><strong>Arrival:</strong> {form.arrivalDate || 'Not selected'}</span></div></div>
+            <div className="rounded-[4px] border border-ocean-100 bg-sand-50 p-4"><div className="flex flex-wrap gap-x-6 gap-y-2 font-inter text-sm text-foreground"><span><strong>Destination:</strong> {form.destination || 'Not selected'}</span><span><strong>Guests:</strong> {form.adults}{childCount ? ` + ${childCount} ${childCount === 1 ? 'child' : 'children'}` : ''}</span><span><strong>Arrival:</strong> {form.arrivalDate || 'Not selected'}</span></div></div>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="font-inter text-sm font-medium text-foreground">{t.booking?.firstName || 'First name'} *<input required value={form.firstName} onChange={(event) => update('firstName', event.target.value)} placeholder={t.booking?.firstNamePlaceholder || 'First name'} className="mt-1.5 w-full rounded-[4px] border border-border bg-muted px-4 py-3 text-sm outline-none transition focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100" /></label>
               <label className="font-inter text-sm font-medium text-foreground">{t.booking?.lastName || 'Last name'} *<input required value={form.lastName} onChange={(event) => update('lastName', event.target.value)} placeholder={t.booking?.lastNamePlaceholder || 'Last name'} className="mt-1.5 w-full rounded-[4px] border border-border bg-muted px-4 py-3 text-sm outline-none transition focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100" /></label>
@@ -130,6 +168,28 @@ export default function HeroBookingModal({ isOpen, onClose, initialSelection }: 
               <label className="font-inter text-sm font-medium text-foreground">Guests *<input required type="number" min="1" max="30" value={form.adults} onChange={(event) => update('adults', event.target.value)} className="mt-1.5 w-full rounded-[4px] border border-border bg-muted px-4 py-3 text-sm outline-none transition focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100" /></label>
               <label className="font-inter text-sm font-medium text-foreground">Children<input type="number" min="0" max="10" value={form.children} onChange={(event) => update('children', event.target.value)} className="mt-1.5 w-full rounded-[4px] border border-border bg-muted px-4 py-3 text-sm outline-none transition focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100" /></label>
             </div>
+            {childCount > 0 && (
+              <div className={`rounded-[4px] border p-4 ${kidsAgesError ? 'border-red-400 bg-red-50' : 'border-safari-200 bg-safari-50'}`}>
+                <p className="mb-3 text-sm font-semibold">{t.safariBuilder.travellers.childrenAgesTitle} *</p>
+                <div className={`grid gap-3 ${childCount === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
+                  {kidsAges.map((age, index) => (
+                    <label key={index} className="font-inter text-sm font-medium text-foreground">
+                      {childAgeLabel(index)}
+                      <input
+                        required
+                        type="number"
+                        min="0"
+                        max="17"
+                        value={age}
+                        onChange={(event) => handleKidsAgeChange(index, event.target.value)}
+                        className="mt-1.5 w-full rounded-[4px] border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100"
+                      />
+                    </label>
+                  ))}
+                </div>
+                {kidsAgesError && <p className="mt-3 text-sm text-red-700">{t.safariBuilder.validation.childAgesRequired}</p>}
+              </div>
+            )}
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="font-inter text-sm font-medium text-foreground">Arrival date *<input required type="date" value={form.arrivalDate} onChange={(event) => update('arrivalDate', event.target.value)} className="mt-1.5 w-full rounded-[4px] border border-border bg-muted px-4 py-3 text-sm outline-none transition focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100" /></label>
               <label className="font-inter text-sm font-medium text-foreground">Departure date<input type="date" min={form.arrivalDate || undefined} value={form.departureDate} onChange={(event) => update('departureDate', event.target.value)} className="mt-1.5 w-full rounded-[4px] border border-border bg-muted px-4 py-3 text-sm outline-none transition focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100" /></label>

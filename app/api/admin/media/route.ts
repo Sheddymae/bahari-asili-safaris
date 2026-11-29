@@ -96,12 +96,20 @@ export async function DELETE(req: NextRequest) {
   const session = await requireAdmin(req);
   if (!session) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
   try {
-    const body = await req.json();
-    if (!body.id || !body.storage_path) return NextResponse.json({ success: false, error: 'Media id and storage path are required.' }, { status: 400 });
+    const body = await req.json() as { id?: unknown };
+    const id = String(body.id || '').trim();
+    if (!id) return NextResponse.json({ success: false, error: 'Media id is required.' }, { status: 400 });
     const admin = getSupabaseAdmin();
-    const removed = await admin.storage.from(BUCKET).remove([String(body.storage_path)]);
+    const { data: media, error: lookupError } = await admin
+      .from('cms_media')
+      .select('storage_path')
+      .eq('id', id)
+      .maybeSingle();
+    if (lookupError) throw new Error(lookupError.message);
+    if (!media?.storage_path) return NextResponse.json({ success: false, error: 'Media item not found.' }, { status: 404 });
+    const removed = await admin.storage.from(BUCKET).remove([String(media.storage_path)]);
     if (removed.error) throw new Error(removed.error.message);
-    const { error } = await admin.from('cms_media').delete().eq('id', body.id);
+    const { error } = await admin.from('cms_media').delete().eq('id', id);
     if (error) throw new Error(error.message);
     return NextResponse.json({ success: true });
   } catch (error) {

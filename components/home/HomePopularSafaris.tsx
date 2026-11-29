@@ -34,7 +34,7 @@ export default function HomePopularSafaris({ onBook }: { onBook: (name?: string)
             const s = getLocalizedSafari(safari, safariLocale);
             return (
               <article key={safari.id} className="group flex min-w-0 flex-col overflow-hidden border border-[var(--brand-border)] bg-white transition-shadow duration-200 hover:shadow-[var(--shadow-lg)]">
-                <Link href={`/safaris/${safariRouteSlug(safari)}`} className="relative block aspect-[4/3] overflow-hidden bg-[var(--brand-sand)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)] focus-visible:ring-inset" aria-label={s.name}>
+                <Link href={`/safaris/${safariRouteSlug(safari)}`} className="relative block aspect-[4/3] overflow-hidden bg-[var(--brand-sand)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)] focus-visible:ring-inset">
                   <Image src={safari.image} alt={s.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                   <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 bg-white/95 px-3 py-1.5 font-inter text-xs font-bold text-[var(--brand-primary-deep)] shadow-sm">
                     <Clock className="h-3.5 w-3.5" aria-hidden="true" />{unit(safari.days, safari.days === 1 ? c.units.day : c.units.days)}{safari.nights > 0 && <> / {unit(safari.nights, safari.nights === 1 ? c.units.night : c.units.nights)}</>}

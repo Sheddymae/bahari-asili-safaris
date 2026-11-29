@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 
 const RESEND_API = 'https://api.resend.com/emails';
-const OWNER_EMAIL = process.env.OWNER_NOTIFICATION_EMAIL || 'help@bahariasilisafaris.co.ke';
-const SENDER = process.env.RESEND_FROM_EMAIL || 'Bahari Asili Safaris <help@bahariasilisafaris.co.ke>';
+const OWNER_EMAIL = process.env.EMAIL_TO || process.env.OWNER_NOTIFICATION_EMAIL || 'help@bahariasilisafaris.co.ke';
+const SENDER = process.env.EMAIL_SENDER || process.env.RESEND_FROM_EMAIL || 'Bahari Asili Safaris <help@bahariasilisafaris.co.ke>';
 
 function escapeHtml(value: string) {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Invalid callback details.' }, { status: 400 });
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
+    const apiKey = process.env.EMAIL_API_KEY || process.env.RESEND_API_KEY;
     if (!apiKey) return NextResponse.json({ success: false, error: 'Callback service is not configured.' }, { status: 503 });
 
     const response = await fetch(RESEND_API, {

@@ -6,8 +6,10 @@ import { getAdminSession, unauthorizedAdminResponse, isOwner } from '@/lib/admin
 
 function csvEscape(value: unknown): string {
   const str = value === null || value === undefined ? '' : String(value);
-  if (/[",\n]/.test(str)) return `"${str.replace(/"/g, '""')}"`;
-  return str;
+  // Neutralise spreadsheet formulas from guest-entered names, emails and notes.
+  const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+  if (/[",\n]/.test(safe)) return `"${safe.replace(/"/g, '""')}"`;
+  return safe;
 }
 
 export async function GET(req: NextRequest) {
@@ -79,8 +81,8 @@ export async function GET(req: NextRequest) {
     const csv = lines.join('\n');
 
     await logAdminAction({
-      username: req.headers.get('x-admin-username') || 'unknown',
-      role: 'owner',
+      username: session.username,
+      role: session.role,
       action: 'export',
       ip: getClientIp(req),
       userAgent: req.headers.get('user-agent') || undefined,

@@ -2,12 +2,12 @@
 
 import { CheckCircle, Clock, AlertCircle, Mail, MessageCircle } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { BOOKING_EMAIL, whatsappHref } from '@/lib/contact-info';
 
 interface InquiryStatusDisplayProps {
   bookingRef: string;
   firstName: string;
   email: string;
-  whatsapp?: string;
   emailSent: boolean;
   status?: 'pending' | 'quotation_sent' | 'confirmed';
 }
@@ -16,7 +16,6 @@ export default function InquiryStatusDisplay({
   bookingRef,
   firstName,
   email,
-  whatsapp,
   emailSent,
   status = 'pending',
 }: InquiryStatusDisplayProps) {
@@ -98,7 +97,7 @@ export default function InquiryStatusDisplay({
 
           <div className="flex gap-3">
             <a
-              href={`https://wa.me/${whatsapp || '254101923355'}?text=Hi%2C%20I%20have%20an%20inquiry%20about%20reference%20${bookingRef}`}
+              href={whatsappHref(`Hi, I have an inquiry about reference ${bookingRef}`)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary transition-colors font-inter text-sm font-medium"
@@ -107,7 +106,7 @@ export default function InquiryStatusDisplay({
               {is.whatsAppBtn}
             </a>
             <button
-              onClick={() => window.location.href = `mailto:booking@bahariasilisafaris.co.ke?subject=Re: Inquiry ${bookingRef}`}
+              onClick={() => window.location.href = `mailto:${BOOKING_EMAIL}?subject=Re: Inquiry ${bookingRef}`}
               className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary transition-colors font-inter text-sm font-medium"
             >
               <Mail className="w-4 h-4" />

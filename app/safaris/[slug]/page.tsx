@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { safaris } from '@/lib/safari-catalogue';
 import { getPublicSafaris } from '@/lib/public-content';
 import { buildProgramGuide, assertProgramGuide } from '@/lib/program-guide';
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const managed = await getPublicSafaris('en');
   const safari = findSafariByRouteSlug([...managed, ...safaris], slug);
-  if (!safari) return { title: 'Safari not found' };
+  if (!safari) return { title: 'Safari not found', robots: { index: false, follow: false } };
 
   const routeSlug = safariRouteSlug(safari);
   const title = `${safari.name} | ${safari.days} ${pluralize(safari.days, 'day')} Safari`;
@@ -47,7 +48,7 @@ export default async function SafariDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const managed = await getPublicSafaris('en');
   const safari = findSafariByRouteSlug([...managed, ...safaris], slug);
-  if (!safari) return <SafariDetailClient safari={null} slug={slug} />;
+  if (!safari) notFound();
 
   const guide = { ...buildProgramGuide(safari), slug: safariRouteSlug(safari) };
   assertProgramGuide(guide);
