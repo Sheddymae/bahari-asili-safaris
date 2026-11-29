@@ -68,7 +68,7 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             <Link href="/" prefetch className="flex items-center flex-shrink-0 hover:opacity-80 transition-opacity">
-              <Image src="/images/logo/logo-horizontal.png" alt="Bahari Asili Safaris" width={1752} height={798} priority className="h-8 sm:h-10 w-auto" />
+              <Image src="/images/logo/logo-horizontal.png" alt="Bahari Asili Safaris" width={160} height={73} sizes="160px" priority className="h-8 w-auto sm:h-10" />
             </Link>
 
             <div className="hidden xl:flex items-center gap-6">

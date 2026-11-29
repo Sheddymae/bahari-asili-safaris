@@ -65,7 +65,7 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
           </div>
 
           <div className="grid sm:grid-cols-2 gap-5 mb-12">
-            <div className="bg-sand-50 rounded-2xl p-6"><h3 className="font-poppins font-bold text-base text-foreground mb-4">{ee.includedTitle}</h3><ul className="space-y-2.5">{content.included.map((item, i) => <li key={i} className="flex items-start gap-2.5 font-inter text-sm text-foreground"><Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />{item}</li>)}</ul></div>
+            <div className="bg-sand-50 rounded-2xl p-6"><h3 className="font-poppins font-bold text-base text-foreground mb-4">{ee.includedTitle}</h3><ul className="space-y-2.5">{content.included.map((item, i) => <li key={i} className="flex items-start gap-2.5 font-inter text-sm text-foreground"><Check className="w-4 h-4 text-[var(--brand-primary-deep)] mt-0.5 flex-shrink-0" />{item}</li>)}</ul></div>
             <div className="bg-sand-50 rounded-2xl p-6"><h3 className="font-poppins font-bold text-base text-foreground mb-4">{ee.notIncludedTitle}</h3><ul className="space-y-2.5">{content.notIncluded.map((item, i) => <li key={i} className="flex items-start gap-2.5 font-inter text-sm text-muted-foreground"><X className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />{item}</li>)}</ul></div>
           </div>
 

@@ -2,10 +2,10 @@ import Link from 'next/link';
 import type { ProgramGuide, SeasonRating } from '@/lib/program-guide';
 
 const RATING_STYLE: Record<SeasonRating, string> = {
-  Excellent: 'bg-emerald-50 text-emerald-900 border-emerald-200',
-  Good: 'bg-ocean-50 text-ocean-800 border-ocean-100',
-  Fair: 'bg-amber-50 text-amber-900 border-amber-200',
-  'Not ideal': 'bg-rose-50 text-rose-900 border-rose-200',
+  Excellent: 'bg-[var(--brand-sand)] text-[var(--brand-primary-deep)] border-[var(--brand-border)]',
+  Good: 'bg-[var(--brand-bg)] text-[var(--brand-text)] border-[var(--brand-border)]',
+  Fair: 'bg-[var(--brand-surface-soft)] text-[var(--brand-text-muted)] border-[var(--brand-border)]',
+  'Not ideal': 'bg-red-50 text-red-800 border-red-200',
 };
 
 const GUIDE_LINKS = [

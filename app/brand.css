@@ -1,14 +1,16 @@
-/* Bahari Asili Safaris — brand tokens.
- * Keep the established logo palette; use orange as a selective accent, not a
- * default text colour. White-on-orange is not a safe text pairing.
+/* Bahari Asili Safaris — presentation tokens.
+ * Orange is the single primary. Near-black text is used on bright orange so
+ * buttons and badges keep WCAG AA contrast; deep orange is the accessible text
+ * and focus colour. Teal remains only for existing logo artwork and legacy
+ * image-safe surfaces, not as a competing UI accent.
  */
 :root {
-  /* Brand lock: deep teal primary (#0F5560) and orange conversion accent
-     (#F97316). Orange is never used for body text or white-on-orange labels;
-     pair it with near-black (#16181A) instead. */
-  --brand-primary: #0F5560;
-  --brand-primary-hover: #0B424B;
-  --brand-primary-deep: #08343A;
+  color-scheme: light;
+  --brand-primary: #F97316;
+  --brand-primary-hover: #EA580C;
+  --brand-primary-deep: #9A3412;
+  --brand-on-primary: #16181A;
+  /* Legacy aliases retained so existing presentation keeps working. */
   --brand-secondary: #F97316;
   --brand-secondary-hover: #EA580C;
   --brand-sand: #F5F1E8;
@@ -18,19 +20,32 @@
   --brand-bg: #FFFFFF;
   --brand-border: #D9E1E3;
   --brand-surface-soft: #F7F9F8;
-  --brand-focus: #0F5560;
+  --brand-focus: #9A3412;
+  --brand-teal: #0F5560;
+  --brand-teal-deep: #08343A;
 
   /* Semantic aliases for consistent component styling. */
   --color-primary: var(--brand-primary);
   --color-primary-hover: var(--brand-primary-hover);
   --color-primary-strong: var(--brand-primary-deep);
-  --color-accent: var(--brand-secondary);
-  --color-accent-hover: var(--brand-secondary-hover);
+  --color-on-primary: var(--brand-on-primary);
+  --color-accent: var(--brand-primary);
+  --color-accent-hover: var(--brand-primary-hover);
   --color-text: var(--brand-text);
   --color-text-muted: var(--brand-text-muted);
   --color-surface: var(--brand-bg);
   --color-surface-warm: var(--brand-sand);
   --color-border: var(--brand-border);
+
+  /* Accessible surface pairs: foreground, links and muted text stay paired
+     with their backgrounds. */
+  --surface-ink: #1F2937;
+  --surface-sand: #F5F1E8;
+  --surface-ocean: #1F2937;
+  --surface-link-light: #9A3412;
+  --surface-link-dark: #FDBA74;
+  --surface-muted-light: #52616B;
+  --surface-muted-dark: #D6DEE4;
 
   /* 8px spacing rhythm (plus a 4px micro-space for icon alignment). */
   --space-1: 4px;
@@ -49,7 +64,7 @@
   --content-max: 760px;
   --text-measure: 68ch;
 
-  /* Type scale. Display headings are editorial; body text stays readable. */
+  /* Type scale. Poppins carries headings; Inter carries body and UI text. */
   --font-display: 'Poppins', 'Inter', Arial, sans-serif;
   --font-body: 'Inter', Arial, sans-serif;
   --text-xs: 0.75rem;
@@ -71,10 +86,10 @@
   --radius-xl: 24px;
   --radius-pill: 999px;
   --radius: var(--radius-md);
-  --shadow-sm: 0 2px 8px rgb(17 51 59 / 6%);
-  --shadow-md: 0 8px 24px rgb(17 51 59 / 9%);
-  --shadow-lg: 0 18px 48px rgb(17 51 59 / 13%);
-  --shadow-focus: 0 0 0 3px rgb(15 85 96 / 32%);
+  --shadow-sm: 0 2px 8px rgb(31 41 55 / 6%);
+  --shadow-md: 0 8px 24px rgb(31 41 55 / 9%);
+  --shadow-lg: 0 18px 48px rgb(31 41 55 / 13%);
+  --shadow-focus: 0 0 0 3px rgb(154 52 18 / 28%);
 
   /* Motion is deliberately restrained and can be disabled globally. */
   --motion-fast: 140ms;

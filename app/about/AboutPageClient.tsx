@@ -50,7 +50,7 @@ export default function AboutPageClient() {
   return (
     <PageShell>
       <section className="relative h-[60vh] min-h-[420px] flex items-end overflow-hidden">
-        <Image src="/images/gallery/safari-gamedrive.png" alt={aboutPage.heroImageAlt} fill priority className="object-cover" />
+        <Image src="/images/gallery/safari-gamedrive.png" alt={aboutPage.heroImageAlt} fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full">
           <span className="font-inter text-safari-300 font-semibold text-sm tracking-widest uppercase block mb-3">{aboutPage.label}</span>
@@ -125,7 +125,7 @@ export default function AboutPageClient() {
         </div>
       </section>
 
-      <section className="pb-20 lg:pb-28 bg-white"><div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center"><p className="font-inter text-muted-foreground text-sm mb-2">{aboutPage.signatureIntro}</p><p className="font-caveat text-5xl text-ocean-800">— Shadrack</p></div></section>
+      <section className="pb-20 lg:pb-28 bg-white"><div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center"><p className="font-inter text-muted-foreground text-sm mb-2">{aboutPage.signatureIntro}</p><p className="font-poppins text-3xl italic text-[var(--brand-primary-deep)] sm:text-4xl">— Shadrack</p></div></section>
     </PageShell>
   );
 }

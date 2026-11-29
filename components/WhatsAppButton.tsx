@@ -50,7 +50,7 @@ export default function WhatsAppButton() {
           href={`tel:${CALL_NUMBER}`}
           aria-label={labels.call}
           title={labels.call}
-          className="group flex h-11 w-11 items-center justify-center rounded-full bg-[var(--brand-primary)] text-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-[var(--brand-primary)] focus:outline-none focus:ring-4 focus:ring-ocean-300 active:scale-95"
+          className="group flex h-11 w-11 items-center justify-center rounded-full bg-ink-900 text-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-ink-800 focus:outline-none focus:ring-4 focus:ring-ink-600 active:scale-95"
         >
           <Phone className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" aria-hidden="true" />
         </a>
@@ -60,7 +60,7 @@ export default function WhatsAppButton() {
           rel="noopener noreferrer"
           aria-label={labels.whatsapp}
           title={labels.whatsapp}
-          className="group flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-[#20bd5a] focus:outline-none focus:ring-4 focus:ring-[#25D366]/40 active:scale-95"
+          className="group flex h-11 w-11 items-center justify-center rounded-full bg-ink-900 text-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-ink-800 focus:outline-none focus:ring-4 focus:ring-ink-600 active:scale-95"
         >
           <WhatsAppIcon />
         </a>
@@ -72,7 +72,7 @@ export default function WhatsAppButton() {
         aria-expanded={open}
         aria-label={labels.contact}
         title={labels.contact}
-        className="group relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-[var(--brand-primary)] text-white shadow-[0_8px_24px_rgba(0,0,0,0.22)] transition-all duration-300 hover:scale-105 hover:bg-[var(--brand-primary)] focus:outline-none focus:ring-4 focus:ring-ocean-300 active:scale-95"
+        className="group relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-ink-900 text-white shadow-[0_8px_24px_rgba(0,0,0,0.22)] transition-all duration-300 hover:scale-105 hover:bg-ink-800 focus:outline-none focus:ring-4 focus:ring-ink-600 active:scale-95"
       >
         {open ? (
           <X className="h-6 w-6 transition-transform duration-300 group-hover:rotate-90" aria-hidden="true" />
@@ -83,10 +83,10 @@ export default function WhatsAppButton() {
 
             {/* On hover/focus, reveal the real WhatsApp and Call icons inside the contact button. */}
             <span className="pointer-events-none absolute inset-0 flex items-center justify-center gap-1 opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm transition-all duration-300 -translate-x-1 group-hover:translate-x-0 group-focus-visible:translate-x-0">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-sm transition-all duration-300 -translate-x-1 group-hover:translate-x-0 group-focus-visible:translate-x-0">
                 <WhatsAppIcon />
               </span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-ocean-800 shadow-sm transition-all duration-300 translate-x-1 group-hover:translate-x-0 group-focus-visible:translate-x-0">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-ink-900 shadow-sm transition-all duration-300 translate-x-1 group-hover:translate-x-0 group-focus-visible:translate-x-0">
                 <Phone className="h-4 w-4" aria-hidden="true" />
               </span>
             </span>

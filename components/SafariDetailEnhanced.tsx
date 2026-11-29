@@ -27,7 +27,7 @@ function QuoteSidebar({ safari, tt, detail, locale }: { safari: Safari; tt: any;
     <div className="mb-5"><h2 className="font-poppins font-bold text-lg text-foreground leading-tight">{safari.name}</h2><p className="font-inter text-sm text-muted-foreground mt-1">{safari.days} {durationLabel(safari.days, 'day', locale)} / {safari.nights} {durationLabel(safari.nights, 'night', locale)}</p></div>
     <div className="space-y-2.5">
       <Link href={`/book?program=${encodeURIComponent(safari.id)}`} className="w-full inline-flex items-center justify-center rounded-xl bg-safari-500 px-5 py-3 font-inter font-bold text-white shadow-card hover:shadow-card-hover transition-all">{detail.quoteTitle}</Link>
-      <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#168f45]/30 bg-white px-5 py-3 font-inter font-semibold text-[#168f45] hover:bg-[#168f45]/5 transition-colors"><MessageCircle className="w-4 h-4" />{detail.whatsappTitle}</a>
+      <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--brand-primary-deep)]/30 bg-white px-5 py-3 font-inter font-semibold text-[var(--brand-primary-deep)] hover:bg-[var(--brand-sand)] transition-colors"><MessageCircle className="w-4 h-4" />{detail.whatsappTitle}</a>
     </div>
     <ul className="mt-5 space-y-3 border-t border-border pt-5">{detail.reassurance.map((item, i) => <li key={i} className="flex items-start gap-2.5"><Check className="w-4 h-4 text-safari-600 flex-shrink-0 mt-0.5" /><span className="font-inter text-sm leading-relaxed text-foreground">{item}</span></li>)}</ul>
   </aside>;

@@ -39,7 +39,7 @@ export default function Footer() {
     <footer className="bg-foreground text-muted-foreground relative">
       <div className="bg-white h-8 rounded-b-[40px]" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-10"><div className="flex items-center"><Image src="/images/logo/logo-horizontal.png" alt="Bahari Asili Safaris" width={1752} height={798} className="h-9 w-auto" /></div><SocialButtons variant="dark" /></div>
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-10"><div className="flex items-center"><Image src="/images/logo/logo-horizontal.png" alt="Bahari Asili Safaris" width={144} height={66} sizes="144px" className="h-9 w-auto" /></div><SocialButtons variant="dark" /></div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div><h3 className="font-poppins font-semibold text-white text-base mb-5">{t.footer.exploreCol || t.footer.explore}</h3><ul className="space-y-3">{exploreLinks.map((link) => <li key={link.href}><Link href={link.href} prefetch className="font-inter text-sm text-muted-foreground hover:text-safari-400 transition-colors flex items-center gap-2"><span className="w-1.5 h-1.5 bg-safari-500 rounded-full flex-shrink-0" />{link.label}</Link></li>)}</ul></div>
           <div><h3 className="font-poppins font-semibold text-white text-base mb-5">{t.footer.travelWithUs}</h3><ul className="space-y-3">{travelWithUsLinks.map((link) => <li key={link.href}><Link href={link.href} prefetch className="font-inter text-sm text-muted-foreground hover:text-safari-400 transition-colors flex items-center gap-2"><span className="w-1.5 h-1.5 bg-safari-500 rounded-full flex-shrink-0" />{link.label}</Link></li>)}{popularSafaris.map((s) => <li key={s.id}><Link href={`/safaris/${safariRouteSlug(s)}`} prefetch className="font-inter text-sm text-muted-foreground hover:text-safari-400 transition-colors flex items-center gap-2"><span className="w-1.5 h-1.5 bg-safari-500 rounded-full flex-shrink-0" />{s.name}</Link></li>)}</ul></div>
@@ -55,40 +55,24 @@ export default function Footer() {
         </div>
         <div className="mt-12 border-t border-white/10 pt-8">
           <h3 className="font-poppins font-semibold text-white text-sm mb-4">Official travel resources</h3>
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
             <a
               href="https://tra.go.ke/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-16 items-center gap-3 rounded-xl border border-white/10 bg-white px-4 py-3 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-safari-400"
+              className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] border border-white/20 px-4 py-3 font-inter text-xs font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--surface-link-dark)]"
               aria-label="Visit the Tourism Regulatory Authority website"
             >
-              <Image
-                src="https://tourkenya.go.ke/wp-content/uploads/2024/06/tra-1.jpg"
-                alt="Tourism Regulatory Authority (TRA) logo"
-                width={76}
-                height={58}
-                unoptimized
-                className="h-12 w-[76px] object-contain"
-              />
-              <span className="max-w-48 font-inter text-xs font-semibold text-slate-800">Tourism Regulatory Authority (TRA)</span>
+              Tourism Regulatory Authority (TRA)
             </a>
             <a
               href="https://etakenya.go.ke/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-16 items-center gap-3 rounded-xl border border-white/10 bg-white px-4 py-3 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-safari-400"
+              className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] border border-white/20 px-4 py-3 font-inter text-xs font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--surface-link-dark)]"
               aria-label="Visit the official Kenya Electronic Travel Authorisation website"
             >
-              <Image
-                src="https://etakenya.go.ke/images/ke_coa.png"
-                alt="Kenya coat of arms used on the official eTA portal"
-                width={48}
-                height={48}
-                unoptimized
-                className="h-12 w-12 object-contain"
-              />
-              <span className="max-w-48 font-inter text-xs font-semibold text-slate-800">Kenya Electronic Travel Authorisation (eTA)</span>
+              Kenya Electronic Travel Authorisation (eTA)
             </a>
           </div>
           <p className="mt-3 max-w-3xl font-inter text-[11px] leading-relaxed text-muted-foreground">

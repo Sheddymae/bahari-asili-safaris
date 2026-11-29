@@ -1,5 +1,18 @@
 import type { Config } from 'tailwindcss';
 
+const orangeRamp = {
+  50: '#FFF0E5',
+  100: '#FFE0CC',
+  200: '#FED7AA',
+  300: '#FDBA74',
+  400: '#F97316',
+  500: '#F97316',
+  600: '#EA580C',
+  700: '#C2410C',
+  800: '#9A3412',
+  900: '#7C2D12',
+};
+
 const config: Config = {
   darkMode: ['class'],
   content: [
@@ -12,18 +25,52 @@ const config: Config = {
       fontFamily: {
         poppins: ['Poppins', 'sans-serif'],
         inter: ['Inter', 'sans-serif'],
-        caveat: ['Caveat', 'cursive'],
       },
       colors: {
-        book: { DEFAULT: '#F97316', 50: '#F97316', 600: '#F97316', 700: '#EA580C' },
-        ocean: { 50: '#0F5560', 100: '#0F5560', 200: '#0F5560', 300: '#0F5560', 400: '#0F5560', 500: '#0F5560', 600: '#0F5560', 700: '#0F5560', 800: '#0F5560', 900: '#08343A' },
-        sand: { 50: '#F5F1E8', 100: '#F5F1E8', 200: '#F5F1E8', 300: '#F5F1E8', 400: '#F5F1E8', 500: '#475569', 600: '#475569', 700: '#475569', 800: '#475569', 900: '#1F2937' },
-        safari: { 50: '#F97316', 100: '#F97316', 200: '#F97316', 300: '#F97316', 400: '#F97316', 500: '#F97316', 600: '#F97316', 700: '#EA580C', 800: '#EA580C', 900: '#EA580C' },
-        ember: { 600: '#F97316', 700: '#EA580C' },
-        ink: { 900: '#1F2937', 600: '#475569' },
-        /* The admin dashboard and several utility components use the default
-           `cyan` ramp. Map it onto the Bahari teal so those screens share the
-           public site's brand instead of Tailwind's stock cyan. */
+        /* Legacy families point at the single orange ramp so existing
+           presentation keeps working while the design system is adopted. */
+        book: { DEFAULT: '#F97316', ...orangeRamp },
+        safari: { DEFAULT: '#F97316', ...orangeRamp },
+        ember: { 600: '#EA580C', 700: '#C2410C' },
+        /* Teal is no longer a public accent: the old ocean ramp now resolves
+           to neutral ink steps for text, surfaces and focus contexts. */
+        ocean: {
+          50: '#F7F9F8',
+          100: '#E9EEF0',
+          200: '#CBD5D9',
+          300: '#94A3B8',
+          400: '#52616B',
+          500: '#334155',
+          600: '#1F2937',
+          700: '#1F2937',
+          800: '#111827',
+          900: '#0B1220',
+        },
+        sand: {
+          50: '#F5F1E8',
+          100: '#F5F1E8',
+          200: '#EAE2D2',
+          300: '#EAE2D2',
+          400: '#52616B',
+          500: '#52616B',
+          600: '#52616B',
+          700: '#1F2937',
+          800: '#1F2937',
+          900: '#1F2937',
+        },
+        ink: {
+          50: '#F7F9F8',
+          100: '#E9EEF0',
+          200: '#CBD5D9',
+          300: '#94A3B8',
+          400: '#52616B',
+          500: '#334155',
+          600: '#1F2937',
+          700: '#1F2937',
+          800: '#111827',
+          900: '#0B1220',
+          950: '#050914',
+        },
         cyan: {
           50: '#E7F1F2',
           100: '#CDE2E4',
@@ -39,6 +86,8 @@ const config: Config = {
         },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
+        surface: 'hsl(var(--background))',
+        line: 'hsl(var(--border))',
         card: {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
@@ -51,6 +100,7 @@ const config: Config = {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
         },
+        'primary-hover': 'hsl(var(--primary-hover))',
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
           foreground: 'hsl(var(--secondary-foreground))',
@@ -72,12 +122,12 @@ const config: Config = {
         ring: 'hsl(var(--ring))',
       },
       borderRadius: {
-        lg: '4px',
-        md: '4px',
-        sm: '4px',
-        card: '1rem',
+        lg: '16px',
+        md: '12px',
+        sm: '6px',
+        card: '16px',
         pill: '9999px',
-        '2xl': '16px',
+        '2xl': '20px',
         '3xl': '24px',
       },
       backgroundImage: {
@@ -119,9 +169,9 @@ const config: Config = {
         tide: 'tide 18s linear infinite',
       },
       boxShadow: {
-        card: '0 1px 2px rgb(16 34 43 / .06), 0 8px 24px -12px rgb(16 34 43 / .18)',
-        'card-hover': '0 8px 32px -12px rgb(16 34 43 / .18)',
-        hero: '0 20px 60px rgb(16 34 43 / .24)',
+        card: '0 1px 2px rgb(31 41 55 / .06), 0 8px 24px -12px rgb(31 41 55 / .18)',
+        'card-hover': '0 8px 32px -12px rgb(31 41 55 / .18)',
+        hero: '0 20px 60px rgb(31 41 55 / .24)',
       },
     },
   },

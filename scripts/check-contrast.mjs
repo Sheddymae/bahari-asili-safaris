@@ -1,19 +1,20 @@
-// Brand palette lock: deep teal #0F5560 + orange #F97316.
-// Orange is a conversion accent, never body text and never paired with white:
-// near-black (#16181A) is the only foreground used on an orange surface.
+// Presentation palette: orange #F97316 is the single primary.
+// Bright orange surfaces use near-black text; deep orange #9A3412 is the
+// accessible text/focus colour on white or sand surfaces.
 const pairs = {
   'ink on sand': ['#1F2937', '#F5F1E8'],
-  'deep teal link on sand': ['#0F5560', '#F5F1E8'],
-  'muted on sand': ['#475569', '#F5F1E8'],
+  'muted on sand': ['#52616B', '#F5F1E8'],
   'ink on white': ['#1F2937', '#FFFFFF'],
-  'deep teal link on white': ['#0F5560', '#FFFFFF'],
-  'muted on white': ['#475569', '#FFFFFF'],
+  'muted on white': ['#52616B', '#FFFFFF'],
   'cream on ink': ['#F5F1E8', '#1F2937'],
-  'white text on deep teal': ['#FFFFFF', '#0F5560'],
-  'cream link on ink': ['#BFEAF0', '#1F2937'],
+  'white text on ink surface': ['#FFFFFF', '#1F2937'],
+  'pale orange link on ink': ['#FDBA74', '#1F2937'],
   'muted cream on ink': ['#D6DEE4', '#1F2937'],
-  'near-black on orange button': ['#16181A', '#F97316'],
-  'near-black on orange hover': ['#16181A', '#EA580C'],
+  'near-black on primary orange': ['#16181A', '#F97316'],
+  'near-black on primary hover': ['#16181A', '#EA580C'],
+  'deep orange link on white': ['#9A3412', '#FFFFFF'],
+  'deep orange link on sand': ['#9A3412', '#F5F1E8'],
+  'white on deep orange surface': ['#FFFFFF', '#9A3412'],
   'ink on pale orange': ['#1F2937', '#FFF0E5'],
 };
 const luminance = hex => {

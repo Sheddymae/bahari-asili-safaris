@@ -1,7 +1,6 @@
 'use client';
 
 import { ArrowUpRight, Banknote, CarFront, Mail, MessageCircle, Plane, Smartphone, Compass } from 'lucide-react';
-import Image from 'next/image';
 import PageShell from '@/components/PageShell';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { serviceHubCopy } from '@/lib/service-hub-i18n';
@@ -34,19 +33,19 @@ export default function ServicesPageClient() {
   return (
     <PageShell>
       <main className="min-h-screen bg-sand-50">
-        <section className="relative isolate overflow-hidden bg-[#12343B] text-white">
+        <section className="relative isolate overflow-hidden bg-ink-900 text-white">
           <div className="absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full border border-white/10 sm:h-96 sm:w-96" />
           <div className="absolute -right-8 -top-12 -z-10 h-52 w-52 rounded-full border border-white/10 sm:h-72 sm:w-72" />
           <div className="absolute bottom-0 left-0 -z-10 h-40 w-full bg-gradient-to-t from-black/15 to-transparent" />
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
             <div className="max-w-3xl">
               <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 font-inter text-xs font-semibold uppercase tracking-[0.18em] text-white/90 backdrop-blur">
-                <Compass className="h-4 w-4 text-[#FF9A50]" />
+                <Compass className="h-4 w-4 text-safari-300" />
                 {copy.eyebrow}
               </span>
               <h1 className="font-poppins text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">{copy.title}</h1>
               <p className="mt-5 max-w-2xl font-inter text-base leading-7 text-white/80 sm:text-lg sm:leading-8">{copy.intro}</p>
-              <a href="#service-cards" className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#F97316] px-5 py-3 font-poppins text-sm font-semibold text-[#16181A] shadow-lg shadow-black/15 transition hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#12343B]">
+              <a href="#service-cards" className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-primary px-5 py-3 font-poppins text-sm font-semibold text-[var(--brand-on-primary)] shadow-lg shadow-black/15 transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink-900">
                 {copy.contactTitle}
                 <ArrowUpRight className="h-4 w-4" />
               </a>
@@ -73,9 +72,8 @@ export default function ServicesPageClient() {
                         <Icon className="h-6 w-6" aria-hidden="true" />
                       </div>
                       {isEta && (
-                        <a href="https://etakenya.go.ke/" target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center gap-2 rounded-xl border border-border bg-white px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-700" aria-label={copy.etaAria}>
-                          <Image src="https://etakenya.go.ke/images/ke_coa.png" alt={copy.etaLogoAlt} width={40} height={40} unoptimized className="h-10 w-10 object-contain" />
-                          <span className="max-w-24 font-inter text-[11px] font-semibold leading-tight text-foreground">{copy.etaBadge}</span>
+                        <a href="https://etakenya.go.ke/" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center rounded-[var(--radius-sm)] border border-[var(--brand-border)] bg-white px-3 py-2 font-inter text-[11px] font-semibold leading-tight text-[var(--brand-text)] underline decoration-[var(--brand-primary)] decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)]" aria-label={copy.etaAria}>
+                          {copy.etaBadge}
                         </a>
                       )}
                     </div>
@@ -92,7 +90,7 @@ export default function ServicesPageClient() {
 
                     {key !== 'eta' && (
                       <div className="mt-auto flex flex-wrap gap-2 border-t border-border pt-4">
-                        <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#168B51] px-4 py-2 font-inter text-sm font-semibold text-white transition-colors hover:bg-[#116D3F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168B51] focus-visible:ring-offset-2">
+                        <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-ink-900 px-4 py-2 font-inter text-sm font-semibold text-white transition-colors hover:bg-ink-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-600 focus-visible:ring-offset-2">
                           <MessageCircle className="h-4 w-4" aria-hidden="true" />
                           {copy.whatsapp}
                         </a>
