@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) return { title: 'Article not found', robots: { index: false, follow: true } };
 
   const description = post.seo_description || post.excerpt || undefined;
-  const pageTitle = (post.seo_title || post.title).replace(/\\s*[|—–-]\\s*Bahari Asili Safaris\\s*$/i, '').trim();
+  const pageTitle = (post.seo_title || post.title).replace(/\s*[|—–-]\s*Bahari Asili Safaris\s*$/i, '').trim();
   const canonicalPath = localizedPath(`/blog/${encodeURIComponent(post.slug)}`, locale);
   const languages = await getPostLanguages(slug);
   const languageAlternates = Object.fromEntries(
