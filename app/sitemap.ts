@@ -5,17 +5,17 @@ import { destinations } from '@/lib/destinations-data';
 import { hubGuides } from '@/lib/guides';
 import { getPublicExcursions, getPublicSafariBlu } from '@/lib/public-content';
 import { SITE_URL } from '@/lib/site';
-import { localeAlternates } from '@/lib/i18n-routing';
+import { DEFAULT_LOCALE, isLocale, localeAlternates, localizedPath } from '@/lib/i18n-routing';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { getPublicSafaris } from '@/lib/public-content';
 import { safariRouteSlug } from '@/lib/safari-slugs';
 
 
 
-function routeEntry(path: string, lastModified?: string): MetadataRoute.Sitemap[number] {
+function routeEntry(path: string, lastModified?: string, languages?: Record<string, string>): MetadataRoute.Sitemap[number] {
   return {
     url: new URL(path, SITE_URL).toString(),
-    alternates: { languages: localeAlternates(path, SITE_URL) },
+    alternates: { languages: languages || localeAlternates(path, SITE_URL) },
     ...(lastModified ? { lastModified } : {}),
   };
 }
@@ -32,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let publicSafaris = safaris;
   let publicExcursions = staticExcursions.filter((item) => !item.id.startsWith('safari-blu-'));
   let publicSafariBlu = staticExcursions.filter((item) => item.id.startsWith('safari-blu-'));
-  let publishedBlogPosts: { slug: string; updated_at?: string | null; published_at?: string | null }[] = [];
+  let publishedBlogPosts: { slug: string; locale: string; updated_at?: string | null; published_at?: string | null }[] = [];
   try {
     const managedSafaris = await getPublicSafaris('en');
     if (managedSafaris.length > 0) publicSafaris = managedSafaris;
@@ -56,9 +56,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const admin = getSupabaseAdmin();
     const { data, error } = await admin
       .from('cms_content')
-      .select('slug,updated_at,published_at')
+      .select('slug,locale,updated_at,published_at')
       .eq('content_type', 'blog')
-      .eq('locale', 'en')
       .eq('status', 'published');
     if (!error) publishedBlogPosts = data || [];
   } catch {
@@ -68,9 +67,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [
     ...staticRoutes.map((path) => routeEntry(path)),
     ...publicSafaris.map((safari) => routeEntry(`/safaris/${encodeURIComponent(safariRouteSlug(safari))}`)),
-    ...publishedBlogPosts.map((post) =>
-      routeEntry(`/blog/${encodeURIComponent(post.slug)}`, post.updated_at || undefined),
-    ),
+    ...publishedBlogPosts
+      .filter((post) => isLocale(post.locale))
+      .map((post) => {
+        const sameArticle = publishedBlogPosts.filter((candidate) => candidate.slug === post.slug && isLocale(candidate.locale));
+        const languages = Object.fromEntries(sameArticle.map((candidate) => [
+          candidate.locale,
+          new URL(localizedPath(`/blog/${encodeURIComponent(candidate.slug)}`, candidate.locale), SITE_URL).toString(),
+        ]));
+        if (languages[DEFAULT_LOCALE]) languages['x-default'] = languages[DEFAULT_LOCALE];
+        return routeEntry(
+          localizedPath(`/blog/${encodeURIComponent(post.slug)}`, post.locale),
+          post.updated_at || undefined,
+          languages,
+        );
+      }),
     ...hubGuides.map((guide) => routeEntry(`/guides/${guide.slug}`, guide.lastReviewedAt)),
     ...destinations.map((destination) => routeEntry(`/destinations/${encodeURIComponent(destination.slug)}`)),
     ...publicExcursions.map((excursion) => routeEntry(`/excursions/${encodeURIComponent(excursion.id)}`)),
