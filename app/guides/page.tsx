@@ -42,7 +42,9 @@ export default function GuidesIndexPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-8 font-inter text-sm text-muted-foreground">Updated {hubGuides[0].updated}.</p>
+        {hubGuides[0]?.lastReviewedAt ? (
+          <p className="mt-8 font-inter text-sm text-muted-foreground">Last reviewed {hubGuides[0].lastReviewedAt}.</p>
+        ) : null}
       </main>
       <Footer />
     </>
