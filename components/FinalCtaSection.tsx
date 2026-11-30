@@ -8,7 +8,7 @@ import { PHONE_TEL, whatsappHref } from '@/lib/contact-info';
 import { Button, Container, Section } from '@/components/design-system';
 
 const outlineAction =
-  'inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-sm)] border border-white/50 px-6 py-3 font-inter text-base font-semibold leading-none text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950';
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/50 px-6 py-3 font-sans text-base font-semibold leading-none text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-foreground';
 
 export default function FinalCtaSection({ onBook }: { onBook: () => void }) {
   const { locale } = useLanguage();
@@ -18,14 +18,14 @@ export default function FinalCtaSection({ onBook }: { onBook: () => void }) {
     <Section tone="dark" aria-label={e.final.title}>
       <Container>
         <div className="mx-auto max-w-4xl text-center">
-          <h2 className="mx-auto max-w-3xl text-balance font-poppins text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="mx-auto max-w-3xl text-balance font-sans text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
             {e.final.title}
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl font-inter text-base leading-7 text-white/90 sm:text-lg sm:leading-8">
+          <p className="mx-auto mt-5 max-w-2xl font-sans text-base leading-7 text-white/90 sm:text-lg sm:leading-8">
             {e.final.based}
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
-            <Button onClick={onBook} size="lg" className="focus-visible:ring-offset-ink-950">
+            <Button onClick={onBook} size="lg" className="focus-visible:ring-offset-foreground">
               <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
               {e.final.plan}
             </Button>

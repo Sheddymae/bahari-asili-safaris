@@ -25,7 +25,7 @@ export default function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label={label}
       title={label}
-      className="fixed bottom-5 end-5 z-[9999] flex h-14 w-14 items-center justify-center rounded-full bg-ink-900 text-white shadow-[0_8px_24px_rgba(0,0,0,0.22)] transition-colors hover:bg-ink-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ink-600 focus-visible:ring-offset-2"
+      className="fixed bottom-5 end-5 z-[9999] flex h-14 w-14 items-center justify-center rounded-full bg-foreground text-background shadow-[0_8px_24px_rgba(0,0,0,0.22)] transition-colors hover:bg-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2"
     >
       <WhatsAppIcon />
     </a>

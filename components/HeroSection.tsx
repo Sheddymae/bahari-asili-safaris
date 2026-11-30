@@ -77,7 +77,7 @@ export default function HeroSection({ onBook }: { onBook: (selection: HeroBookin
     ? createPortal(
         <div className="fixed z-[10000] max-h-72 overflow-y-auto rounded-xl border border-border bg-white shadow-2xl" style={{ top: menuPosition.top, left: menuPosition.left, width: menuPosition.width }} role="listbox" aria-label={t.bookingOverlay.selectDest}>
           {locations.map((loc) => (
-            <button key={loc} type="button" role="option" aria-selected={location === loc} onClick={() => { setLocation(loc); setIsLocOpen(false); }} className="block w-full border-b border-sand-100 px-4 py-3 text-left font-inter text-sm text-foreground transition-colors last:border-0 hover:bg-sand-50 hover:text-ocean-700">
+            <button key={loc} type="button" role="option" aria-selected={location === loc} onClick={() => { setLocation(loc); setIsLocOpen(false); }} className="block w-full border-b border-border px-4 py-3 text-left font-sans text-sm text-foreground transition-colors last:border-0 hover:bg-surface hover:text-foreground">
               {loc}
             </button>
           ))}
@@ -91,10 +91,10 @@ export default function HeroSection({ onBook }: { onBook: (selection: HeroBookin
       <HeroSlideshow>
         <div className="relative z-20 flex min-h-screen flex-col items-center justify-center px-4 pb-28 pt-24 text-center sm:px-6 sm:pb-56 sm:pt-28">
           <div className="mx-auto flex w-full max-w-4xl flex-col items-center">
-            <h1 className="font-poppins text-balance text-white drop-shadow-xl" style={{ fontSize: 'clamp(2.25rem, 6vw, 4.5rem)', fontWeight: 800, lineHeight: 1.04, letterSpacing: '-0.04em' }}>
+            <h1 className="font-sans text-balance text-white drop-shadow-xl" style={{ fontSize: 'clamp(2.25rem, 6vw, 4.5rem)', fontWeight: 600, lineHeight: 1.04, letterSpacing: '-0.04em' }}>
               {c.hero.title}
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl font-inter text-base leading-7 text-white/95 drop-shadow-md sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl font-sans text-base leading-7 text-white/95 drop-shadow-md sm:text-lg">
               {c.hero.subtitle}
             </p>
             <div className="mx-auto mt-8 flex w-full max-w-lg flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center">
@@ -116,13 +116,13 @@ export default function HeroSection({ onBook }: { onBook: (selection: HeroBookin
         </div>
 
         <div className={(mounted ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0') + ' absolute bottom-6 left-1/2 z-30 hidden w-full -translate-x-1/2 px-4 transition-all duration-300 sm:block sm:bottom-8 sm:px-6'} style={{ pointerEvents: mounted ? 'auto' : 'none' }}>
-          <div className="mx-auto flex max-w-5xl flex-col items-stretch gap-2 rounded-xl border border-[var(--brand-border)] bg-white p-3 shadow-xl sm:flex-row sm:items-center sm:p-4">
+          <div className="mx-auto flex max-w-5xl flex-col items-stretch gap-2 rounded-xl border border-border bg-white p-3 shadow-xl sm:flex-row sm:items-center sm:p-4">
             <div className="relative min-w-0 flex-1">
-              <button ref={locationButtonRef} type="button" aria-haspopup="listbox" aria-expanded={isLocOpen} onClick={() => { if (!isLocOpen) updateMenuPosition(); setIsLocOpen((open) => !open); }} className="flex w-full items-center gap-2 rounded-xl px-4 py-3 text-left transition-colors hover:bg-sand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-600">
-                <MapPin className="h-4 w-4 flex-shrink-0 text-safari-500" />
+              <button ref={locationButtonRef} type="button" aria-haspopup="listbox" aria-expanded={isLocOpen} onClick={() => { if (!isLocOpen) updateMenuPosition(); setIsLocOpen((open) => !open); }} className="flex w-full items-center gap-2 rounded-xl px-4 py-3 text-left transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <MapPin className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
                 <span className="min-w-0 flex-1">
-                  <span className="block font-inter text-xs font-medium text-muted-foreground">{t.hero.location}</span>
-                  <span className={'block truncate font-inter text-sm ' + (location ? 'font-medium text-foreground' : 'text-muted-foreground')}>{location || t.bookingOverlay.selectDest}</span>
+                  <span className="block font-sans text-xs font-medium text-muted-foreground">{t.hero.location}</span>
+                  <span className={'block truncate font-sans text-sm ' + (location ? 'font-medium text-foreground' : 'text-muted-foreground')}>{location || t.bookingOverlay.selectDest}</span>
                 </span>
                 <ChevronDown className={'h-3.5 w-3.5 flex-shrink-0 text-muted-foreground transition-transform ' + (isLocOpen ? 'rotate-180' : '')} />
               </button>
@@ -131,11 +131,11 @@ export default function HeroSection({ onBook }: { onBook: (selection: HeroBookin
             <div className="hidden h-10 w-px self-center bg-muted sm:block" />
 
             <label className="min-w-0 flex-1">
-              <span className="flex items-center gap-2 rounded-xl px-4 py-3 transition-colors hover:bg-sand-50">
-                <Users className="h-4 w-4 flex-shrink-0 text-safari-500" />
+              <span className="flex items-center gap-2 rounded-xl px-4 py-3 transition-colors hover:bg-surface">
+                <Users className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
                 <span className="min-w-0 flex-1">
-                  <span className="block font-inter text-xs font-medium text-muted-foreground">{t.hero.people}</span>
-                  <input type="number" min="1" max="30" value={people} onChange={(e) => setPeople(e.target.value)} className="w-full border-none bg-transparent font-inter text-sm font-medium text-foreground outline-none" aria-label={t.hero.people} />
+                  <span className="block font-sans text-xs font-medium text-muted-foreground">{t.hero.people}</span>
+                  <input type="number" min="1" max="30" value={people} onChange={(e) => setPeople(e.target.value)} className="w-full border-none bg-transparent font-sans text-sm font-medium text-foreground outline-none" aria-label={t.hero.people} />
                 </span>
               </span>
             </label>
@@ -143,16 +143,16 @@ export default function HeroSection({ onBook }: { onBook: (selection: HeroBookin
             <div className="hidden h-10 w-px self-center bg-muted sm:block" />
 
             <label className="min-w-0 flex-1">
-              <span className="flex items-center gap-2 rounded-xl px-4 py-3 transition-colors hover:bg-sand-50">
-                <CalendarDays className="h-4 w-4 flex-shrink-0 text-safari-500" />
+              <span className="flex items-center gap-2 rounded-xl px-4 py-3 transition-colors hover:bg-surface">
+                <CalendarDays className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
                 <span className="min-w-0 flex-1">
-                  <span className="block font-inter text-xs font-medium text-muted-foreground">{t.hero.date}</span>
-                  <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full cursor-pointer border-none bg-transparent font-inter text-sm text-foreground outline-none" aria-label={t.hero.date} />
+                  <span className="block font-sans text-xs font-medium text-muted-foreground">{t.hero.date}</span>
+                  <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full cursor-pointer border-none bg-transparent font-sans text-sm text-foreground outline-none" aria-label={t.hero.date} />
                 </span>
               </span>
             </label>
 
-            <Button type="button" variant="primary" onClick={handleBookClick} className="whitespace-nowrap px-8 py-3.5 font-poppins">
+            <Button type="button" variant="primary" onClick={handleBookClick} className="whitespace-nowrap px-8 py-3.5 font-sans">
               {t.hero.planThisTrip}
             </Button>
           </div>

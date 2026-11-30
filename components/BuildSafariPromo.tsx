@@ -25,10 +25,10 @@ export default function BuildSafariPromo() {
 
       <Container className="relative">
         <div className="max-w-2xl">
-          <h2 className="font-poppins text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="font-sans text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
             {e.buildTitle}
           </h2>
-          <p className="mt-5 max-w-xl font-inter text-base leading-7 text-white/90">
+          <p className="mt-5 max-w-xl font-sans text-base leading-7 text-white/90">
             {e.buildSubtitle}
           </p>
           <Link href="/build-your-safari" prefetch className={`${buttonVariants({ variant: 'primary', size: 'lg' })} mt-8`}>

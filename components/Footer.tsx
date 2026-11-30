@@ -36,31 +36,31 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-foreground text-muted-foreground relative">
+    <footer className="bg-foreground text-background/70 relative">
       <div className="bg-white h-8 rounded-b-[40px]" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-10"><div className="flex items-center"><Image src="/images/logo/logo-horizontal.png" alt="Bahari Asili Safaris" width={144} height={66} sizes="144px" className="h-9 w-auto" /></div><SocialButtons variant="dark" /></div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-          <div><h3 className="font-poppins font-semibold text-white text-base mb-5">{t.footer.exploreCol || t.footer.explore}</h3><ul className="space-y-3">{exploreLinks.map((link) => <li key={link.href}><Link href={link.href} prefetch className="font-inter text-sm text-muted-foreground hover:text-safari-400 transition-colors flex items-center gap-2"><span className="w-1.5 h-1.5 bg-safari-500 rounded-full flex-shrink-0" />{link.label}</Link></li>)}</ul></div>
-          <div><h3 className="font-poppins font-semibold text-white text-base mb-5">{t.footer.travelWithUs}</h3><ul className="space-y-3">{travelWithUsLinks.map((link) => <li key={link.href}><Link href={link.href} prefetch className="font-inter text-sm text-muted-foreground hover:text-safari-400 transition-colors flex items-center gap-2"><span className="w-1.5 h-1.5 bg-safari-500 rounded-full flex-shrink-0" />{link.label}</Link></li>)}{popularSafaris.map((s) => <li key={s.id}><Link href={`/safaris/${safariRouteSlug(s)}`} prefetch className="font-inter text-sm text-muted-foreground hover:text-safari-400 transition-colors flex items-center gap-2"><span className="w-1.5 h-1.5 bg-safari-500 rounded-full flex-shrink-0" />{s.name}</Link></li>)}</ul></div>
-          <div><h3 className="font-poppins font-semibold text-white text-base mb-5">{t.footer.support}</h3><ul className="space-y-3 mb-6">
-            <li><Link href="/faq" prefetch className="font-inter text-sm text-muted-foreground hover:text-safari-400 transition-colors">{t.footer.faq}</Link></li>
-            <li><Link href="/travel-guide" prefetch className="font-inter text-sm text-muted-foreground hover:text-safari-400 transition-colors">{travelGuideLabels[activeLocale]}</Link></li>
+          <div><h3 className="font-sans font-semibold text-background text-base mb-5">{t.footer.exploreCol || t.footer.explore}</h3><ul className="space-y-3">{exploreLinks.map((link) => <li key={link.href}><Link href={link.href} prefetch className="font-sans text-sm text-background/70 hover:text-background transition-colors flex items-center gap-2"><span className="w-1.5 h-1.5 bg-primary rounded-full flex-shrink-0" />{link.label}</Link></li>)}</ul></div>
+          <div><h3 className="font-sans font-semibold text-background text-base mb-5">{t.footer.travelWithUs}</h3><ul className="space-y-3">{travelWithUsLinks.map((link) => <li key={link.href}><Link href={link.href} prefetch className="font-sans text-sm text-background/70 hover:text-background transition-colors flex items-center gap-2"><span className="w-1.5 h-1.5 bg-primary rounded-full flex-shrink-0" />{link.label}</Link></li>)}{popularSafaris.map((s) => <li key={s.id}><Link href={`/safaris/${safariRouteSlug(s)}`} prefetch className="font-sans text-sm text-background/70 hover:text-background transition-colors flex items-center gap-2"><span className="w-1.5 h-1.5 bg-primary rounded-full flex-shrink-0" />{s.name}</Link></li>)}</ul></div>
+          <div><h3 className="font-sans font-semibold text-background text-base mb-5">{t.footer.support}</h3><ul className="space-y-3 mb-6">
+            <li><Link href="/faq" prefetch className="font-sans text-sm text-background/70 hover:text-background transition-colors">{t.footer.faq}</Link></li>
+            <li><Link href="/travel-guide" prefetch className="font-sans text-sm text-background/70 hover:text-background transition-colors">{travelGuideLabels[activeLocale]}</Link></li>
             <li><CallbackRequest inline /></li>
-            <li><Link href="/contact" prefetch className="font-inter text-sm text-muted-foreground hover:text-safari-400 transition-colors">{t.footer.bookingInformation}</Link></li>
-            <li><Link href="/terms" prefetch className="font-inter text-sm text-muted-foreground hover:text-safari-400 transition-colors">{t.footer.terms}</Link></li>
-            <li><Link href="/privacy" prefetch className="font-inter text-sm text-muted-foreground hover:text-safari-400 transition-colors">{t.footer.privacy}</Link></li>
+            <li><Link href="/contact" prefetch className="font-sans text-sm text-background/70 hover:text-background transition-colors">{t.footer.bookingInformation}</Link></li>
+            <li><Link href="/terms" prefetch className="font-sans text-sm text-background/70 hover:text-background transition-colors">{t.footer.terms}</Link></li>
+            <li><Link href="/privacy" prefetch className="font-sans text-sm text-background/70 hover:text-background transition-colors">{t.footer.privacy}</Link></li>
           </ul></div>
-          <div><h3 className="font-poppins font-semibold text-white text-base mb-5">{t.footer.contact}</h3><ul className="space-y-3 mb-6"><li className="flex items-start gap-3"><MapPin className="w-4 h-4 text-safari-400 mt-0.5 flex-shrink-0" /><span className="font-inter text-sm text-muted-foreground">{t.footer.address}</span></li><li className="flex items-center gap-3"><Phone className="w-4 h-4 text-safari-400 flex-shrink-0" /><a href={`tel:${t.footer.phone}`} className="font-inter text-sm text-muted-foreground hover:text-safari-400 transition-colors">{t.footer.phone}</a></li><li className="flex items-center gap-3"><Mail className="w-4 h-4 text-safari-400 flex-shrink-0" /><a href={`mailto:${t.footer.email}`} className="font-inter text-sm text-muted-foreground hover:text-safari-400 transition-colors">{t.footer.email}</a></li></ul><p className="font-inter text-xs text-muted-foreground mb-2">{t.footer.newsletterTitle || 'Newsletter'}</p><form onSubmit={handleNewsletterSubmit} className="flex"><input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.footer.newsletterPlaceholder || 'Your email'} disabled={status === 'loading' || status === 'done'} className="h-9 w-full rounded-l-full bg-white/10 px-4 text-xs text-white placeholder:text-white/40 outline-none border border-white/10 disabled:opacity-60" /><button type="submit" disabled={status === 'loading' || status === 'done'} className="h-9 px-4 shrink-0 rounded-r-full bg-book text-white text-xs font-medium hover:bg-book-600 transition-colors disabled:opacity-70 flex items-center justify-center gap-1">{status === 'loading' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : status === 'done' ? <Check className="w-3.5 h-3.5" /> : t.footer.newsletterBtn || 'Join'}</button></form><p className="mt-2 text-[10px] text-muted-foreground">{status === 'error' ? errorMsg : status === 'done' ? t.footer.newsletterSuccess || 'Karibu! You are on the list.' : t.footer.newsletterSubtext || 'One email a month, max. No spam.'}</p></div>
+          <div><h3 className="font-sans font-semibold text-background text-base mb-5">{t.footer.contact}</h3><ul className="space-y-3 mb-6"><li className="flex items-start gap-3"><MapPin className="w-4 h-4 text-background/70 mt-0.5 flex-shrink-0" /><span className="font-sans text-sm text-background/70">{t.footer.address}</span></li><li className="flex items-center gap-3"><Phone className="w-4 h-4 text-background/70 flex-shrink-0" /><a href={`tel:${t.footer.phone}`} className="font-sans text-sm text-background/70 hover:text-background transition-colors">{t.footer.phone}</a></li><li className="flex items-center gap-3"><Mail className="w-4 h-4 text-background/70 flex-shrink-0" /><a href={`mailto:${t.footer.email}`} className="font-sans text-sm text-background/70 hover:text-background transition-colors">{t.footer.email}</a></li></ul><p className="font-sans text-xs text-background/70 mb-2">{t.footer.newsletterTitle || 'Newsletter'}</p><form onSubmit={handleNewsletterSubmit} className="flex"><input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.footer.newsletterPlaceholder || 'Your email'} disabled={status === 'loading' || status === 'done'} className="h-9 w-full rounded-l-full bg-white/10 px-4 text-xs text-background placeholder:text-background/40 outline-none border border-white/10 disabled:opacity-60" /><button type="submit" disabled={status === 'loading' || status === 'done'} className="h-9 px-4 shrink-0 rounded-r-full bg-primary text-primary-foreground text-xs font-medium hover:bg-primary-hover transition-colors disabled:opacity-70 flex items-center justify-center gap-1">{status === 'loading' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : status === 'done' ? <Check className="w-3.5 h-3.5" /> : t.footer.newsletterBtn || 'Join'}</button></form><p className="mt-2 text-[10px] text-background/70">{status === 'error' ? errorMsg : status === 'done' ? t.footer.newsletterSuccess || 'Karibu! You are on the list.' : t.footer.newsletterSubtext || 'One email a month, max. No spam.'}</p></div>
         </div>
         <div className="mt-12 border-t border-white/10 pt-8">
-          <h3 className="font-poppins font-semibold text-white text-sm mb-4">Official travel resources</h3>
+          <h3 className="font-sans font-semibold text-background text-sm mb-4">Official travel resources</h3>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
             <a
               href="https://tra.go.ke/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] border border-white/20 px-4 py-3 font-inter text-xs font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--surface-link-dark)]"
+              className="inline-flex min-h-11 items-center rounded-lg border border-white/20 px-4 py-3 font-sans text-xs font-semibold text-background underline decoration-white/40 underline-offset-4 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               aria-label="Visit the Tourism Regulatory Authority website"
             >
               Tourism Regulatory Authority (TRA)
@@ -69,18 +69,18 @@ export default function Footer() {
               href="https://etakenya.go.ke/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] border border-white/20 px-4 py-3 font-inter text-xs font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--surface-link-dark)]"
+              className="inline-flex min-h-11 items-center rounded-lg border border-white/20 px-4 py-3 font-sans text-xs font-semibold text-background underline decoration-white/40 underline-offset-4 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               aria-label="Visit the official Kenya Electronic Travel Authorisation website"
             >
               Kenya Electronic Travel Authorisation (eTA)
             </a>
           </div>
-          <p className="mt-3 max-w-3xl font-inter text-[11px] leading-relaxed text-muted-foreground">
+          <p className="mt-3 max-w-3xl font-sans text-[11px] leading-relaxed text-background/70">
             These links lead to official government resources. Bahari Asili Safaris is not affiliated with or endorsed by these agencies. Confirm current travel requirements directly on the official eTA website.
           </p>
         </div>
       </div>
-      <div className="border-t border-foreground"><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5"><p className="font-inter text-xs text-muted-foreground text-center">© 2026 Bahari Asili Safaris, Watamu. Founded by Shadrack Safari.</p></div></div>
+      <div className="border-t border-white/10"><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5"><p className="font-sans text-xs text-background/70 text-center">© 2026 Bahari Asili Safaris, Watamu. Founded by Shadrack Safari.</p></div></div>
     </footer>
   );
 }

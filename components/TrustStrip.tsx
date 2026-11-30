@@ -19,8 +19,8 @@ export default function TrustStrip() {
       <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-border sm:grid-cols-3 lg:grid-cols-5 lg:divide-y-0">
         {points.map(({ icon: Icon, label }) => (
           <div key={label} className="flex min-h-20 items-center justify-center gap-2.5 px-4 py-4 text-center">
-            <Icon className="h-[18px] w-[18px] shrink-0 text-safari-500" aria-hidden="true" />
-            <span className="font-inter text-sm font-medium leading-5 text-foreground">{label}</span>
+            <Icon className="h-[18px] w-[18px] shrink-0 text-muted-foreground" aria-hidden="true" />
+            <span className="font-sans text-sm font-medium leading-5 text-foreground">{label}</span>
           </div>
         ))}
       </div>

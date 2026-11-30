@@ -52,7 +52,7 @@ export default function HeroSlideshow({ children }: { children?: ReactNode }) {
   return (
     <section
       id="home"
-      className="relative isolate min-h-screen w-full overflow-hidden bg-ink-950"
+      className="relative isolate min-h-screen w-full overflow-hidden bg-foreground"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onFocusCapture={() => setIsFocused(true)}

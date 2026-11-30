@@ -18,7 +18,7 @@ export default function HowToBook() {
             return (
               <Card key={item.title} className="h-full">
                 <CardBody>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <CardTitle className="mt-5">{item.title}</CardTitle>

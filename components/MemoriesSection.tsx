@@ -18,10 +18,10 @@ export default function MemoriesSection({ onBook }: { onBook: () => void }) {
     <section className="py-20 lg:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <h2 className="font-poppins font-bold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-3">
+          <h2 className="font-sans font-semibold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-3">
             {t.memories.title}
           </h2>
-          <p className="font-inter text-muted-foreground text-base">{t.memories.subtitle}</p>
+          <p className="font-sans text-muted-foreground text-base">{t.memories.subtitle}</p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -29,19 +29,19 @@ export default function MemoriesSection({ onBook }: { onBook: () => void }) {
           <div className="space-y-8">
             {features.map((feature, i) => (
               <div key={i} className="flex gap-5">
-                <div className="w-10 h-10 bg-ocean-700 text-white rounded-xl flex items-center justify-center font-poppins font-bold text-sm flex-shrink-0">
+                <div className="w-10 h-10 bg-foreground text-background rounded-xl flex items-center justify-center font-sans font-semibold text-sm flex-shrink-0">
                   {feature.num}
                 </div>
                 <div>
-                  <h3 className="font-poppins font-semibold text-foreground text-lg mb-2">{feature.title}</h3>
-                  <p className="font-inter text-muted-foreground text-sm leading-relaxed">{feature.desc}</p>
+                  <h3 className="font-sans font-semibold text-foreground text-lg mb-2">{feature.title}</h3>
+                  <p className="font-sans text-muted-foreground text-sm leading-relaxed">{feature.desc}</p>
                 </div>
               </div>
             ))}
 
             <button
               onClick={onBook}
-              className="inline-flex items-center gap-2 bg-ocean-700 hover:bg-ocean-800 text-white font-poppins font-semibold text-sm px-7 py-3.5 rounded-xl transition-all hover:shadow-lg mt-2"
+              className="inline-flex items-center gap-2 bg-foreground hover:bg-foreground text-background font-sans font-semibold text-sm px-7 py-3.5 rounded-xl transition-all hover:shadow-lg mt-2"
             >
               {t.memories.startExplore}
               <ArrowRight className="w-4 h-4" />
@@ -49,7 +49,7 @@ export default function MemoriesSection({ onBook }: { onBook: () => void }) {
             <Link
               href="/about"
               prefetch
-              className="inline-flex items-center gap-2 font-inter font-semibold text-sm text-ocean-700 hover:text-ocean-800 transition-colors mt-2 sm:ml-4"
+              className="inline-flex items-center gap-2 font-sans font-semibold text-sm text-foreground hover:text-foreground transition-colors mt-2 sm:ml-4"
             >
               {t.homeExtras.learnMore}
               <ArrowRight className="w-3.5 h-3.5" />

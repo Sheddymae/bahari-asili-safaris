@@ -26,18 +26,18 @@ export default function HomeTeam() {
           spacing="none"
         />
         <Card className="min-w-0">
-          <ul className="divide-y divide-[var(--brand-border)]">
+          <ul className="divide-y divide-border">
             {rows.map(({ icon: Icon, label, value, href, event }) => {
               const inner = (
                 <>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--brand-sand)] text-[var(--brand-primary-deep)]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface text-foreground">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-inter text-xs font-semibold uppercase tracking-wider text-[var(--brand-text-muted)]">
+                    <span className="block font-sans text-xs font-semibold tracking-normal text-muted-foreground">
                       {label}
                     </span>
-                    <span className="mt-0.5 block break-words font-inter text-sm font-medium leading-6 text-[var(--brand-text)]">
+                    <span className="mt-0.5 block break-words font-sans text-sm font-medium leading-6 text-foreground">
                       {value}
                     </span>
                   </span>
@@ -51,7 +51,7 @@ export default function HomeTeam() {
                       target={href.startsWith('http') ? '_blank' : undefined}
                       rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                       onClick={() => event && trackConversion(event, { location: 'home_team' })}
-                      className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-[var(--brand-surface-soft)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)] focus-visible:ring-inset"
+                      className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                     >
                       {inner}
                     </a>

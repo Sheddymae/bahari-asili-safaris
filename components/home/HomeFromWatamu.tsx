@@ -29,26 +29,26 @@ export default function HomeFromWatamu() {
     <Section aria-labelledby="home-watamu-title">
       <Container className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
         <div className="min-w-0">
-          <h2 id="home-watamu-title" className="font-poppins text-3xl font-bold leading-tight tracking-tight text-[var(--brand-text)] sm:text-4xl lg:text-5xl">{c.watamu.title}</h2>
-          <p className="mt-5 font-inter text-base leading-7 text-[var(--brand-text-muted)]">{c.watamu.body}</p>
-          <p className="mt-4 font-inter text-sm leading-6 text-[var(--brand-text-muted)]">{c.watamu.note}</p>
+          <h2 id="home-watamu-title" className="font-sans text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">{c.watamu.title}</h2>
+          <p className="mt-5 font-sans text-base leading-7 text-muted-foreground">{c.watamu.body}</p>
+          <p className="mt-4 font-sans text-sm leading-6 text-muted-foreground">{c.watamu.note}</p>
           <Link href="/destinations" className={`${buttonVariants({ variant: 'primary', size: 'lg' })} mt-6`}>
             {c.watamu.cta} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
           </Link>
         </div>
         <Card className="min-w-0">
-          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)] gap-2 bg-[var(--brand-sand)] px-4 py-3 font-inter text-[10px] font-bold uppercase tracking-wider text-[var(--brand-text-muted)] sm:gap-3 sm:px-5 sm:text-xs">
+          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)] gap-2 bg-surface px-4 py-3 font-sans text-[10px] font-semibold tracking-normal text-muted-foreground sm:gap-3 sm:px-5 sm:text-xs">
             <span className="min-w-0 break-words">{c.watamu.colDestination}</span>
             <span className="min-w-0 break-words">{c.watamu.colProgrammes}</span>
             <span className="min-w-0 break-words">{c.watamu.colLength}</span>
           </div>
-          <ul className="divide-y divide-[var(--brand-border)]">
+          <ul className="divide-y divide-border">
             {rows.map((row) => (
               <li key={row.key}>
-                <Link href={`/destinations/${row.key}`} className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2 px-4 py-4 transition-colors hover:bg-[var(--brand-surface-soft)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)] focus-visible:ring-inset sm:gap-3 sm:px-5">
-                  <span className="min-w-0 break-words font-poppins text-sm font-semibold leading-5 text-[var(--brand-text)]">{row.name}</span>
-                  <span className="min-w-0 break-words font-inter text-xs leading-5 text-[var(--brand-text-muted)] sm:text-sm">{unit(row.count, row.count === 1 ? c.units.programme : c.units.programmes)}</span>
-                  <span className="min-w-0 break-words font-inter text-xs leading-5 text-[var(--brand-text-muted)] sm:text-sm">{unit(row.min === row.max ? row.min : `${row.min}–${row.max}`, row.max === 1 ? c.units.day : c.units.days)}</span>
+                <Link href={`/destinations/${row.key}`} className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2 px-4 py-4 transition-colors hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:gap-3 sm:px-5">
+                  <span className="min-w-0 break-words font-sans text-sm font-semibold leading-5 text-foreground">{row.name}</span>
+                  <span className="min-w-0 break-words font-sans text-xs leading-5 text-muted-foreground sm:text-sm">{unit(row.count, row.count === 1 ? c.units.programme : c.units.programmes)}</span>
+                  <span className="min-w-0 break-words font-sans text-xs leading-5 text-muted-foreground sm:text-sm">{unit(row.min === row.max ? row.min : `${row.min}–${row.max}`, row.max === 1 ? c.units.day : c.units.days)}</span>
                 </Link>
               </li>
             ))}
