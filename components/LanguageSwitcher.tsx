@@ -140,7 +140,7 @@ export default function LanguageSwitcher({ onDark = false }: { onDark?: boolean 
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-controls="navbar-language-options"
+        aria-controls={open ? 'navbar-language-options' : undefined}
         aria-label={`${t.nav.switchLanguage}: ${current.native}`}
         onClick={() => (open ? closeMenu() : openMenu(true))}
         className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-3 font-inter text-xs font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)] focus-visible:ring-offset-2 ${

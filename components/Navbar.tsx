@@ -189,7 +189,7 @@ export default function Navbar() {
               onClick={() => setIsMobileOpen(!isMobileOpen)}
               aria-label={isMobileOpen ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={isMobileOpen}
-              aria-controls="mobile-menu"
+              aria-controls={isMobileOpen ? 'mobile-menu' : undefined}
               className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--radius-sm)] xl:hidden ${headerText} ${headerHover} ${focusRing}`}
             >
               {isMobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
