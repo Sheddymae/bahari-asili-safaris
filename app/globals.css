@@ -1,57 +1,32 @@
 /* Bahari Asili Safaris — global presentation layer. */
 @import './brand.css';
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Single source of truth for semantic Tailwind tokens. */
-  --ocean: var(--brand-primary-deep);
-  --sand: var(--brand-sand);
-  --orange: var(--brand-primary);
-  --dark: var(--brand-text);
-  --background: 0 0% 100%;
-  --foreground: 215 28% 17%;
-  --card: 0 0% 100%;
-  --card-foreground: 215 28% 17%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 215 28% 17%;
-  --primary: 25 95% 53%;
-  --primary-hover: 22 91% 48%;
-  --primary-foreground: 210 8% 9%;
-  --secondary: 39 34% 93%;
-  --secondary-foreground: 215 28% 17%;
-  --muted: 150 12% 96%;
-  --muted-foreground: 203 13% 37%;
-  --accent: 25 95% 53%;
-  --accent-foreground: 210 8% 9%;
-  --destructive: 0 72% 45%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 188 15% 87%;
-  --input: 188 15% 87%;
-  --ring: 16 79% 34%;
   --container-width: var(--container-max);
 }
 
 @layer base {
   * { @apply border-border; }
-  body { @apply bg-white text-gray-800 font-inter antialiased; overflow-x: clip; }
-  h1, h2, h3, h4, h5, h6 { @apply font-poppins; }
+  body { @apply bg-background text-foreground font-sans antialiased; overflow-x: clip; }
+  h1, h2, h3, h4, h5, h6 { @apply font-sans; }
   img, svg, video, canvas { max-width: 100%; }
   button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 }
 
 @layer utilities {
-  .font-poppins { font-family: 'Poppins', sans-serif; }
-  .font-inter { font-family: 'Inter', sans-serif; }
-  .text-ocean { color: var(--brand-primary-deep); }
-  .text-orange { color: var(--brand-primary-deep); }
-  .bg-ocean { background-color: var(--brand-text); color: #FFFFFF; }
-  .bg-orange { background-color: var(--brand-primary); color: var(--brand-on-primary); }
-  .bg-sand { background-color: var(--brand-sand); }
-  .border-ocean { border-color: var(--brand-primary-deep); }
+  /* Legacy class names resolve to the single typeface and palette. */
+  .font-poppins { @apply font-sans; }
+  .font-inter { @apply font-sans; }
+  .text-ocean { @apply text-foreground; }
+  .text-orange { @apply text-foreground; }
+  .bg-ocean { @apply bg-foreground text-background; }
+  .bg-orange { @apply bg-primary text-primary-foreground; }
+  .bg-sand { @apply bg-secondary; }
+  .border-ocean { @apply border-border; }
   .section-padding { @apply px-4 sm:px-6 lg:px-8; }
 }
 

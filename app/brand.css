@@ -64,9 +64,9 @@
   --content-max: 760px;
   --text-measure: 68ch;
 
-  /* Type scale. Poppins carries headings; Inter carries body and UI text. */
-  --font-display: 'Poppins', 'Inter', Arial, sans-serif;
-  --font-body: 'Inter', Arial, sans-serif;
+  /* Type scale. Inter carries every web role; non-Latin locales use the system fallback. */
+  --font-display: var(--font-sans), Arial, sans-serif;
+  --font-body: var(--font-sans), Arial, sans-serif;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;

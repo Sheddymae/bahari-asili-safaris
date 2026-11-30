@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "check:design": "node scripts/check-design-tokens.mjs",
     "check:i18n": "node scripts/check-language-fallbacks.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "verify:ai": "node scripts/verify-ai-content.mjs",

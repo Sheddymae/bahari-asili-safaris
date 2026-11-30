@@ -1,8 +1,10 @@
 import './globals.css';
+import './tokens.css';
 import './responsive.css';
 import 'flag-icons/css/flag-icons.min.css';
 import type { Metadata } from 'next';
 import { cookies, headers } from 'next/headers';
+import { sans } from '@/lib/fonts';
 import { translations, type Locale } from '@/lib/i18n';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { LanguageProvider } from '@/contexts/LanguageContext';
@@ -52,9 +54,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const candidateLocale = headerLocale || cookieLocale || 'en';
   const initialLocale: Locale = Object.prototype.hasOwnProperty.call(translations, candidateLocale) ? candidateLocale as Locale : 'en';
   return (
-    <html lang={initialLocale} dir={initialLocale === 'ar' ? 'rtl' : 'ltr'} className="scroll-smooth bg-sand-50">
-      <body className="bg-sand-50">
-        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ocean-600">Skip to main content</a>
+    <html lang={initialLocale} dir={initialLocale === 'ar' ? 'rtl' : 'ltr'} className={`${sans.variable} scroll-smooth bg-background`}>
+      <body className="bg-background text-foreground font-sans">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring">Skip to main content</a>
         <AuthProvider>
           <LanguageProvider initialLocale={initialLocale}>
             <SessionGuard />
