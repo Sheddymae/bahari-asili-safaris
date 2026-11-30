@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { safaris } from '@/lib/tours-data';
 import { prefersReducedMotion } from '@/lib/animation-utils';
+import { Button } from '@/components/ui/Button';
 
 interface BookingOverlayProps {
   isOpen: boolean;
@@ -159,19 +160,19 @@ export default function BookingOverlay({
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="sticky top-0 bg-white border-b border-sand-100 px-6 sm:px-8 py-6 flex items-center justify-between">
+        <div className="sticky top-0 bg-white border-b border-border px-6 sm:px-8 py-6 flex items-center justify-between">
           <div>
-            <h2 id="booking-overlay-title" className="font-poppins font-bold text-2xl sm:text-3xl text-foreground">
+            <h2 id="booking-overlay-title" className="font-sans font-bold text-2xl sm:text-3xl text-foreground">
               {t.bookingOverlay.title}
             </h2>
-            <p className="font-inter text-sm text-foreground mt-1">
+            <p className="font-sans text-sm text-foreground mt-1">
               {t.bookingOverlay.subtitle}
             </p>
           </div>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="p-2 hover:bg-sand-50 rounded-full transition-colors"
+            className="p-2 hover:bg-surface rounded-full transition-colors"
           >
             <X className="w-5 h-5 text-muted-foreground" />
           </button>
@@ -181,24 +182,24 @@ export default function BookingOverlay({
         <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-8">
           {/* Where? */}
           <div>
-            <label className="block font-poppins font-bold text-lg text-foreground mb-2">
+            <label className="block font-sans font-bold text-lg text-foreground mb-2">
               {t.bookingOverlay.whereStep}
             </label>
-            <p className="font-inter text-sm text-foreground mb-4">
+            <p className="font-sans text-sm text-foreground mb-4">
               {t.bookingOverlay.whereDesc}
             </p>
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setShowDestinationMenu(!showDestinationMenu)}
-                className="w-full px-4 py-3 bg-sand-50 border border-sand-200 rounded-xl font-inter text-foreground font-medium flex items-center justify-between hover:border-safari-400 transition-colors"
+                className="w-full px-4 py-3 bg-surface border border-border rounded-xl font-sans text-foreground font-medium flex items-center justify-between hover:border-foreground transition-colors"
               >
                 <span>{destination || t.bookingOverlay.selectDest}</span>
                 <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${showDestinationMenu ? 'rotate-180' : ''}`} />
               </button>
 
               {showDestinationMenu && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-sand-200 rounded-xl shadow-lg overflow-y-auto max-h-64 z-10">
+                <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-border rounded-xl shadow-lg overflow-y-auto max-h-64 z-10">
                   {destinations.map(d => (
                     <button
                       key={d.value}
@@ -207,7 +208,7 @@ export default function BookingOverlay({
                         setDestination(d.label);
                         setShowDestinationMenu(false);
                       }}
-                      className="w-full text-left px-4 py-3 hover:bg-sand-50 font-inter text-foreground transition-colors border-b border-sand-100 last:border-0"
+                      className="w-full text-left px-4 py-3 hover:bg-surface font-sans text-foreground transition-colors border-b border-border last:border-0"
                     >
                       {d.label}
                     </button>
@@ -221,31 +222,31 @@ export default function BookingOverlay({
           <div className="grid sm:grid-cols-2 gap-8">
             {/* Adults & Children */}
             <div>
-              <label className="block font-poppins font-bold text-lg text-foreground mb-2">
+              <label className="block font-sans font-bold text-lg text-foreground mb-2">
                 {t.bookingOverlay.peopleStep}
               </label>
-              <p className="font-inter text-sm text-foreground mb-4">
+              <p className="font-sans text-sm text-foreground mb-4">
                 {t.bookingOverlay.peopleDesc}
               </p>
               <div className="space-y-4">
                 {/* Adults */}
-                <div className="flex items-center justify-between bg-sand-50 rounded-xl p-4 border border-sand-200">
-                  <span className="font-inter font-medium text-foreground">{t.bookingOverlay.adultsLabel}</span>
+                <div className="flex items-center justify-between bg-surface rounded-xl p-4 border border-border">
+                  <span className="font-sans font-medium text-foreground">{t.bookingOverlay.adultsLabel}</span>
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={() => setAdults(a => Math.max(1, a - 1))}
-                      className="p-1 hover:bg-white rounded-lg transition-colors"
+                      className="p-1 hover:bg-white rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       <Minus className="w-4 h-4 text-foreground" />
                     </button>
-                    <span className="font-inter font-bold text-lg text-foreground w-8 text-center">
+                    <span className="font-sans font-bold text-lg text-foreground w-8 text-center">
                       {adults}
                     </span>
                     <button
                       type="button"
                       onClick={() => setAdults(a => a + 1)}
-                      className="p-1 hover:bg-white rounded-lg transition-colors"
+                      className="p-1 hover:bg-white rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       <Plus className="w-4 h-4 text-foreground" />
                     </button>
@@ -253,23 +254,23 @@ export default function BookingOverlay({
                 </div>
 
                 {/* Children */}
-                <div className="flex items-center justify-between bg-sand-50 rounded-xl p-4 border border-sand-200">
-                  <span className="font-inter font-medium text-foreground">{t.bookingOverlay.childrenLabel}</span>
+                <div className="flex items-center justify-between bg-surface rounded-xl p-4 border border-border">
+                  <span className="font-sans font-medium text-foreground">{t.bookingOverlay.childrenLabel}</span>
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={handleRemoveChild}
-                      className="p-1 hover:bg-white rounded-lg transition-colors"
+                      className="p-1 hover:bg-white rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       <Minus className="w-4 h-4 text-foreground" />
                     </button>
-                    <span className="font-inter font-bold text-lg text-foreground w-8 text-center">
+                    <span className="font-sans font-bold text-lg text-foreground w-8 text-center">
                       {children}
                     </span>
                     <button
                       type="button"
                       onClick={handleAddChild}
-                      className="p-1 hover:bg-white rounded-lg transition-colors"
+                      className="p-1 hover:bg-white rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       <Plus className="w-4 h-4 text-foreground" />
                     </button>
@@ -281,16 +282,16 @@ export default function BookingOverlay({
             {/* Kids Ages */}
             {children > 0 && (
               <div>
-                <label className="block font-poppins font-bold text-lg text-foreground mb-2">
+                <label className="block font-sans font-bold text-lg text-foreground mb-2">
                   {t.bookingOverlay.kidsStep}
                 </label>
-                <p className="font-inter text-sm text-foreground mb-4">
+                <p className="font-sans text-sm text-foreground mb-4">
                   {t.bookingOverlay.kidsDesc}
                 </p>
                 <div className="space-y-3 max-h-48 overflow-y-auto">
                   {childrenList.map((child, idx) => (
                     <div key={child.id} className="flex items-center gap-3">
-                      <span className="font-inter text-sm font-medium text-foreground w-16">
+                      <span className="font-sans text-sm font-medium text-foreground w-16">
                         {t.bookingOverlay.childIndexLabel} {idx + 1}:
                       </span>
                       <select
@@ -298,7 +299,7 @@ export default function BookingOverlay({
                         onChange={e =>
                           updateChildAge(child.id, parseInt(e.target.value))
                         }
-                        className="flex-1 px-3 py-2 bg-sand-50 border border-sand-200 rounded-lg font-inter text-sm text-foreground focus:border-safari-400 focus:outline-none"
+                        className="flex-1 px-3 py-2 bg-surface border border-border rounded-lg font-sans text-sm text-foreground focus:border-foreground focus:outline-none"
                       >
                         {childAges.map(age => (
                           <option key={age} value={age}>
@@ -316,10 +317,10 @@ export default function BookingOverlay({
           {/* Dates */}
           <div className="grid sm:grid-cols-2 gap-8">
             <div>
-              <label className="block font-poppins font-bold text-lg text-foreground mb-2">
+              <label className="block font-sans font-bold text-lg text-foreground mb-2">
                 {t.bookingOverlay.whenStep}
               </label>
-              <p className="font-inter text-sm text-foreground mb-4">
+              <p className="font-sans text-sm text-foreground mb-4">
                 {t.bookingOverlay.whenDesc}
               </p>
               <div className="relative">
@@ -327,16 +328,16 @@ export default function BookingOverlay({
                   type="date"
                   value={arrivalDate}
                   onChange={e => setArrivalDate(e.target.value)}
-                  className="w-full px-4 py-3 bg-sand-50 border border-sand-200 rounded-xl font-inter text-foreground font-medium focus:border-safari-400 focus:outline-none"
+                  className="w-full px-4 py-3 bg-surface border border-border rounded-xl font-sans text-foreground font-medium focus:border-foreground focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block font-poppins font-bold text-lg text-foreground mb-2">
+              <label className="block font-sans font-bold text-lg text-foreground mb-2">
                 {t.bookingOverlay.departureStep}
               </label>
-              <p className="font-inter text-sm text-foreground mb-4">
+              <p className="font-sans text-sm text-foreground mb-4">
                 {t.bookingOverlay.departureDesc}
               </p>
               <div className="relative">
@@ -344,7 +345,7 @@ export default function BookingOverlay({
                   type="date"
                   value={departureDate}
                   onChange={e => setDepartureDate(e.target.value)}
-                  className="w-full px-4 py-3 bg-sand-50 border border-sand-200 rounded-xl font-inter text-foreground font-medium focus:border-safari-400 focus:outline-none"
+                  className="w-full px-4 py-3 bg-surface border border-border rounded-xl font-sans text-foreground font-medium focus:border-foreground focus:outline-none"
                 />
               </div>
             </div>
@@ -352,20 +353,23 @@ export default function BookingOverlay({
 
           {/* CTA */}
           <div className="flex gap-4 pt-4">
-            <button
+            <Button
               type="button"
+              variant="secondary"
+              size="lg"
               onClick={onClose}
-              className="flex-1 px-6 py-4 bg-sand-100 hover:bg-sand-200 text-foreground font-poppins font-bold rounded-xl transition-colors"
+              className="flex-1"
             >
               {t.bookingOverlay.cancel}
-            </button>
-            <button
+            </Button>
+            <Button
               type="submit"
+              size="lg"
               disabled={isSubmitting}
-              className="flex-1 px-6 py-4 bg-safari-500 hover:bg-safari-600 disabled:opacity-75 text-white font-poppins font-bold rounded-xl transition-colors"
+              className="flex-1"
             >
               {isSubmitting ? t.bookingOverlay.submitting : t.bookingOverlay.inquireNow}
-            </button>
+            </Button>
           </div>
         </form>
       </div>

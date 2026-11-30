@@ -169,9 +169,9 @@ export default function LanguageFloatingSelector() {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className={[
-                    'group absolute bottom-0 left-0 flex items-center justify-center rounded-full border bg-white shadow-md transition-shadow hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-700 focus-visible:ring-offset-2',
+                    'group absolute bottom-0 left-0 flex items-center justify-center rounded-full border bg-white shadow-md transition-shadow hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                     isActive
-                      ? 'border-ocean-700 ring-2 ring-ocean-700/40'
+                      ? 'border-foreground ring-2 ring-foreground/20'
                       : 'border-border',
                     isOuterFlag ? 'h-9 w-9' : 'h-7 w-7',
                   ].join(' ')}
@@ -202,7 +202,7 @@ export default function LanguageFloatingSelector() {
                     {isActive && (
                       <motion.span
                         aria-hidden="true"
-                        className="pointer-events-none absolute -inset-1 rounded-full border border-ocean-700/45"
+                        className="pointer-events-none absolute -inset-1 rounded-full border border-foreground/30"
                         animate={
                           prefersReducedMotion
                             ? { opacity: 1 }
@@ -220,7 +220,7 @@ export default function LanguageFloatingSelector() {
                   <span className="sr-only">{lang.label}</span>
 
                   <span
-                    className="pointer-events-none absolute left-1/2 top-[-2.5rem] z-[9999] -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2.5 py-1.5 font-inter text-[11px] text-white opacity-0 shadow-lg transition-all duration-150 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                    className="pointer-events-none absolute left-1/2 top-[-2.5rem] z-[9999] -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2.5 py-1.5 font-sans text-[11px] text-white opacity-0 shadow-lg transition-all duration-150 group-hover:-translate-y-0.5 group-hover:opacity-100"
                     aria-hidden="true"
                   >
                     {lang.native}
@@ -255,10 +255,10 @@ export default function LanguageFloatingSelector() {
           whileHover={prefersReducedMotion ? undefined : { scale: open ? 1.08 : 1.05 }}
           whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
           transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-foreground/15 bg-white/95 shadow-md backdrop-blur-sm transition-shadow hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-700 focus-visible:ring-offset-2 sm:h-[52px] sm:w-[52px]"
+          className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-foreground/15 bg-white/95 shadow-md backdrop-blur-sm transition-shadow hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:h-[52px] sm:w-[52px]"
         >
           <motion.span
-            className="absolute inset-0 rounded-full border border-ocean-700/0"
+            className="absolute inset-0 rounded-full border border-foreground/0"
             aria-hidden="true"
             animate={
               prefersReducedMotion || open
@@ -278,7 +278,7 @@ export default function LanguageFloatingSelector() {
           />
 
           <span
-            className="pointer-events-none absolute left-1/2 top-[-2.25rem] hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-1 font-inter text-[11px] text-white opacity-0 shadow-sm transition-all duration-150 group-hover:-translate-y-0.5 group-hover:opacity-100 sm:block"
+            className="pointer-events-none absolute left-1/2 top-[-2.25rem] hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-1 font-sans text-[11px] text-white opacity-0 shadow-sm transition-all duration-150 group-hover:-translate-y-0.5 group-hover:opacity-100 sm:block"
             aria-hidden="true"
           >
             {currentLanguage?.native ?? locale}
@@ -305,7 +305,7 @@ export default function LanguageFloatingSelector() {
                   : { opacity: 0, y: 4, scale: 0.98 }
               }
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none absolute bottom-[60px] left-0 whitespace-nowrap rounded-full border border-white/70 bg-white/90 px-3 py-1.5 font-inter text-[11px] font-medium text-foreground shadow-lg backdrop-blur-md sm:bottom-[64px]"
+              className="pointer-events-none absolute bottom-[60px] left-0 whitespace-nowrap rounded-full border border-white/70 bg-white/90 px-3 py-1.5 font-sans text-[11px] font-medium text-foreground shadow-lg backdrop-blur-md sm:bottom-[64px]"
               role="status"
               aria-live="polite"
             >

@@ -29,14 +29,14 @@ export function SectionHeader({
     >
       <Heading
         className={cn(
-          'font-poppins text-3xl font-bold leading-tight tracking-tight text-[var(--brand-text)] sm:text-4xl lg:text-5xl',
+          'font-sans text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl',
           align === 'center' && 'mx-auto'
         )}
       >
         {title}
       </Heading>
       {description ? (
-        <p className="mt-4 font-inter text-base leading-relaxed text-[var(--brand-text-muted)]">
+        <p className="mt-4 font-sans text-base leading-relaxed text-muted-foreground">
           {description}
         </p>
       ) : null}

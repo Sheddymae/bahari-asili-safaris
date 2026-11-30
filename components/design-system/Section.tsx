@@ -9,10 +9,10 @@ export interface SectionProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 const toneClasses: Record<SectionTone, string> = {
-  white: 'bg-[var(--brand-bg)] text-[var(--brand-text)]',
-  sand: 'bg-[var(--brand-sand)] text-[var(--brand-text)]',
-  soft: 'bg-[var(--brand-surface-soft)] text-[var(--brand-text)]',
-  dark: 'bg-ink-950 text-white',
+  white: 'bg-background text-foreground',
+  sand: 'bg-surface text-foreground',
+  soft: 'bg-surface text-foreground',
+  dark: 'bg-foreground text-background',
 };
 
 export function Section({ className, tone = 'white', ...props }: SectionProps) {

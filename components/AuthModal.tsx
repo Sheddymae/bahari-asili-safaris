@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { X, Mail, Lock, User, Eye, EyeOff, AlertCircle, Loader2, ShieldCheck, ArrowLeft } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { Button } from '@/components/ui/Button';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -332,17 +333,17 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signin', red
     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
       <div className="relative bg-white rounded-[4px] shadow-xl w-full max-w-md overflow-hidden z-10">
-        <div className="bg-[var(--brand-primary)] px-8 pt-8 pb-6 text-white relative">
-          <button onClick={onClose} aria-label="Close" className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors">
+        <div className="bg-foreground px-8 pt-8 pb-6 text-background relative">
+          <button onClick={onClose} aria-label="Close" className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
             <X className="w-4 h-4" />
           </button>
-          <div className="w-12 h-12 bg-white/20 rounded-[4px] flex items-center justify-center mb-4">
-            {mode === 'verify' ? <ShieldCheck className="w-6 h-6 text-white" /> : <User className="w-6 h-6 text-white" />}
+          <div className="w-12 h-12 bg-white/10 rounded-[4px] flex items-center justify-center mb-4">
+            {mode === 'verify' ? <ShieldCheck className="w-6 h-6 text-background" /> : <User className="w-6 h-6 text-background" />}
           </div>
-          <h2 className="font-poppins font-bold text-2xl">
+          <h2 className="font-sans font-semibold text-2xl">
             {mode === 'verify' ? copy.title : mode === 'signin' ? t.auth.signInTitle : t.auth.signUpTitle}
           </h2>
-          <p className="font-inter text-white text-sm mt-1">
+          <p className="font-sans text-background text-sm mt-1">
             {mode === 'verify' ? copy.desc : mode === 'signin' ? t.auth.signInDesc : t.auth.signUpDesc}
           </p>
         </div>
@@ -352,13 +353,13 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signin', red
             <>
               <div className="flex bg-muted rounded-[4px] p-1 mb-6">
                 {(['signin', 'signup'] as const).map((m) => (
-                  <button key={m} type="button" onClick={() => switchMode(m)} className={`flex-1 py-2 font-inter font-medium text-sm rounded-lg transition-all ${mode === m ? 'bg-white text-ocean-700 shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}>
+                  <button key={m} type="button" onClick={() => switchMode(m)} className={`flex-1 py-2 font-sans font-medium text-sm rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === m ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}>
                     {m === 'signin' ? t.auth.signInTab : t.auth.signUpTab}
                   </button>
                 ))}
               </div>
 
-              <button onClick={handleGoogle} disabled={loading} className="w-full flex items-center justify-center gap-3 border border-border rounded-[4px] py-3 font-inter font-medium text-foreground hover:bg-muted transition-all mb-4 disabled:opacity-50">
+              <Button variant="secondary" onClick={handleGoogle} disabled={loading} className="mb-4 w-full gap-3">
                 <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                   <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -366,11 +367,11 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signin', red
                   <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
                 </svg>
                 {t.auth.googleBtn}
-              </button>
+              </Button>
 
               <div className="flex items-center gap-3 mb-4">
                 <div className="flex-1 h-px bg-muted" />
-                <span className="font-inter text-xs text-muted-foreground">{t.auth.orDivider}</span>
+                <span className="font-sans text-xs text-muted-foreground">{t.auth.orDivider}</span>
                 <div className="flex-1 h-px bg-muted" />
               </div>
             </>
@@ -378,11 +379,11 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signin', red
 
           {mode === 'verify' ? (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="rounded-[4px] bg-ocean-50 border border-ocean-100 p-4">
-                <p className="text-sm text-ocean-900 break-all"><strong>{email}</strong></p>
+              <div className="rounded-[4px] bg-surface border border-border p-4">
+                <p className="text-sm text-foreground break-all"><strong>{email}</strong></p>
               </div>
               <div>
-                <label className="font-inter text-sm font-medium text-foreground block mb-1.5">{copy.code}</label>
+                <label className="font-sans text-sm font-medium text-foreground block mb-1.5">{copy.code}</label>
                 <input
                   type="text"
                   inputMode="numeric"
@@ -392,56 +393,56 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signin', red
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 8))}
                   placeholder={copy.codePlaceholder}
-                  className="w-full text-center tracking-[0.35em] text-xl font-semibold border border-border rounded-[4px] px-4 py-3 bg-muted outline-none focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100"
+                  className="w-full text-center tracking-[0.35em] text-xl font-semibold border border-border rounded-[4px] px-4 py-3 bg-muted outline-none focus:border-foreground focus:ring-2 focus:ring-ring"
                 />
               </div>
-              {error && <div className="flex items-start gap-2 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-[4px] px-4 py-3"><AlertCircle className="w-4 h-4 text-destructive flex-shrink-0 mt-0.5" /><p className="font-inter text-sm text-destructive">{error}</p></div>}
-              {success && <div className="bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/30 rounded-[4px] px-4 py-3"><p className="font-inter text-sm text-primary">{success}</p></div>}
-              <button type="submit" disabled={loading} className="w-full bg-[var(--brand-primary)] hover:bg-[var(--brand-primary)] disabled:opacity-60 text-white font-poppins font-semibold py-3.5 rounded-[4px] transition-all flex items-center justify-center gap-2">
+              {error && <div className="flex items-start gap-2 bg-surface border border-border rounded-[4px] px-4 py-3"><AlertCircle className="w-4 h-4 text-destructive flex-shrink-0 mt-0.5" /><p className="font-sans text-sm text-destructive">{error}</p></div>}
+              {success && <div className="bg-surface border border-border rounded-[4px] px-4 py-3"><p className="font-sans text-sm text-foreground">{success}</p></div>}
+              <Button type="submit" size="lg" disabled={loading} className="w-full">
                 {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> {t.auth.processing}</> : <><ShieldCheck className="w-4 h-4" /> {copy.verify}</>}
-              </button>
+              </Button>
               <div className="grid grid-cols-2 gap-3">
-                <button type="button" onClick={() => switchMode('signin')} className="rounded-[4px] border border-border py-3 font-medium flex items-center justify-center gap-2"><ArrowLeft className="w-4 h-4" />{copy.back}</button>
-                <button type="button" onClick={resendCode} disabled={resending} className="rounded-[4px] border border-ocean-200 text-ocean-700 py-3 font-medium disabled:opacity-60">{resending ? t.auth.processing : copy.resend}</button>
+                <Button type="button" variant="secondary" onClick={() => switchMode('signin')}><ArrowLeft className="w-4 h-4" />{copy.back}</Button>
+                <Button type="button" variant="secondary" onClick={resendCode} disabled={resending}>{resending ? t.auth.processing : copy.resend}</Button>
               </div>
             </form>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {mode === 'signup' && (
                 <div>
-                  <label className="font-inter text-sm font-medium text-foreground block mb-1.5">{t.auth.fullName}</label>
+                  <label className="font-sans text-sm font-medium text-foreground block mb-1.5">{t.auth.fullName}</label>
                   <div className="relative">
                     <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                    <input type="text" required value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder={t.auth.fullNamePlaceholder} className="w-full pl-10 pr-4 py-3 border border-border rounded-[4px] font-inter text-sm text-foreground outline-none focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100 transition-all bg-muted" />
+                    <input type="text" required value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder={t.auth.fullNamePlaceholder} className="w-full pl-10 pr-4 py-3 border border-border rounded-[4px] font-sans text-sm text-foreground outline-none focus:border-foreground focus:ring-2 focus:ring-ring transition-all bg-muted" />
                   </div>
                 </div>
               )}
 
               <div>
-                <label className="font-inter text-sm font-medium text-foreground block mb-1.5">{t.auth.email}</label>
+                <label className="font-sans text-sm font-medium text-foreground block mb-1.5">{t.auth.email}</label>
                 <div className="relative">
                   <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                  <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.auth.emailPlaceholder} className="w-full pl-10 pr-4 py-3 border border-border rounded-[4px] font-inter text-sm text-foreground outline-none focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100 transition-all bg-muted" />
+                  <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.auth.emailPlaceholder} className="w-full pl-10 pr-4 py-3 border border-border rounded-[4px] font-sans text-sm text-foreground outline-none focus:border-foreground focus:ring-2 focus:ring-ring transition-all bg-muted" />
                 </div>
               </div>
 
               <div>
-                <label className="font-inter text-sm font-medium text-foreground block mb-1.5">{t.auth.password}</label>
+                <label className="font-sans text-sm font-medium text-foreground block mb-1.5">{t.auth.password}</label>
                 <div className="relative">
                   <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                  <input type={showPassword ? 'text' : 'password'} required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={mode === 'signup' ? t.auth.passwordMin : t.auth.passwordPlaceholder} className="w-full pl-10 pr-11 py-3 border border-border rounded-[4px] font-inter text-sm text-foreground outline-none focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100 transition-all bg-muted" />
+                  <input type={showPassword ? 'text' : 'password'} required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={mode === 'signup' ? t.auth.passwordMin : t.auth.passwordPlaceholder} className="w-full pl-10 pr-11 py-3 border border-border rounded-[4px] font-sans text-sm text-foreground outline-none focus:border-foreground focus:ring-2 focus:ring-ring transition-all bg-muted" />
                   <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" aria-label={showPassword ? 'Hide password' : 'Show password'}>
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
 
-              {error && <div className="flex items-start gap-2 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-[4px] px-4 py-3"><AlertCircle className="w-4 h-4 text-destructive flex-shrink-0 mt-0.5" /><p className="font-inter text-sm text-destructive">{error}</p></div>}
-              {success && <div className="bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/30 rounded-[4px] px-4 py-3"><p className="font-inter text-sm text-primary">{success}</p></div>}
+              {error && <div className="flex items-start gap-2 bg-surface border border-border rounded-[4px] px-4 py-3"><AlertCircle className="w-4 h-4 text-destructive flex-shrink-0 mt-0.5" /><p className="font-sans text-sm text-destructive">{error}</p></div>}
+              {success && <div className="bg-surface border border-border rounded-[4px] px-4 py-3"><p className="font-sans text-sm text-foreground">{success}</p></div>}
 
-              <button type="submit" disabled={loading} className="w-full bg-[var(--brand-primary)] hover:bg-[var(--brand-primary)] disabled:opacity-60 text-white font-poppins font-semibold py-3.5 rounded-[4px] transition-all flex items-center justify-center gap-2">
+              <Button type="submit" size="lg" disabled={loading} className="w-full">
                 {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> {t.auth.processing}</> : mode === 'signin' ? t.auth.signInTab : t.auth.signUpTitle}
-              </button>
+              </Button>
             </form>
           )}
         </div>

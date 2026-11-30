@@ -17,24 +17,24 @@ interface TravellersStepProps {
 
 function Stepper({ label, value, min, onChange }: { label: string; value: number; min: number; onChange: (v: number) => void }) {
   return (
-    <div className="flex items-center justify-between bg-sand-50 rounded-xl border border-sand-200 px-5 py-4">
-      <span className="font-inter text-sm font-medium text-foreground">{label}</span>
+    <div className="flex items-center justify-between bg-surface rounded-xl border border-border px-5 py-4">
+      <span className="font-sans text-sm font-medium text-foreground">{label}</span>
       <div className="flex items-center gap-4">
         <button
           type="button"
           aria-label={`Decrease ${label}`}
           onClick={() => onChange(Math.max(min, value - 1))}
-          className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground hover:border-ocean-500 hover:text-ocean-700 transition-colors disabled:opacity-40"
+          className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground hover:border-foreground transition-colors disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           disabled={value <= min}
         >
           <Minus className="w-4 h-4" />
         </button>
-        <span className="font-poppins font-bold text-lg text-foreground w-6 text-center">{value}</span>
+        <span className="font-sans font-semibold text-lg text-foreground w-6 text-center">{value}</span>
         <button
           type="button"
           aria-label={`Increase ${label}`}
           onClick={() => onChange(value + 1)}
-          className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground hover:border-ocean-500 hover:text-ocean-700 transition-colors"
+          className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground hover:border-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <Plus className="w-4 h-4" />
         </button>

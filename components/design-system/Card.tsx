@@ -8,10 +8,7 @@ export function Card({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn(
-        'overflow-hidden rounded-[var(--radius-lg)] border border-[var(--brand-border)] bg-[var(--brand-bg)] shadow-card',
-        className
-      )}
+      className={cn('overflow-hidden rounded-lg bg-card text-card-foreground', className)}
       {...props}
     />
   );
@@ -30,10 +27,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn(
-        'font-poppins text-lg font-bold leading-snug text-[var(--brand-text)]',
-        className
-      )}
+      className={cn('font-sans text-lg font-semibold leading-snug text-foreground', className)}
       {...props}
     />
   );
@@ -45,10 +39,7 @@ export function CardText({
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn(
-        'font-inter text-sm leading-relaxed text-[var(--brand-text-muted)]',
-        className
-      )}
+      className={cn('font-sans text-sm leading-relaxed text-muted-foreground', className)}
       {...props}
     />
   );
@@ -60,10 +51,7 @@ export function CardFooter({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn(
-        'flex items-center gap-2 border-t border-[var(--brand-border)] px-5 py-4 sm:px-6',
-        className
-      )}
+      className={cn('flex items-center gap-2 border-t border-border px-5 py-4 sm:px-6', className)}
       {...props}
     />
   );

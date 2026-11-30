@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { Button } from '@/components/ui/Button';
 
 const COPY = {
   en: { title: 'Privacy & cookies', text: 'We use essential storage to remember your language and optional analytics to understand site usage. You can change your choice at any time.', accept: 'Accept analytics', reject: 'Essential only', privacy: 'Privacy policy' },
@@ -42,12 +43,12 @@ export default function CookieConsent() {
       <div className="mx-auto max-w-5xl rounded-2xl border border-border bg-white/95 p-4 shadow-2xl backdrop-blur-md sm:p-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-3xl">
-            <h2 id="cookie-title" className="font-poppins font-bold text-base text-foreground">{copy.title}</h2>
+            <h2 id="cookie-title" className="font-sans font-semibold text-base text-foreground">{copy.title}</h2>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">{copy.text} <a href="/privacy" className="font-semibold underline underline-offset-2">{copy.privacy}</a></p>
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-            <button type="button" onClick={() => choose(false)} className="rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-600">{copy.reject}</button>
-            <button type="button" onClick={() => choose(true)} className="rounded-xl bg-ocean-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-ocean-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-600">{copy.accept}</button>
+            <Button type="button" variant="secondary" size="sm" onClick={() => choose(false)}>{copy.reject}</Button>
+            <Button type="button" variant="primary" size="sm" onClick={() => choose(true)}>{copy.accept}</Button>
           </div>
         </div>
       </div>

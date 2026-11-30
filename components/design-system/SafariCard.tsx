@@ -33,9 +33,9 @@ export function SafariCard({
       <Link
         href={href}
         prefetch
-        className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)] focus-visible:ring-inset"
+        className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >
-        <div className="relative aspect-[4/3] overflow-hidden bg-[var(--brand-sand)]">
+        <div className="relative aspect-[4/3] overflow-hidden bg-surface">
           <Image
             src={image}
             alt={imageAlt}
@@ -44,21 +44,21 @@ export function SafariCard({
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
           {badge ? (
-            <span className="absolute left-3 top-3 rounded-pill bg-[var(--brand-bg)] px-3 py-1 font-inter text-xs font-semibold text-[var(--brand-text)] shadow-sm">
+            <span className="absolute left-3 top-3 rounded-pill bg-background px-3 py-1 font-sans text-xs font-semibold text-foreground shadow-sm">
               {badge}
             </span>
           ) : null}
         </div>
         <div className="p-5 sm:p-6">
-          <h3 className="font-poppins text-lg font-bold leading-snug text-[var(--brand-text)]">
+          <h3 className="font-sans text-lg font-semibold leading-snug text-foreground">
             {title}
           </h3>
           {description ? (
-            <p className="mt-2 font-inter text-sm leading-relaxed text-[var(--brand-text-muted)]">
+            <p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">
               {description}
             </p>
           ) : null}
-          <span className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-inter text-sm font-semibold text-[var(--brand-primary-deep)] underline decoration-[var(--brand-primary)] decoration-2 underline-offset-4">
+          <span className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-sans text-sm font-semibold text-foreground underline decoration-border decoration-2 underline-offset-4 transition-colors group-hover:decoration-foreground">
             {ctaLabel}
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </span>

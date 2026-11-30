@@ -12,6 +12,7 @@ import { translations } from '@/lib/i18n';
 import { type SafariBuilderResult } from '@/lib/quotation-pricing';
 import { type BookingCurrency } from '@/lib/managed-safari-pricing';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { buttonClasses } from '@/components/ui/Button';
 
 export default function SafariBuilder() {
   const { t, locale } = useLanguage();
@@ -108,8 +109,8 @@ export default function SafariBuilder() {
           {step === 2 && <InterestsStep value={interests} onChange={setInterests} />}
           {step === 3 && <DestinationsStep value={destinationSlugs} onChange={setDestinationSlugs} errors={errors} />}
           {step === 4 && <ResultStep plan={plan} planLoading={planLoading} planError={planError} requestPayload={requestPayload} adults={travellers.adults} childrenCount={travellers.children} currency={currency} onCurrencyChange={setCurrency} onSubmitted={() => {}} />}
-          {step < 4 && <div className="flex items-center justify-between mt-10 pt-6 border-t border-border"><button type="button" onClick={goBack} disabled={step === 0} className="font-inter text-sm font-medium text-muted-foreground hover:text-foreground disabled:opacity-0 flex items-center gap-1 px-2"><ChevronLeft className="w-4 h-4" /> {t.common.back}</button><button type="button" onClick={goNext} className="brand-button brand-button-primary text-white font-poppins font-semibold px-7 py-3 rounded-[4px] transition-all flex items-center gap-1.5">{t.common.continue} <ChevronRight className="w-4 h-4" /></button></div>}
-          {step === 4 && <div className="mt-8 pt-6 border-t border-border"><button type="button" onClick={goBack} className="font-inter text-sm font-medium text-muted-foreground hover:text-foreground flex items-center gap-1"><ChevronLeft className="w-4 h-4" /> {t.common.back}</button></div>}
+          {step < 4 && <div className="flex items-center justify-between mt-10 pt-6 border-t border-border"><button type="button" onClick={goBack} disabled={step === 0} className="font-sans text-sm font-medium text-muted-foreground hover:text-foreground disabled:opacity-0 flex items-center gap-1 px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"><ChevronLeft className="w-4 h-4" /> {t.common.back}</button><button type="button" onClick={goNext} className={buttonClasses('primary', 'md', 'px-7')}>{t.common.continue} <ChevronRight className="w-4 h-4" /></button></div>}
+          {step === 4 && <div className="mt-8 pt-6 border-t border-border"><button type="button" onClick={goBack} className="font-sans text-sm font-medium text-muted-foreground hover:text-foreground flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"><ChevronLeft className="w-4 h-4" /> {t.common.back}</button></div>}
         </div>
       </div>
     </section>

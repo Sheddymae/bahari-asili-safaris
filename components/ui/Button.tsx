@@ -6,8 +6,8 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 /*
-  The only place button styling lives. Orange (#F97316) appears here and nowhere else as a fill.
-  Primary label is black: 6.7:1 on orange. White would be 2.8:1 and fail accessibility.
+  The only place button styling lives. The primary orange token is used here and nowhere else as a fill.
+  Primary label is near-black (6.7:1 on orange). White would be 2.8:1 and fail accessibility.
 
   The legacy shadcn names (default, outline, destructive, link, default/icon sizes) are kept
   as aliases so existing ui primitives continue to work while pages move to the new API.

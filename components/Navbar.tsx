@@ -12,9 +12,9 @@ import AuthModal from '@/components/AuthModal';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 const FOCUS_RING =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)] focus-visible:ring-offset-2';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 const FOCUS_RING_ON_DARK =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2';
 
 const PLAN_HREF = '/build-your-safari';
 const LOCALE_PREFIX = /^\/(?:en|it|fr|es|de|ar|zh|sw)(?=\/|$)/;
@@ -26,7 +26,7 @@ const linkBase =
   'relative py-2 text-sm font-medium transition-colors motion-reduce:transition-none after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform hover:after:scale-x-100 focus-visible:outline-none focus-visible:after:scale-x-100';
 
 const menuItemBase =
-  'flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 font-inter text-sm transition-colors motion-reduce:transition-none';
+  'flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 font-sans text-sm transition-colors motion-reduce:transition-none';
 
 export default function Navbar() {
   const { t } = useLanguage();
@@ -129,10 +129,10 @@ export default function Navbar() {
   const tone = solid ? 'dark' : 'light';
   const focusRing = solid ? FOCUS_RING : FOCUS_RING_ON_DARK;
   const linkTone = solid
-    ? 'text-[var(--brand-text)] hover:text-[var(--brand-primary-deep)]'
+    ? 'text-foreground hover:text-foreground/70'
     : 'text-white hover:text-white/80';
   const iconTone = solid
-    ? 'text-[var(--brand-text)] hover:bg-[var(--brand-sand)]'
+    ? 'text-foreground hover:bg-surface'
     : 'text-white hover:bg-white/15';
   const phoneHref = `tel:${t.footer.phone.replace(/[^+\d]/g, '')}`;
   const displayName =
@@ -152,7 +152,7 @@ export default function Navbar() {
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 motion-reduce:transition-none ${
           solid
             ? 'border-b border-[var(--brand-border)] bg-white/95 shadow-[0_1px_0_0_hsl(var(--border))] backdrop-blur'
-            : 'bg-gradient-to-b from-ink-950/70 via-ink-950/35 to-transparent'
+            : 'bg-gradient-to-b from-black/70 via-black/35 to-transparent'
         }`}
       >
         <div
@@ -234,7 +234,7 @@ export default function Navbar() {
                           <Link
                             href={item.href}
                             prefetch
-                            className={`${menuItemBase} ${FOCUS_RING} text-[var(--brand-text)] hover:bg-[var(--brand-surface-soft)] focus-visible:bg-[var(--brand-surface-soft)]`}
+                            className={`${menuItemBase} ${FOCUS_RING} text-foreground hover:bg-surface focus-visible:bg-surface`}
                           >
                             {item.label}
                           </Link>
@@ -293,10 +293,10 @@ export default function Navbar() {
                       <div id="navbar-account-menu" className="absolute right-0 top-full z-50 pt-2">
                         <div role="menu" className="w-56 rounded-xl border border-line bg-card p-1.5 shadow-xl">
                           <div role="presentation" className="border-b border-line px-3 py-2">
-                            <span className="block truncate font-inter text-sm font-semibold text-[var(--brand-text)]">
+                            <span className="block truncate font-sans text-sm font-semibold text-foreground">
                               {displayName}
                             </span>
-                            <span className="block truncate font-inter text-xs text-[var(--brand-text-muted)]">
+                            <span className="block truncate font-sans text-xs text-muted-foreground">
                               {user.email}
                             </span>
                           </div>
@@ -304,9 +304,9 @@ export default function Navbar() {
                             role="menuitem"
                             href="/dashboard"
                             prefetch
-                            className={`${menuItemBase} ${FOCUS_RING} mt-1 text-[var(--brand-text)] hover:bg-[var(--brand-surface-soft)] focus-visible:bg-[var(--brand-surface-soft)]`}
+                            className={`${menuItemBase} ${FOCUS_RING} mt-1 text-foreground hover:bg-surface focus-visible:bg-surface`}
                           >
-                            <User className="h-4 w-4 text-[var(--brand-text-muted)]" aria-hidden="true" />
+                            <User className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
                             {t.authSession.myDashboard}
                           </Link>
                           <button
@@ -346,7 +346,7 @@ export default function Navbar() {
                             type="button"
                             role="menuitem"
                             onClick={() => openAuth('signin')}
-                            className={`${menuItemBase} ${FOCUS_RING} text-[var(--brand-text)] hover:bg-[var(--brand-surface-soft)] focus-visible:bg-[var(--brand-surface-soft)]`}
+                            className={`${menuItemBase} ${FOCUS_RING} text-foreground hover:bg-surface focus-visible:bg-surface`}
                           >
                             {t.nav.signIn}
                           </button>
@@ -354,7 +354,7 @@ export default function Navbar() {
                             type="button"
                             role="menuitem"
                             onClick={() => openAuth('signup')}
-                            className={`${menuItemBase} ${FOCUS_RING} text-[var(--brand-text)] hover:bg-[var(--brand-surface-soft)] focus-visible:bg-[var(--brand-surface-soft)]`}
+                            className={`${menuItemBase} ${FOCUS_RING} text-foreground hover:bg-surface focus-visible:bg-surface`}
                           >
                             {t.nav.register}
                           </button>
@@ -368,7 +368,7 @@ export default function Navbar() {
             <Link
               href={PLAN_HREF}
               prefetch
-              className={`hidden h-10 items-center rounded-lg bg-primary px-5 font-inter text-sm font-semibold text-white transition-colors motion-reduce:transition-none hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 lg:inline-flex ${solid ? '' : 'focus-visible:ring-offset-ink-950'}`}
+              className={`hidden h-10 items-center rounded-full bg-primary px-5 font-sans text-sm font-semibold text-primary-foreground transition-colors motion-reduce:transition-none hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:inline-flex`}
             >
               {t.nav.planMySafari}
             </Link>
@@ -398,7 +398,7 @@ export default function Navbar() {
                     href={item.href}
                     prefetch
                     onClick={closeMobile}
-                    className={`block py-4 font-inter text-lg font-medium text-[var(--brand-text)] ${FOCUS_RING}`}
+                    className={`block py-4 font-sans text-lg font-medium text-foreground ${FOCUS_RING}`}
                   >
                     {item.label}
                   </Link>
@@ -409,7 +409,7 @@ export default function Navbar() {
                   href="/services"
                   prefetch
                   onClick={closeMobile}
-                  className={`block py-2 font-inter text-lg font-medium text-[var(--brand-text)] ${FOCUS_RING}`}
+                  className={`block py-2 font-sans text-lg font-medium text-foreground ${FOCUS_RING}`}
                 >
                   {t.nav.services}
                 </Link>
@@ -420,7 +420,7 @@ export default function Navbar() {
                         href={item.href}
                         prefetch
                         onClick={closeMobile}
-                        className={`block py-2 font-inter text-base text-[var(--brand-text-muted)] ${FOCUS_RING}`}
+                        className={`block py-2 font-sans text-base text-muted-foreground ${FOCUS_RING}`}
                       >
                         {item.label}
                       </Link>
@@ -434,7 +434,7 @@ export default function Navbar() {
                     href={item.href}
                     prefetch
                     onClick={closeMobile}
-                    className={`block py-4 font-inter text-lg font-medium text-[var(--brand-text)] ${FOCUS_RING}`}
+                    className={`block py-4 font-sans text-lg font-medium text-foreground ${FOCUS_RING}`}
                   >
                     {item.label}
                   </Link>
@@ -445,7 +445,7 @@ export default function Navbar() {
             <div className="mt-6">
               <a
                 href={phoneHref}
-                className={`inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-line font-inter text-sm font-semibold text-[var(--brand-text)] ${FOCUS_RING}`}
+                className={`inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-line font-sans text-sm font-semibold text-foreground ${FOCUS_RING}`}
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 {t.nav.callUs} · {t.footer.phone}
@@ -460,7 +460,7 @@ export default function Navbar() {
                       href="/dashboard"
                       prefetch
                       onClick={closeMobile}
-                      className={`col-span-2 inline-flex h-12 items-center justify-center rounded-xl border border-line font-inter text-sm font-semibold text-[var(--brand-text)] ${FOCUS_RING}`}
+                      className={`col-span-2 inline-flex h-12 items-center justify-center rounded-xl border border-line font-sans text-sm font-semibold text-foreground ${FOCUS_RING}`}
                     >
                       {t.authSession.myDashboard}
                     </Link>
@@ -470,7 +470,7 @@ export default function Navbar() {
                         closeMobile();
                         void signOut();
                       }}
-                      className={`col-span-2 inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-destructive/30 font-inter text-sm font-semibold text-destructive ${FOCUS_RING}`}
+                      className={`col-span-2 inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-destructive/30 font-sans text-sm font-semibold text-destructive ${FOCUS_RING}`}
                     >
                       <LogOut className="h-4 w-4" aria-hidden="true" />
                       {t.nav.signOut}
@@ -481,14 +481,14 @@ export default function Navbar() {
                     <button
                       type="button"
                       onClick={() => openAuth('signin')}
-                      className={`inline-flex h-12 items-center justify-center rounded-xl border border-line font-inter text-sm font-semibold text-[var(--brand-text)] ${FOCUS_RING}`}
+                      className={`inline-flex h-12 items-center justify-center rounded-xl border border-line font-sans text-sm font-semibold text-foreground ${FOCUS_RING}`}
                     >
                       {t.nav.signIn}
                     </button>
                     <button
                       type="button"
                       onClick={() => openAuth('signup')}
-                      className={`inline-flex h-12 items-center justify-center rounded-xl border border-line font-inter text-sm font-semibold text-[var(--brand-text)] ${FOCUS_RING}`}
+                      className={`inline-flex h-12 items-center justify-center rounded-xl border border-line font-sans text-sm font-semibold text-foreground ${FOCUS_RING}`}
                     >
                       {t.nav.register}
                     </button>
@@ -500,7 +500,7 @@ export default function Navbar() {
               href={PLAN_HREF}
               prefetch
               onClick={closeMobile}
-              className={`mt-6 inline-flex h-12 w-full items-center justify-center rounded-xl bg-primary font-inter text-sm font-semibold text-white transition-colors motion-reduce:transition-none hover:bg-primary-hover ${FOCUS_RING}`}
+              className={`mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-primary font-sans text-sm font-semibold text-primary-foreground transition-colors motion-reduce:transition-none hover:bg-primary-hover ${FOCUS_RING}`}
             >
               {t.nav.planMySafari}
             </Link>

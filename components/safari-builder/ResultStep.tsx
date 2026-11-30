@@ -9,6 +9,7 @@ import { durationLabel } from '@/lib/format';
 import { whatsappHref } from '@/lib/contact-info';
 import type { SafariBuilderResult } from '@/lib/quotation-pricing';
 import type { BookingCurrency } from '@/lib/managed-safari-pricing';
+import { Button } from '@/components/ui/Button';
 
 interface ResultStepProps {
   plan: SafariBuilderResult | null;
@@ -160,7 +161,7 @@ export default function ResultStep({ plan, planLoading, planError, requestPayloa
         </div>
         <textarea id="specialRequests" placeholder={t.safariBuilder.result.notesLabel} rows={3} value={form.specialRequests} onChange={(e) => setForm({ ...form, specialRequests: e.target.value })} className="w-full px-4 py-3 rounded-[4px] border border-border focus:border-ocean-500 outline-none font-inter text-sm resize-none" />
         {submitState === 'error' && <p className="text-sm text-destructive font-inter">{submitError}</p>}
-        <button type="submit" disabled={submitState === 'loading'} className="w-full brand-button brand-button-primary text-white font-poppins font-semibold py-3.5 rounded-[4px] transition-all disabled:opacity-60 flex items-center justify-center gap-2">{submitState === 'loading' ? <><Loader2 className="w-4 h-4 animate-spin" /> {t.safariBuilder.result.submitting}</> : t.safariBuilder.result.submitQuoteBtn}</button>
+        <Button type="submit" size="lg" disabled={submitState === 'loading'} className="w-full">{submitState === 'loading' ? <><Loader2 className="w-4 h-4 animate-spin" /> {t.safariBuilder.result.submitting}</> : t.safariBuilder.result.submitQuoteBtn}</Button>
       </form>
     </div>
   );

@@ -27,7 +27,7 @@ const LANGUAGES: LanguageOption[] = [
 ];
 
 const FOCUS_RING =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)] focus-visible:ring-offset-2';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 
 export default function LanguageSwitcher({ tone = 'dark' }: { tone?: 'light' | 'dark' }) {
   const { locale, setLocale, t } = useLanguage();
@@ -147,8 +147,8 @@ export default function LanguageSwitcher({ tone = 'dark' }: { tone?: 'light' | '
 
   const triggerTone =
     tone === 'light'
-      ? `text-white hover:bg-white/15 focus-visible:ring-white focus-visible:ring-offset-ink-950`
-      : `text-[var(--brand-text)] hover:bg-[var(--brand-sand)]`;
+      ? `text-white hover:bg-white/15 focus-visible:ring-white`
+      : `text-foreground hover:bg-surface`;
 
   return (
     <div
@@ -201,10 +201,10 @@ export default function LanguageSwitcher({ tone = 'dark' }: { tone?: 'light' | '
                 aria-selected={selected}
                 tabIndex={index === activeIndex ? 0 : -1}
                 onClick={() => selectLanguage(language.code)}
-                className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-start font-inter text-sm transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)] ${
+                className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-start font-sans text-sm transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   selected
-                    ? 'font-semibold text-primary'
-                    : 'text-[var(--brand-text)] hover:bg-[var(--brand-surface-soft)] focus-visible:bg-[var(--brand-surface-soft)]'
+                    ? 'bg-surface font-semibold text-foreground'
+                    : 'text-foreground hover:bg-surface focus-visible:bg-surface'
                 }`}
               >
                 <span
