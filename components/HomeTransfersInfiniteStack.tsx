@@ -97,21 +97,20 @@ export default function HomeTransfersInfiniteStack({
   return (
     <section
       id="transfers"
-      className="relative overflow-hidden bg-sand-100 px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
+      className="relative overflow-hidden bg-surface px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(14,95,107,0.14),transparent_48%)]" />
       <div className="relative mx-auto max-w-7xl">
         <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/55 px-4 py-2 font-poppins text-[10px] font-bold uppercase tracking-[0.16em] text-ocean-700 shadow-sm backdrop-blur-xl">
-            <Plane className="h-3.5 w-3.5 text-safari-500" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/55 px-4 py-2 font-sans text-[10px] font-semibold tracking-normal text-foreground shadow-sm backdrop-blur-xl">
+            <Plane className="h-3.5 w-3.5 text-muted-foreground" />
             {tr.label || 'Transfers & Services'}
           </span>
-          <h2 className="mt-4 font-poppins text-3xl font-bold leading-tight text-ocean-700 sm:text-4xl lg:text-5xl">
-            {tr.title || 'We take care of'} <span className="text-safari-500">{tr.titleHighlight || 'everything'}</span>
+          <h2 className="mt-4 font-sans text-3xl font-semibold leading-tight text-foreground sm:text-4xl lg:text-5xl">
+            {tr.title || 'We take care of'} <span className="text-muted-foreground">{tr.titleHighlight || 'everything'}</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl font-inter text-sm leading-6 text-muted-foreground sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl font-sans text-sm leading-6 text-muted-foreground sm:text-base">
             {tr.subtitle || 'Private airport, coastal and safari transfers arranged around your itinerary.'}
           </p>
         </div>
@@ -136,7 +135,7 @@ export default function HomeTransfersInfiniteStack({
                 }}
                 className={`group absolute top-0 h-[430px] overflow-hidden rounded-[28px] border border-white/60 bg-white/30 shadow-[0_24px_70px_rgba(14,95,107,0.18)] backdrop-blur-2xl transition-shadow duration-500 hover:shadow-[0_30px_85px_rgba(14,95,107,0.24)] sm:h-[450px] ${isActive ? 'z-30' : 'z-10 pointer-events-none'}`}
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-white/65 via-white/25 to-ocean-700/10" />
+                <div className="absolute inset-0 bg-gradient-to-br from-white/65 via-white/25 to-transparent" />
                 <div className="relative grid h-full grid-rows-[40%_60%]">
                   <div className="relative overflow-hidden">
                     <Image
@@ -149,11 +148,11 @@ export default function HomeTransfersInfiniteStack({
                     <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
                     <div className="absolute bottom-5 left-5 right-5 flex items-end justify-center gap-3 text-center">
                       <div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-black/25 px-3 py-1.5 font-poppins text-[10px] font-extrabold tracking-[0.14em] text-white backdrop-blur-md">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-black/25 px-3 py-1.5 font-sans text-[10px] font-semibold tracking-[0.14em] text-white backdrop-blur-md">
                           <Plane className="h-3.5 w-3.5" />
                           {card.code}
                         </span>
-                        <h3 className="mt-2 font-poppins text-2xl font-bold text-white sm:text-3xl">{card.title}</h3>
+                        <h3 className="mt-2 font-sans text-2xl font-semibold text-white sm:text-3xl">{card.title}</h3>
                       </div>
                       <MapPin className="absolute bottom-1 right-1 hidden h-7 w-7 text-white/90 sm:block" />
                     </div>
@@ -161,27 +160,27 @@ export default function HomeTransfersInfiniteStack({
 
                   <div className="flex flex-col justify-between p-4 text-center sm:p-5">
                     <div>
-                      <p className="font-poppins text-xs font-bold uppercase tracking-[0.12em] text-safari-500">{card.route}</p>
-                      <p className="mt-2 font-inter text-[13px] leading-5 text-ocean-700/80">{card.description}</p>
+                      <p className="font-sans text-xs font-semibold tracking-normal text-muted-foreground">{card.route}</p>
+                      <p className="mt-2 font-sans text-[13px] leading-5 text-foreground/80">{card.description}</p>
                       <div className="mx-auto mt-3 grid w-full max-w-[540px] grid-cols-1 gap-1.5 sm:grid-cols-3">
                         {card.details.map((detail) => (
                           <div key={detail} className="flex items-center justify-center gap-1.5 rounded-xl border border-white/70 bg-white/45 px-2.5 py-2 text-center backdrop-blur-md transition-all duration-300 group-hover:bg-white/60">
-                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-safari-500" />
-                            <span className="font-inter text-[11px] leading-4 text-ocean-700/80">{detail}</span>
+                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                            <span className="font-sans text-[11px] leading-4 text-foreground/80">{detail}</span>
                           </div>
                         ))}
                       </div>
                     </div>
 
                     <div className="flex flex-wrap items-center justify-center gap-2.5">
-                      <span className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/35 px-3 py-1.5 font-inter text-xs font-semibold text-ocean-700/65 backdrop-blur-md">
-                        <Car className="h-4 w-4 text-safari-500" />
+                      <span className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/35 px-3 py-1.5 font-sans text-xs font-semibold text-foreground/65 backdrop-blur-md">
+                        <Car className="h-4 w-4 text-muted-foreground" />
                         Private transfer service
                       </span>
                       <button
                         type="button"
                         onClick={() => onBook(card.bookingValue)}
-                        className="inline-flex items-center gap-2 rounded-xl bg-ocean-700 px-4 py-2.5 font-poppins text-xs font-semibold text-white shadow-lg shadow-ocean-700/20 transition hover:-translate-y-0.5 hover:bg-ocean-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-safari-500"
+                        className="inline-flex items-center gap-2 rounded-xl bg-foreground px-4 py-2.5 font-sans text-xs font-semibold text-background shadow-lg transition hover:-translate-y-0.5 hover:bg-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         {tr.cta || 'Request your transfer'}
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -203,13 +202,13 @@ export default function HomeTransfersInfiniteStack({
               type="button"
               onClick={() => setActiveIndex(index)}
               aria-label={`Show ${card.title}`}
-              className={`h-1.5 rounded-full transition-all duration-500 ${index === activeIndex ? 'w-10 bg-safari-500' : 'w-2 bg-ocean-700/20'}`}
+              className={`h-1.5 rounded-full transition-all duration-500 ${index === activeIndex ? 'w-10 bg-primary' : 'w-2 bg-foreground/20'}`}
             />
           ))}
         </div>
 
-        <div className="mx-auto mt-7 flex max-w-2xl items-center justify-center gap-2 text-center font-inter text-xs text-muted-foreground">
-          <span className="inline-flex h-2 w-2 rounded-full bg-safari-500 shadow-[0_0_0_5px_rgba(255,122,24,0.12)]" />
+        <div className="mx-auto mt-7 flex max-w-2xl items-center justify-center gap-2 text-center font-sans text-xs text-muted-foreground">
+          <span className="inline-flex h-2 w-2 rounded-full bg-primary " />
           Auto-rotating transfer routes • pause by hovering
         </div>
       </div>

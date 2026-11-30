@@ -2,10 +2,10 @@ import Link from 'next/link';
 import type { ProgramGuide, SeasonRating } from '@/lib/program-guide';
 
 const RATING_STYLE: Record<SeasonRating, string> = {
-  Excellent: 'bg-[var(--brand-sand)] text-[var(--brand-primary-deep)] border-[var(--brand-border)]',
-  Good: 'bg-[var(--brand-bg)] text-[var(--brand-text)] border-[var(--brand-border)]',
-  Fair: 'bg-[var(--brand-surface-soft)] text-[var(--brand-text-muted)] border-[var(--brand-border)]',
-  'Not ideal': 'bg-red-50 text-red-800 border-red-200',
+  Excellent: 'bg-surface text-foreground border-border',
+  Good: 'bg-background text-foreground border-border',
+  Fair: 'bg-surface text-muted-foreground border-border',
+  'Not ideal': 'bg-surface text-foreground border-border',
 };
 
 const GUIDE_LINKS = [
@@ -26,7 +26,7 @@ function Section({
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="mb-6 rounded-2xl border border-border bg-white p-5 shadow-card sm:p-6">
-      <h2 id={`${id}-heading`} className="mb-3 font-poppins text-xl font-bold text-foreground">
+      <h2 id={`${id}-heading`} className="mb-3 font-sans text-xl font-semibold text-foreground">
         {heading}
       </h2>
       {children}
@@ -35,7 +35,7 @@ function Section({
 }
 
 function Capsule({ children }: { children: React.ReactNode }) {
-  return <p className="mb-4 border-l-4 border-ocean-600 pl-3 font-inter text-base leading-relaxed text-foreground">{children}</p>;
+  return <p className="mb-4 border-l-4 border-border pl-3 font-sans text-base leading-relaxed text-foreground">{children}</p>;
 }
 
 export default function ProgramGuideSections({
@@ -52,12 +52,12 @@ export default function ProgramGuideSections({
   return (
     <div className="program-guide">
       {showOverview && <section id="overview" aria-labelledby="overview-heading" className="mb-6 rounded-2xl border border-border bg-white p-5 shadow-card sm:p-6">
-        <h2 id="overview-heading" className="mb-3 font-poppins text-xl font-bold text-foreground">
+        <h2 id="overview-heading" className="mb-3 font-sans text-xl font-semibold text-foreground">
           {guide.name} at a glance
         </h2>
         <Capsule>{guide.answerCapsule}</Capsule>
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left font-inter text-sm">
+          <table className="w-full border-collapse text-left font-sans text-sm">
             <caption className="sr-only">Quick facts for the {guide.name}</caption>
             <tbody>
               {guide.quickFacts.map((fact) => (
@@ -75,23 +75,23 @@ export default function ProgramGuideSections({
         <Capsule>{cost.capsule}</Capsule>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <h3 className="mb-2 font-inter text-xs font-semibold uppercase tracking-wide text-primary">What is included</h3>
+            <h3 className="mb-2 font-sans text-xs font-semibold tracking-normal text-foreground">What is included</h3>
             <ul className="space-y-2">
-              {cost.includes.map((item) => <li key={item} className="font-inter text-sm leading-relaxed text-foreground">✓ {item}</li>)}
+              {cost.includes.map((item) => <li key={item} className="font-sans text-sm leading-relaxed text-foreground">✓ {item}</li>)}
             </ul>
           </div>
           <div>
-            <h3 className="mb-2 font-inter text-xs font-semibold uppercase tracking-wide text-destructive">What is not included</h3>
+            <h3 className="mb-2 font-sans text-xs font-semibold tracking-normal text-destructive">What is not included</h3>
             <ul className="space-y-2">
-              {cost.excludes.map((item) => <li key={item} className="font-inter text-sm leading-relaxed text-foreground">✕ {item}</li>)}
+              {cost.excludes.map((item) => <li key={item} className="font-sans text-sm leading-relaxed text-foreground">✕ {item}</li>)}
             </ul>
           </div>
         </div>
-        <h3 className="mb-2 mt-5 font-inter text-sm font-semibold text-foreground">What changes the price</h3>
+        <h3 className="mb-2 mt-5 font-sans text-sm font-semibold text-foreground">What changes the price</h3>
         <ul className="list-disc space-y-1.5 pl-5">
-          {cost.drivers.map((item) => <li key={item} className="font-inter text-sm leading-relaxed text-foreground">{item}</li>)}
+          {cost.drivers.map((item) => <li key={item} className="font-sans text-sm leading-relaxed text-foreground">{item}</li>)}
         </ul>
-        <p className="mt-4 font-inter text-sm leading-relaxed text-muted-foreground">{cost.highSeasonNote}</p>
+        <p className="mt-4 font-sans text-sm leading-relaxed text-muted-foreground">{cost.highSeasonNote}</p>
 </Section>
 
       <Section id="best-time" heading={`When is the best time to do the ${guide.name}?`}>
@@ -102,7 +102,7 @@ export default function ProgramGuideSections({
           ))}
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left font-inter text-sm">
+          <table className="w-full border-collapse text-left font-sans text-sm">
             <caption className="sr-only">Month-by-month season guide for the {guide.name}</caption>
             <thead>
               <tr className="border-b border-border">
@@ -124,60 +124,60 @@ export default function ProgramGuideSections({
             </tbody>
           </table>
         </div>
-        <p className="mt-3 font-inter text-xs text-muted-foreground">{bestTime.sourceNote}</p>
+        <p className="mt-3 font-sans text-xs text-muted-foreground">{bestTime.sourceNote}</p>
       </Section>
 
       <div id="who-its-for" className="grid gap-6 md:grid-cols-2 scroll-mt-28">
       <Section id="with-children" heading={`Is the ${guide.name} suitable for children?`}>
         <Capsule>{kids.capsule}</Capsule>
         <ul className="list-disc space-y-2 pl-5">
-          {kids.points.map((point) => <li key={point} className="font-inter text-sm leading-relaxed text-foreground">{point}</li>)}
+          {kids.points.map((point) => <li key={point} className="font-sans text-sm leading-relaxed text-foreground">{point}</li>)}
         </ul>
       </Section>
 
       <Section id="mobility" heading="Is it suitable for older travellers or guests with limited mobility?">
         <Capsule>{mobility.capsule}</Capsule>
         <ul className="list-disc space-y-2 pl-5">
-          {mobility.points.map((point) => <li key={point} className="font-inter text-sm leading-relaxed text-foreground">{point}</li>)}
+          {mobility.points.map((point) => <li key={point} className="font-sans text-sm leading-relaxed text-foreground">{point}</li>)}
         </ul>
       </Section>
       </div>
 
       <details id="prepare" className="mb-6 rounded-2xl border border-border bg-white p-5 shadow-card scroll-mt-28">
-        <summary className="cursor-pointer font-poppins text-xl font-bold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-600">Prepare: packing, health and travel insurance</summary>
+        <summary className="cursor-pointer font-sans text-xl font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Prepare: packing, health and travel insurance</summary>
         <div className="mt-4">
       <Section id="packing" heading={`What should I pack for the ${guide.name}?`}>
         <Capsule>{packing.capsule}</Capsule>
         <div className="grid gap-5 sm:grid-cols-2">
           {packing.groups.map((group) => (
             <div key={group.title}>
-              <h3 className="mb-2 font-inter text-xs font-semibold uppercase tracking-wide text-primary">{group.title}</h3>
+              <h3 className="mb-2 font-sans text-xs font-semibold tracking-normal text-foreground">{group.title}</h3>
               <ul className="list-disc space-y-1.5 pl-5">
-                {group.items.map((item) => <li key={item} className="font-inter text-sm leading-relaxed text-foreground">{item}</li>)}
+                {group.items.map((item) => <li key={item} className="font-sans text-sm leading-relaxed text-foreground">{item}</li>)}
               </ul>
             </div>
           ))}
         </div>
-        <h3 className="mb-2 mt-5 font-inter text-sm font-semibold text-foreground">What is supplied, and what to check</h3>
+        <h3 className="mb-2 mt-5 font-sans text-sm font-semibold text-foreground">What is supplied, and what to check</h3>
         <ul className="list-disc space-y-1.5 pl-5">
-          {packing.supplied.map((item) => <li key={item} className="font-inter text-sm leading-relaxed text-foreground">{item}</li>)}
+          {packing.supplied.map((item) => <li key={item} className="font-sans text-sm leading-relaxed text-foreground">{item}</li>)}
         </ul>
       </Section>
 
       <Section id="health-safety" heading={`Is the ${guide.name} safe? Health, vaccinations and insurance`}>
         <Capsule>{health.capsule}</Capsule>
         <ul className="list-disc space-y-2 pl-5">
-          {health.points.map((point) => <li key={point} className="font-inter text-sm leading-relaxed text-foreground">{point}</li>)}
+          {health.points.map((point) => <li key={point} className="font-sans text-sm leading-relaxed text-foreground">{point}</li>)}
         </ul>
-        <h3 className="mb-2 mt-4 font-inter text-sm font-semibold text-foreground">Sources</h3>
+        <h3 className="mb-2 mt-4 font-sans text-sm font-semibold text-foreground">Sources</h3>
         <ul className="space-y-1">
           {health.sources.map((source) => (
-            <li key={source.url} className="font-inter text-sm">
-              <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-ocean-700 underline hover:text-ocean-800">{source.label}</a>
+            <li key={source.url} className="font-sans text-sm">
+              <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-foreground underline hover:text-foreground">{source.label}</a>
             </li>
           ))}
         </ul>
-        <p className="mt-3 font-inter text-xs text-muted-foreground">
+        <p className="mt-3 font-sans text-xs text-muted-foreground">
           General guidance only, not medical advice. Confirm vaccinations, malaria tablets and entry requirements with a travel health professional and the official Kenya eTA portal.
         </p>
       </Section>
@@ -188,24 +188,24 @@ export default function ProgramGuideSections({
         <div className="divide-y divide-border">
           {guide.faqs.map((faq) => (
             <div key={faq.q} className="py-4 first:pt-0 last:pb-0">
-              <h3 className="mb-1.5 font-poppins text-base font-semibold text-foreground">{faq.q}</h3>
-              <p className="font-inter text-sm leading-relaxed text-muted-foreground">{faq.a}</p>
+              <h3 className="mb-1.5 font-sans text-base font-semibold text-foreground">{faq.q}</h3>
+              <p className="font-sans text-sm leading-relaxed text-muted-foreground">{faq.a}</p>
             </div>
           ))}
         </div>
       </Section>
 
-      <section aria-labelledby="guide-links-heading" className="mb-6 rounded-2xl border border-border bg-sand-50 p-5 sm:p-6">
-        <h2 id="guide-links-heading" className="mb-3 font-poppins text-lg font-bold text-foreground">Plan the rest of your trip</h2>
+      <section aria-labelledby="guide-links-heading" className="mb-6 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <h2 id="guide-links-heading" className="mb-3 font-sans text-lg font-semibold text-foreground">Plan the rest of your trip</h2>
         <ul className="grid gap-2 sm:grid-cols-2">
           {GUIDE_LINKS.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} className="font-inter text-sm font-semibold text-ocean-700 underline hover:text-ocean-800">{link.label}</Link>
+              <Link href={link.href} className="font-sans text-sm font-semibold text-foreground underline hover:text-foreground">{link.label}</Link>
             </li>
           ))}
           {destinationLinks.map((destination) => (
             <li key={destination.slug}>
-              <Link href={`/destinations/${destination.slug}`} className="font-inter text-sm font-semibold text-ocean-700 underline hover:text-ocean-800">
+              <Link href={`/destinations/${destination.slug}`} className="font-sans text-sm font-semibold text-foreground underline hover:text-foreground">
                 {destination.name} destination guide
               </Link>
             </li>

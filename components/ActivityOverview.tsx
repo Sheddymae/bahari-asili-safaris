@@ -16,13 +16,13 @@ export default function ActivityOverview({ bookings, invoices, documents }: { bo
   ].filter(item => item.date && Number.isFinite(new Date(item.date).getTime()))
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()).slice(0, 6);
 
-  return <section aria-labelledby="activity-overview-title" className="rounded-[4px] border bg-white p-5 sm:p-6">
-    <div className="flex items-center gap-2"><Activity className="h-5 w-5 text-ocean-700" /><h2 id="activity-overview-title" className="text-lg font-bold">Recent account activity</h2></div>
+  return <section aria-labelledby="activity-overview-title" className="rounded-xl border bg-white p-5 sm:p-6">
+    <div className="flex items-center gap-2"><Activity className="h-5 w-5 text-foreground" /><h2 id="activity-overview-title" className="text-lg font-semibold">Recent account activity</h2></div>
     <p className="mt-1 text-sm text-muted-foreground">A combined view of your reservations, invoices, and documents.</p>
     {events.length ? <ol className="mt-4 divide-y divide-border">{events.map(item => <li key={item.id} className="flex min-w-0 items-start gap-3 py-3 first:pt-1 last:pb-0">
-      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-sand-50 text-ocean-700">{item.icon === 'booking' ? <CalendarDays className="h-4 w-4" /> : item.icon === 'invoice' ? <FileText className="h-4 w-4" /> : <Inbox className="h-4 w-4" />}</span>
+      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface text-foreground">{item.icon === 'booking' ? <CalendarDays className="h-4 w-4" /> : item.icon === 'invoice' ? <FileText className="h-4 w-4" /> : <Inbox className="h-4 w-4" />}</span>
       <div className="min-w-0 flex-1"><p className="break-words text-sm font-semibold">{item.title}</p><p className="mt-1 break-words text-xs text-muted-foreground">{item.detail}</p></div>
-      <div className="shrink-0 text-right"><span className="inline-block max-w-32 break-words rounded-full bg-sand-50 px-2 py-1 text-[11px] font-medium capitalize text-foreground">{item.status}</span><p className="mt-1 text-xs text-muted-foreground">{new Date(item.date).toLocaleDateString()}</p></div>
-    </li>)}</ol> : <p className="mt-4 rounded-[4px] bg-sand-50 p-4 text-sm text-muted-foreground">Your account activity will appear here as bookings, invoices, and documents are added.</p>}
+      <div className="shrink-0 text-right"><span className="inline-block max-w-32 break-words rounded-full bg-surface px-2 py-1 text-[11px] font-medium capitalize text-foreground">{item.status}</span><p className="mt-1 text-xs text-muted-foreground">{new Date(item.date).toLocaleDateString()}</p></div>
+    </li>)}</ol> : <p className="mt-4 rounded-xl bg-surface p-4 text-sm text-muted-foreground">Your account activity will appear here as bookings, invoices, and documents are added.</p>}
   </section>;
 }

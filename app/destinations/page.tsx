@@ -23,8 +23,8 @@ export default function DestinationsPage() {
 
   return (
     <PageShell>
-      <main className="min-h-screen bg-sand-50">
-        <section className="relative isolate overflow-hidden bg-[#12343B] text-white">
+      <main className="min-h-screen bg-surface">
+        <section className="relative isolate overflow-hidden bg-foreground text-white">
           <div className="absolute inset-0 -z-20">
             <Image
               src={featured.heroImage}
@@ -35,24 +35,24 @@ export default function DestinationsPage() {
               className="object-cover opacity-35"
             />
           </div>
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102B32]/95 via-[#12343B]/80 to-[#12343B]/35" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/70 to-black/40" />
 
           <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-16 sm:px-6 sm:pb-20 sm:pt-20 lg:grid-cols-[1.15fr_.85fr] lg:items-end lg:px-8 lg:pb-24 lg:pt-24">
             <AnimateOnScroll direction="up">
               <div className="max-w-3xl">
-                <span className="mb-4 inline-flex items-center gap-2 border-l-2 border-[#F97316] pl-3 py-1 font-inter text-xs font-semibold uppercase tracking-[0.18em] text-white/90">
-                  <Compass className="h-4 w-4 text-[#FF9A50]" />
+                <span className="mb-4 inline-flex items-center gap-2 border-l-2 border-white/40 pl-3 py-1 font-sans text-xs font-semibold tracking-normal text-white/90">
+                  <Compass className="h-4 w-4 text-background/70" />
                   {t.destinationsPage.label}
                 </span>
-                <h1 className="font-poppins text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+                <h1 className="font-sans text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
                   {t.destinationsPage.title}
                 </h1>
-                <p className="mt-5 max-w-2xl font-inter text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
+                <p className="mt-5 max-w-2xl font-sans text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
                   {t.destinationsPage.description}
                 </p>
                 <a
                   href="#destination-grid"
-                  className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#F97316] px-5 py-3 font-poppins text-sm font-semibold text-[#16181A] shadow-lg shadow-black/15 transition hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#12343B]"
+                  className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-sans text-sm font-semibold text-primary-foreground shadow-lg shadow-black/15 transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
                 >
                   {t.destinationsPage.explore}
                   <ArrowRight className="h-4 w-4" />
@@ -62,15 +62,15 @@ export default function DestinationsPage() {
 
             <AnimateOnScroll direction="up" delay={120}>
               <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:justify-self-end lg:max-w-md">
-                <div className="border border-white/20 bg-[#0D2A30]/65 p-4 sm:p-5">
-                  <Globe2 className="mb-4 h-5 w-5 text-[#FF9A50]" />
-                  <p className="font-poppins text-3xl font-bold sm:text-4xl">{destinations.length}</p>
-                  <p className="mt-1 font-inter text-xs leading-5 text-white/75 sm:text-sm">{t.destinationsPage.label}</p>
+                <div className="border border-white/20 bg-white/5 p-4 sm:p-5">
+                  <Globe2 className="mb-4 h-5 w-5 text-background/70" />
+                  <p className="font-sans text-3xl font-semibold sm:text-4xl">{destinations.length}</p>
+                  <p className="mt-1 font-sans text-xs leading-5 text-white/75 sm:text-sm">{t.destinationsPage.label}</p>
                 </div>
-                <div className="border border-white/20 bg-[#0D2A30]/65 p-4 sm:p-5">
-                  <MapPin className="mb-4 h-5 w-5 text-[#FF9A50]" />
-                  <p className="font-poppins text-xl font-bold leading-tight sm:text-2xl">{pageLabels.regionFallback}</p>
-                  <p className="mt-2 font-inter text-xs leading-5 text-white/75 sm:text-sm">{t.destinationsPage.description}</p>
+                <div className="border border-white/20 bg-white/5 p-4 sm:p-5">
+                  <MapPin className="mb-4 h-5 w-5 text-background/70" />
+                  <p className="font-sans text-xl font-semibold leading-tight sm:text-2xl">{pageLabels.regionFallback}</p>
+                  <p className="mt-2 font-sans text-xs leading-5 text-white/75 sm:text-sm">{t.destinationsPage.description}</p>
                 </div>
               </div>
             </AnimateOnScroll>
@@ -81,12 +81,12 @@ export default function DestinationsPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-8 grid min-w-0 gap-3 sm:mb-10 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] sm:items-end sm:gap-8">
               <div className="max-w-2xl">
-                <p className="font-inter text-xs font-bold uppercase tracking-[0.18em] text-ocean-700">{t.destinationsPage.label}</p>
-                <h2 className="mt-2 font-poppins text-2xl font-bold leading-tight text-foreground sm:text-3xl">
+                <p className="font-sans text-xs font-semibold tracking-normal text-foreground">{t.destinationsPage.label}</p>
+                <h2 className="mt-2 font-sans text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
                   {t.destinationsPage.title}
                 </h2>
               </div>
-              <p className="max-w-xl min-w-0 break-words font-inter text-sm leading-6 text-muted-foreground sm:justify-self-end sm:text-right">
+              <p className="max-w-xl min-w-0 break-words font-sans text-sm leading-6 text-muted-foreground sm:justify-self-end sm:text-right">
                 {t.destinationsPage.description}
               </p>
             </div>
@@ -99,7 +99,7 @@ export default function DestinationsPage() {
                     <Link
                       href={`/destinations/${d.slug}`}
                       prefetch
-                      className="group block h-full min-w-0 overflow-hidden border border-black/10 bg-white transition-colors duration-200 hover:border-ocean-700/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-600 focus-visible:ring-offset-4"
+                      className="group block h-full min-w-0 overflow-hidden border border-black/10 bg-white transition-colors duration-200 hover:border-border/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
                     >
                       <div className="relative h-56 overflow-hidden sm:h-64">
                         <Image
@@ -110,21 +110,21 @@ export default function DestinationsPage() {
                           className="object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
-                        <div className="absolute left-4 top-4 flex max-w-[calc(100%-2rem)] items-center gap-2 bg-[#102B32]/90 px-3 py-1.5">
-                          <Globe2 className="h-3.5 w-3.5 shrink-0 text-[#FF9A50]" />
-                          <span className="truncate font-inter text-[11px] font-semibold uppercase tracking-wider text-white">{d.country || pageLabels.regionFallback}</span>
+                        <div className="absolute left-4 top-4 flex max-w-[calc(100%-2rem)] items-center gap-2 bg-black/60 px-3 py-1.5">
+                          <Globe2 className="h-3.5 w-3.5 shrink-0 text-background/70" />
+                          <span className="truncate font-sans text-[11px] font-semibold tracking-normal text-white">{d.country || pageLabels.regionFallback}</span>
                         </div>
                         <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                          <div className="mb-2 flex items-center gap-1.5 font-inter text-xs font-medium text-white/80">
-                            <MapPin className="h-3.5 w-3.5 text-[#FF9A50]" />
+                          <div className="mb-2 flex items-center gap-1.5 font-sans text-xs font-medium text-white/80">
+                            <MapPin className="h-3.5 w-3.5 text-background/70" />
                             <span>{d.region || d.country || pageLabels.regionFallback}</span>
                           </div>
-                          <h3 className="font-poppins text-2xl font-bold leading-tight text-white sm:text-[1.7rem]">{content.name}</h3>
+                          <h3 className="font-sans text-2xl font-semibold leading-tight text-white sm:text-[1.7rem]">{content.name}</h3>
                         </div>
                       </div>
                       <div className="flex min-h-[172px] min-w-0 flex-col p-5 sm:p-6">
-                        <p className="mb-5 line-clamp-3 font-inter text-sm leading-6 text-muted-foreground">{content.tagline}</p>
-                        <span className="mt-auto inline-flex min-h-11 min-w-0 items-center gap-2 font-inter text-sm font-bold leading-5 text-ocean-700 transition-colors group-hover:text-[#08343A]">
+                        <p className="mb-5 line-clamp-3 font-sans text-sm leading-6 text-muted-foreground">{content.tagline}</p>
+                        <span className="mt-auto inline-flex min-h-11 min-w-0 items-center gap-2 font-sans text-sm font-semibold leading-5 text-foreground transition-colors group-hover:text-foreground">
                           {t.destinationsPage.explore} {content.name}
                           <ArrowRight className="h-4 w-4" />
                         </span>

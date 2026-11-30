@@ -16,7 +16,9 @@ declare global {
   }
 }
 
-const BRAND = "#0E7482";
+const INK = 'hsl(var(--foreground))';
+const MUTED = 'hsl(var(--muted-foreground))';
+const SURFACE = 'hsl(var(--secondary))';
 const ROUTE_URL = "https://router.project-osrm.org/route/v1/driving";
 const LEAFLET_VERSION = "1.9.4";
 
@@ -150,7 +152,7 @@ export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelect
         // road-following geometry when the routing service responds.
         if (points.length > 1) {
           route.current = L.polyline(points, {
-            color: BRAND,
+            color: INK,
             weight: 4,
             opacity: 0.72,
             dashArray: "7 7",
@@ -208,7 +210,7 @@ export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelect
             );
             if (route.current) mapInstance.removeLayer(route.current);
             route.current = L.polyline(roadPoints, {
-              color: BRAND,
+              color: INK,
               weight: 5,
               opacity: 0.92,
               lineJoin: "round",
@@ -291,30 +293,30 @@ export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelect
         .bahari-route-waypoint-wrap { background: transparent; border: 0; }
         .bahari-route-waypoint {
           display: flex; width: 22px; height: 22px; align-items: center; justify-content: center;
-          border: 2px solid white; border-radius: 999px; background: #FF7A00; color: white;
-          font: 800 10px ui-sans-serif, system-ui; box-shadow: 0 1px 5px #0004;
+          border: 2px solid white; border-radius: 999px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground));
+          font-weight: 600; font-size: 10px; box-shadow: 0 1px 5px hsl(var(--foreground) / .2);
           animation: bahari-route-breathe 1.8s ease-in-out infinite;
         }
         @keyframes bahari-route-breathe {
-          0%, 100% { transform: scale(.88); box-shadow: 0 1px 5px #0003, 0 0 0 0 rgba(255,122,0,.32); }
-          50% { transform: scale(1.12); box-shadow: 0 1px 6px #0004, 0 0 0 5px rgba(255,122,0,0); }
+          0%, 100% { transform: scale(.88); box-shadow: 0 1px 5px hsl(var(--foreground) / .15), 0 0 0 0 hsl(var(--foreground) / .25); }
+          50% { transform: scale(1.12); box-shadow: 0 1px 6px hsl(var(--foreground) / .2), 0 0 0 5px hsl(var(--foreground) / 0); }
         }
         @media (prefers-reduced-motion: reduce) {
           .bahari-route-waypoint { animation: none; }
         }
         .bahari-route-pin {
           display: flex; width: 36px; height: 36px; align-items: center; justify-content: center;
-          border: 3px solid white; border-radius: 999px; background: ${BRAND}; color: white;
-          font: 700 13px ui-sans-serif, system-ui; box-shadow: 0 2px 8px #0003;
+          border: 3px solid white; border-radius: 999px; background: ${INK}; color: white;
+          font-weight: 600; font-size: 13px; box-shadow: 0 2px 8px hsl(var(--foreground) / .2);
         }
-        .bahari-route-pin[data-day="${activeDay}"] { background: #FF7A00; transform: scale(1.18); }
-        .leaflet-container { width: 100%; height: 100%; background: #e8eee9; font-family: Inter, sans-serif; z-index: 0; }
+        .bahari-route-pin[data-day="${activeDay}"] { background: hsl(var(--primary)); transform: scale(1.18); }
+        .leaflet-container { width: 100%; height: 100%; background: hsl(var(--secondary)); z-index: 0; }
         .leaflet-container .leaflet-tile,
         .leaflet-container .leaflet-tile-container img { max-width: none !important; max-height: none !important; }
         .leaflet-container img { max-width: none !important; }
-        .leaflet-control-attribution { font-size: 7px !important; line-height: 1.15 !important; background: rgba(255,255,255,.55) !important; color: #64748b !important; box-shadow: none !important; padding: 0 2px !important; }\n        .leaflet-control-attribution a { color: #64748b !important; text-decoration: none !important; }
+        .leaflet-control-attribution { font-size: 7px !important; line-height: 1.15 !important; background: hsl(var(--background) / .55) !important; color: hsl(var(--muted-foreground)) !important; box-shadow: none !important; padding: 0 2px !important; }\n        .leaflet-control-attribution a { color: hsl(var(--muted-foreground)) !important; text-decoration: none !important; }
         .bahari-route-popup { line-height: 1.6; min-width: 150px; }
-        .bahari-route-popup-button { display: inline-block; margin-top: 7px; color: ${BRAND}; font-weight: 700; cursor: pointer; }
+        .bahari-route-popup-button { display: inline-block; margin-top: 7px; color: ${INK}; font-weight: 700; cursor: pointer; }
       `}</style>
       <div className="relative">
         <div
@@ -325,12 +327,12 @@ export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelect
           style={{ height: "360px", minHeight: "360px", width: "100%", display: "block" }}
         />
         {!ready && !error && (
-          <div className="absolute inset-0 flex items-center justify-center bg-sand-50/90 text-sm text-muted-foreground" role="status">
+          <div className="absolute inset-0 flex items-center justify-center bg-surface/90 text-sm text-muted-foreground" role="status">
             Loading interactive route map…
           </div>
         )}
         {error && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-sand-50 p-6 text-center text-sm text-muted-foreground">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-surface p-6 text-center text-sm text-muted-foreground">
             <strong>The interactive map could not start.</strong>
             <span>Check your connection and reload the page.</span>
           </div>

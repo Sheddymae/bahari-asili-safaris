@@ -194,25 +194,25 @@ export default function WildlifeCalendarSection() {
   const inSeasonNow = CALENDAR_ROWS.filter((r) => r.bestMonths.includes(selectedMonth ?? currentMonth));
 
   return (
-    <section ref={sectionRef} className="py-20 lg:py-28 bg-sand-50/60">
+    <section ref={sectionRef} className="py-20 lg:py-28 bg-surface/60">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 bg-white border border-safari-200 rounded-full px-4 py-1.5 mb-4 shadow-sm">
-            <CalendarDays className="w-3.5 h-3.5 text-safari-600" />
-            <span className="font-inter text-xs font-semibold text-safari-700 uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 bg-white border border-border rounded-full px-4 py-1.5 mb-4 shadow-sm">
+            <CalendarDays className="w-3.5 h-3.5 text-muted-foreground" />
+            <span className="font-sans text-xs font-semibold text-foreground tracking-normal">
               {t.wildlifeCalendar?.label || 'Best Time to Visit'}
             </span>
           </div>
-          <h2 className="font-poppins font-bold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-3">
+          <h2 className="font-sans font-semibold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-3">
             {t.wildlifeCalendar?.title || 'When nature puts on its show'}
           </h2>
-          <p className="font-inter text-muted-foreground text-base max-w-2xl mx-auto">
+          <p className="font-sans text-muted-foreground text-base max-w-2xl mx-auto">
             {t.wildlifeCalendar?.subtitle || 'A rough guide to peak wildlife seasons — nature doesn\u2019t run on a strict schedule, but these windows give the best odds.'}
           </p>
         </div>
 
         {/* Card */}
-        <div className="bg-white rounded-3xl shadow-[0_8px_30px_rgba(15,23,42,0.06)] border border-sand-100 p-5 sm:p-8">
+        <div className="bg-white rounded-3xl shadow-[0_8px_30px_rgba(15,23,42,0.06)] border border-border p-5 sm:p-8">
           <div className="overflow-x-auto -mx-2 px-2">
             <div className="min-w-[760px]">
               {/* Month header — clickable to filter the whole calendar */}
@@ -229,17 +229,17 @@ export default function WildlifeCalendarSection() {
                         setSelectedMonth((prev) => (prev === monthNum ? null : monthNum))
                       }
                       title={`Show what's in season in ${MONTH_NAMES[i]}`}
-                      className={`relative text-center font-inter text-[11px] font-bold tracking-wide rounded-full py-1.5 transition-colors duration-150 ${
+                      className={`relative text-center font-sans text-[11px] font-semibold tracking-wide rounded-full py-1.5 transition-colors duration-150 ${
                         isSelected
-                          ? 'bg-safari-500 text-white shadow-sm shadow-safari-500/40'
+                          ? 'bg-primary text-primary-foreground'
                           : isToday
-                          ? 'bg-safari-50 text-safari-700'
-                          : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600'
+                          ? 'bg-surface text-foreground'
+                          : 'text-foreground hover:bg-surface hover:text-foreground'
                       }`}
                     >
                       {m}
                       {isToday && (
-                        <span className="absolute -top-1 -right-0.5 w-1.5 h-1.5 rounded-full bg-safari-500" />
+                        <span className="absolute -top-1 -right-0.5 w-1.5 h-1.5 rounded-full bg-primary" />
                       )}
                     </button>
                   );
@@ -261,8 +261,8 @@ export default function WildlifeCalendarSection() {
                         dimmed
                           ? 'opacity-35 hover:opacity-70'
                           : isInSeasonForSelection
-                          ? 'bg-safari-50 ring-1 ring-safari-200'
-                          : 'hover:bg-safari-50/60'
+                          ? 'bg-surface ring-1 ring-ring'
+                          : 'hover:bg-surface/60'
                       }`}
                     >
                       {/* Species label */}
@@ -270,17 +270,17 @@ export default function WildlifeCalendarSection() {
                         <span
                           className={`w-10 h-10 rounded-full border flex items-center justify-center shrink-0 transition-colors duration-300 ${
                             isInSeasonForSelection
-                              ? 'bg-safari-500 border-safari-500 text-white'
-                              : 'bg-safari-50 border-safari-100 text-ocean-700'
+                              ? 'bg-primary border-border text-primary-foreground'
+                              : 'bg-surface border-border text-foreground'
                           }`}
                         >
                           <row.Icon className="w-5 h-5" />
                         </span>
                         <div className="min-w-0">
-                          <p className="font-poppins font-semibold text-sm text-foreground truncate">
+                          <p className="font-sans font-semibold text-sm text-foreground truncate">
                             {row.name}
                           </p>
-                          <p className="font-inter text-xs text-muted-foreground truncate">
+                          <p className="font-sans text-xs text-muted-foreground truncate">
                             {row.location}
                           </p>
                         </div>
@@ -296,27 +296,27 @@ export default function WildlifeCalendarSection() {
                           <div
                             key={month}
                             className={`relative h-8 flex items-center justify-center rounded-lg transition-colors duration-200 ${
-                              isSelectedCol ? 'bg-safari-100/60' : ''
+                              isSelectedCol ? 'bg-surface/60' : ''
                             }`}
                             onMouseEnter={() => isBest && setHoverCell({ row: ri, month })}
                             onMouseLeave={() => setHoverCell(null)}
                           >
                             {isBest ? (
                               <div
-                                className={`h-6 w-full mx-0.5 rounded-full bg-gradient-to-r from-safari-400 via-safari-500 to-safari-600 shadow-sm shadow-safari-500/40 transition-all duration-200 cursor-default ${
-                                  isHovered ? 'scale-y-125 shadow-lg shadow-safari-500/50' : ''
+                                className={`h-6 w-full mx-0.5 rounded-full bg-surface transition-all duration-200 cursor-default ${
+                                  isHovered ? 'scale-y-125 shadow-lg' : ''
                                 }`}
                               />
                             ) : (
-                              <div className="h-1.5 w-full mx-0.5 rounded-full bg-slate-200" />
+                              <div className="h-1.5 w-full mx-0.5 rounded-full bg-surface" />
                             )}
 
                             {isBest && isHovered && (
                               <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-10 pointer-events-none">
-                                <div className="bg-slate-900 text-white text-[11px] font-inter font-medium rounded-lg px-3 py-1.5 whitespace-nowrap shadow-xl">
+                                <div className="bg-foreground text-background text-[11px] font-sans font-medium rounded-lg px-3 py-1.5 whitespace-nowrap shadow-xl">
                                   {row.note}
                                 </div>
-                                <div className="w-2 h-2 bg-slate-900 rotate-45 mx-auto -mt-1" />
+                                <div className="w-2 h-2 bg-foreground rotate-45 mx-auto -mt-1" />
                               </div>
                             )}
                           </div>
@@ -332,21 +332,21 @@ export default function WildlifeCalendarSection() {
 
         {/* Live "in season" summary — reflects the selected month, or today by default */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-center">
-          <span className="font-inter text-sm text-muted-foreground">
+          <span className="font-sans text-sm text-muted-foreground">
             {selectedMonth ? `In ${MONTH_NAMES[selectedMonth - 1]}:` : 'Right now:'}
           </span>
           {inSeasonNow.length > 0 ? (
             inSeasonNow.map((row) => (
               <span
                 key={row.name}
-                className="inline-flex items-center gap-1.5 bg-safari-50 border border-safari-200 text-safari-700 text-xs font-inter font-semibold rounded-full px-3 py-1"
+                className="inline-flex items-center gap-1.5 bg-surface border border-border text-foreground text-xs font-sans font-semibold rounded-full px-3 py-1"
               >
                 <row.Icon className="w-3.5 h-3.5" />
                 {row.name}
               </span>
             ))
           ) : (
-            <span className="font-inter text-sm text-muted-foreground italic">
+            <span className="font-sans text-sm text-muted-foreground italic">
               {t.wildlifeCalendar?.nothingAtPeak || 'nothing at peak this month — check another month above'}
             </span>
           )}
@@ -355,24 +355,24 @@ export default function WildlifeCalendarSection() {
         {/* Legend */}
         <div className="flex items-center justify-center gap-6 mt-5">
           <div className="flex items-center gap-2">
-            <span className="w-4 h-2.5 rounded-full bg-gradient-to-r from-safari-400 to-safari-600" />
-            <span className="font-inter text-xs text-muted-foreground">
+            <span className="w-4 h-2.5 rounded-full bg-surface" />
+            <span className="font-sans text-xs text-muted-foreground">
               {t.wildlifeCalendar?.legendPeak || 'Peak viewing window'}
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-4 h-1.5 rounded-full bg-slate-200" />
-            <span className="font-inter text-xs text-muted-foreground">
+            <span className="w-4 h-1.5 rounded-full bg-surface" />
+            <span className="font-sans text-xs text-muted-foreground">
               {t.wildlifeCalendar?.legendOff || 'Off-peak'}
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-safari-500" />
-            <span className="font-inter text-xs text-muted-foreground">{t.wildlifeCalendar?.currentMonth || 'Current month'}</span>
+            <span className="w-2 h-2 rounded-full bg-primary" />
+            <span className="font-sans text-xs text-muted-foreground">{t.wildlifeCalendar?.currentMonth || 'Current month'}</span>
           </div>
         </div>
 
-        <p className="font-inter text-xs text-muted-foreground text-center mt-3">
+        <p className="font-sans text-xs text-muted-foreground text-center mt-3">
           {t.wildlifeCalendar?.footnote || 'Highlighted months = peak viewing window. Wildlife sightings can never be 100% guaranteed.'}
         </p>
       </div>
