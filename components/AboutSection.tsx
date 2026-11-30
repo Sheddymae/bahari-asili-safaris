@@ -7,7 +7,7 @@ import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { ChevronLeft, ChevronRight, Compass, Sparkles, ShieldCheck, HeartHandshake, ListChecks } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { prefersReducedMotion } from '@/lib/video-config';
+import { prefersReducedMotion } from '@/lib/animation-utils';
 
 gsap.registerPlugin(ScrollTrigger);
 

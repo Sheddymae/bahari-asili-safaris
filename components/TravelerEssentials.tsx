@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { travelerEssentialsTranslations } from '@/lib/traveler-essentials-i18n';
-import { prefersReducedMotion } from '@/lib/video-config';
+import { prefersReducedMotion } from '@/lib/animation-utils';
 
 const ESSENTIAL_ICONS = [FileCheck2, CalendarDays, Backpack, CreditCard, HeartPulse, MapPinned];
 

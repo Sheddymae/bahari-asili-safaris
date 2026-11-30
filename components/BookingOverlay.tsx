@@ -5,7 +5,7 @@ import { X, ChevronDown, Plus, Minus, Calendar } from 'lucide-react';
 import gsap from 'gsap';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { safaris } from '@/lib/tours-data';
-import { prefersReducedMotion } from '@/lib/video-config';
+import { prefersReducedMotion } from '@/lib/animation-utils';
 
 interface BookingOverlayProps {
   isOpen: boolean;

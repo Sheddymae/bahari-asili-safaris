@@ -2,17 +2,20 @@
 
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { MapPin, Users, CalendarDays, ChevronDown } from 'lucide-react';
+import { MapPin, Users, CalendarDays, ChevronDown, MessageCircle } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { trackConversion } from '@/components/Analytics';
-import CinematicHeroVideo from './CinematicHeroVideo';
-import CinematicTextOverlay from './CinematicTextOverlay';
+import { whatsappHref } from '@/lib/contact-info';
+import { useHomeCopy } from '@/components/home/useHomeCopy';
+import HeroSlideshow from './HeroSlideshow';
+import { Button, buttonVariants } from './design-system/Button';
 import type { HeroBookingSelection } from './HeroBookingModal';
 
 const locations = ['Tsavo East, Kenya', 'Masai Mara, Kenya', 'Amboseli, Kenya', 'Taita Hills, Kenya', 'Lake Nakuru, Kenya', 'Tsavo West, Kenya', 'Watamu Beach', 'Lamu Island'];
 
 export default function HeroSection({ onBook }: { onBook: (selection: HeroBookingSelection) => void }) {
   const { t } = useLanguage();
+  const { c } = useHomeCopy();
   const [location, setLocation] = useState('');
   const [people, setPeople] = useState('2');
   const [date, setDate] = useState('');
@@ -54,14 +57,21 @@ export default function HeroSection({ onBook }: { onBook: (selection: HeroBookin
     return () => window.removeEventListener('keydown', handleKey);
   }, [isLocOpen]);
 
+  const getSelection = useCallback((): HeroBookingSelection => ({
+    destination: location,
+    adults: Math.min(30, Math.max(1, Number.parseInt(people, 10) || 1)),
+    arrivalDate: date,
+  }), [date, location, people]);
+
+  const handlePlanClick = useCallback(() => {
+    trackConversion('booking_started', { location: 'hero' });
+    onBook(getSelection());
+  }, [getSelection, onBook]);
+
   const handleBookClick = useCallback(() => {
     trackConversion('booking_started', { location: 'hero_quick_start' });
-    onBook({
-      destination: location,
-      adults: Math.min(30, Math.max(1, Number.parseInt(people, 10) || 1)),
-      arrivalDate: date,
-    });
-  }, [date, location, onBook, people]);
+    onBook(getSelection());
+  }, [getSelection, onBook]);
 
   const dropdown = isLocOpen && typeof document !== 'undefined'
     ? createPortal(
@@ -78,9 +88,34 @@ export default function HeroSection({ onBook }: { onBook: (selection: HeroBookin
 
   return (
     <>
-      <CinematicHeroVideo>
-        <CinematicTextOverlay onPlan={() => onBook({ destination: location, adults: Math.min(30, Math.max(1, Number.parseInt(people, 10) || 1)), arrivalDate: date })} />
-        <div className={(mounted ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0') + ' hidden sm:block absolute bottom-6 left-1/2 z-30 w-full -translate-x-1/2 px-4 transition-all duration-300 sm:bottom-8 sm:px-6'} style={{ pointerEvents: mounted ? 'auto' : 'none' }}>
+      <HeroSlideshow>
+        <div className="relative z-20 flex min-h-screen flex-col items-center justify-center px-4 pb-28 pt-24 text-center sm:px-6 sm:pb-56 sm:pt-28">
+          <div className="mx-auto flex w-full max-w-4xl flex-col items-center">
+            <h1 className="font-poppins text-balance text-white drop-shadow-xl" style={{ fontSize: 'clamp(2.25rem, 6vw, 4.5rem)', fontWeight: 800, lineHeight: 1.04, letterSpacing: '-0.04em' }}>
+              {c.hero.title}
+            </h1>
+            <p className="mx-auto mt-5 max-w-2xl font-inter text-base leading-7 text-white/95 drop-shadow-md sm:text-lg">
+              {c.hero.subtitle}
+            </p>
+            <div className="mx-auto mt-8 flex w-full max-w-lg flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center">
+              <Button type="button" variant="primary" size="lg" onClick={handlePlanClick}>
+                {c.hero.plan}
+              </Button>
+              <a
+                href={whatsappHref(c.whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackConversion('whatsapp_clicked', { location: 'hero' })}
+                className={buttonVariants({ variant: 'onImage', size: 'lg' })}
+              >
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                {c.hero.whatsapp}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className={(mounted ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0') + ' absolute bottom-6 left-1/2 z-30 hidden w-full -translate-x-1/2 px-4 transition-all duration-300 sm:block sm:bottom-8 sm:px-6'} style={{ pointerEvents: mounted ? 'auto' : 'none' }}>
           <div className="mx-auto flex max-w-5xl flex-col items-stretch gap-2 rounded-xl border border-[var(--brand-border)] bg-white p-3 shadow-xl sm:flex-row sm:items-center sm:p-4">
             <div className="relative min-w-0 flex-1">
               <button ref={locationButtonRef} type="button" aria-haspopup="listbox" aria-expanded={isLocOpen} onClick={() => { if (!isLocOpen) updateMenuPosition(); setIsLocOpen((open) => !open); }} className="flex w-full items-center gap-2 rounded-xl px-4 py-3 text-left transition-colors hover:bg-sand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-600">
@@ -117,12 +152,12 @@ export default function HeroSection({ onBook }: { onBook: (selection: HeroBookin
               </span>
             </label>
 
-            <button type="button" onClick={handleBookClick} className="whitespace-nowrap rounded-xl bg-book px-8 py-3.5 font-poppins font-semibold text-white transition-colors hover:bg-book-600 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-book focus-visible:ring-offset-2">
-              {t.hero.bookNow} →
-            </button>
+            <Button type="button" variant="primary" onClick={handleBookClick} className="whitespace-nowrap px-8 py-3.5 font-poppins">
+              {t.hero.planThisTrip}
+            </Button>
           </div>
         </div>
-      </CinematicHeroVideo>
+      </HeroSlideshow>
       {dropdown}
     </>
   );
