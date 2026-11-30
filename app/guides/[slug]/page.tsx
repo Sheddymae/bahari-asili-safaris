@@ -74,39 +74,39 @@ export default async function GuidePage({ params }: PageProps) {
       <GuideJsonLd guide={guide} />
       <Navbar />
       <main id="main-content" className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="mb-6 font-inter text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-ocean-700">Home</Link>
+        <nav aria-label="Breadcrumb" className="mb-6 font-sans text-sm text-muted-foreground">
+          <Link href="/" className="hover:text-foreground">Home</Link>
           <span className="mx-2">/</span>
-          <Link href="/guides" className="hover:text-ocean-700">Travel guides</Link>
+          <Link href="/guides" className="hover:text-foreground">Travel guides</Link>
           <span className="mx-2">/</span>
           <span aria-current="page">{guide.title}</span>
         </nav>
 
         <article>
-          <h1 className="font-poppins text-3xl font-extrabold leading-tight text-foreground sm:text-4xl">{guide.h1}</h1>
-          <p className="mt-5 border-l-4 border-ocean-600 pl-4 font-inter text-lg leading-relaxed text-foreground">{guide.answerCapsule}</p>
+          <h1 className="font-sans text-3xl font-semibold leading-tight text-foreground sm:text-4xl">{guide.h1}</h1>
+          <p className="mt-5 border-l-4 border-border pl-4 font-sans text-lg leading-relaxed text-foreground">{guide.answerCapsule}</p>
           <div className="mt-6 space-y-4">
             {guide.intro.map((paragraph) => (
-              <p key={paragraph} className="font-inter text-base leading-relaxed text-foreground">{paragraph}</p>
+              <p key={paragraph} className="font-sans text-base leading-relaxed text-foreground">{paragraph}</p>
             ))}
           </div>
 
           {guide.sections.map((section) => (
             <section key={section.heading} className="mt-10">
-              <h2 className="font-poppins text-2xl font-bold text-foreground">{section.heading}</h2>
+              <h2 className="font-sans text-2xl font-semibold text-foreground">{section.heading}</h2>
               {section.paragraphs?.map((paragraph) => (
-                <p key={paragraph} className="mt-3 font-inter text-base leading-relaxed text-foreground">{paragraph}</p>
+                <p key={paragraph} className="mt-3 font-sans text-base leading-relaxed text-foreground">{paragraph}</p>
               ))}
               {section.bullets && (
                 <ul className="mt-3 list-disc space-y-2 pl-6">
                   {section.bullets.map((item) => (
-                    <li key={item} className="font-inter text-base leading-relaxed text-foreground">{item}</li>
+                    <li key={item} className="font-sans text-base leading-relaxed text-foreground">{item}</li>
                   ))}
                 </ul>
               )}
               {section.table && (
                 <div className="mt-4 overflow-x-auto">
-                  <table className="w-full border-collapse text-left font-inter text-sm">
+                  <table className="w-full border-collapse text-left font-sans text-sm">
                     <caption className="sr-only">{section.table.caption}</caption>
                     <thead>
                       <tr className="border-b border-border">
@@ -134,11 +134,11 @@ export default async function GuidePage({ params }: PageProps) {
 
           {relatedPrograms.length > 0 && (
             <section className="mt-12 rounded-2xl border border-border bg-white p-6 shadow-card">
-              <h2 className="font-poppins text-xl font-bold text-foreground">Safaris that fit this guide</h2>
+              <h2 className="font-sans text-xl font-semibold text-foreground">Safaris that fit this guide</h2>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {relatedPrograms.map((program) => (
                   <li key={program.id}>
-                    <Link href={`/safaris/${safariRouteSlug(program)}`} className="font-inter text-sm font-semibold text-ocean-700 underline hover:text-ocean-800">
+                    <Link href={`/safaris/${safariRouteSlug(program)}`} className="font-sans text-sm font-semibold text-foreground underline hover:text-foreground">
                       {program.name} — {program.days} days
                     </Link>
                   </li>
@@ -146,11 +146,11 @@ export default async function GuidePage({ params }: PageProps) {
               </ul>
               <div className="mt-4 flex flex-wrap gap-4">
                 {destinationNames.map((destination) => (
-                  <Link key={destination.slug} href={`/destinations/${destination.slug}`} className="font-inter text-sm font-semibold text-ocean-700 underline hover:text-ocean-800">
+                  <Link key={destination.slug} href={`/destinations/${destination.slug}`} className="font-sans text-sm font-semibold text-foreground underline hover:text-foreground">
                     {destination.name} guide
                   </Link>
                 ))}
-                <Link href="/guides" className="font-inter text-sm font-semibold text-ocean-700 underline hover:text-ocean-800">
+                <Link href="/guides" className="font-sans text-sm font-semibold text-foreground underline hover:text-foreground">
                   All travel guides
                 </Link>
               </div>

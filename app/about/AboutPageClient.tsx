@@ -53,15 +53,15 @@ export default function AboutPageClient() {
         <Image src="/images/gallery/safari-gamedrive.png" alt={aboutPage.heroImageAlt} fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full">
-          <span className="font-inter text-safari-300 font-semibold text-sm tracking-widest uppercase block mb-3">{aboutPage.label}</span>
-          <h1 className="font-poppins font-black text-4xl sm:text-5xl lg:text-6xl text-white leading-tight">{aboutPage.heroTitle}</h1>
+          <span className="font-sans text-white/80 font-semibold text-sm block mb-3">{aboutPage.label}</span>
+          <h1 className="font-sans font-semibold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight">{aboutPage.heroTitle}</h1>
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 bg-sand-50">
+      <section className="py-16 lg:py-24 bg-surface">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-poppins font-bold text-2xl sm:text-3xl text-foreground mb-5">{aboutPage.whoWeAreTitle}</h2>
-          <p className="font-inter text-foreground text-base leading-relaxed">{aboutPage.whoWeAreBody}</p>
+          <h2 className="font-sans font-semibold text-2xl sm:text-3xl text-foreground mb-5">{aboutPage.whoWeAreTitle}</h2>
+          <p className="font-sans text-foreground text-base leading-relaxed">{aboutPage.whoWeAreBody}</p>
         </div>
       </section>
 
@@ -69,25 +69,25 @@ export default function AboutPageClient() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid sm:grid-cols-3 gap-6">
             {values.map(({ icon: Icon, key }) => (
-              <div key={key} className="bg-sand-50 rounded-2xl p-7 border border-sand-200 text-center">
-                <div className="w-12 h-12 mx-auto rounded-full bg-ocean-50 flex items-center justify-center mb-4"><Icon className="w-6 h-6 text-ocean-700" /></div>
-                <h3 className="font-poppins font-bold text-lg text-foreground mb-2">{aboutPage.values[key].title}</h3>
-                <p className="font-inter text-sm text-foreground leading-relaxed">{aboutPage.values[key].body}</p>
+              <div key={key} className="bg-surface rounded-2xl p-7 border border-border text-center">
+                <div className="w-12 h-12 mx-auto rounded-full bg-surface flex items-center justify-center mb-4"><Icon className="w-6 h-6 text-foreground" /></div>
+                <h3 className="font-sans font-semibold text-lg text-foreground mb-2">{aboutPage.values[key].title}</h3>
+                <p className="font-sans text-sm text-foreground leading-relaxed">{aboutPage.values[key].body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 bg-sand-50">
+      <section className="py-16 lg:py-24 bg-surface">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-poppins font-bold text-2xl sm:text-3xl text-foreground text-center mb-10">{aboutPage.setsApartTitle}</h2>
+          <h2 className="font-sans font-semibold text-2xl sm:text-3xl text-foreground text-center mb-10">{aboutPage.setsApartTitle}</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {setsApart.map(({ icon: Icon, key }) => (
               <div key={key} className="bg-white rounded-2xl p-6 border border-border shadow-card">
-                <Icon className="w-6 h-6 text-safari-500 mb-3" />
-                <h3 className="font-poppins font-semibold text-base text-foreground mb-1.5">{aboutPage.setsApart[key].title}</h3>
-                <p className="font-inter text-sm text-foreground leading-relaxed">{aboutPage.setsApart[key].body}</p>
+                <Icon className="w-6 h-6 text-muted-foreground mb-3" />
+                <h3 className="font-sans font-semibold text-base text-foreground mb-1.5">{aboutPage.setsApart[key].title}</h3>
+                <p className="font-sans text-sm text-foreground leading-relaxed">{aboutPage.setsApart[key].body}</p>
               </div>
             ))}
           </div>
@@ -97,16 +97,16 @@ export default function AboutPageClient() {
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-9 max-w-2xl text-center">
-            <span className="mb-2 inline-flex items-center rounded-full bg-safari-100 px-4 py-1.5 font-inter text-xs font-bold uppercase tracking-[0.18em] text-safari-700">{t.about.label}</span>
-            <h2 className="font-poppins text-2xl font-extrabold text-foreground sm:text-4xl">{t.about.whyTitle}</h2>
-            <p className="mt-2 font-inter text-sm leading-6 text-foreground/70 sm:text-base">{t.about.whySubtitle}</p>
+            <span className="mb-2 inline-flex items-center rounded-full bg-surface px-4 py-1.5 font-sans text-xs font-semibold text-foreground">{t.about.label}</span>
+            <h2 className="font-sans text-2xl font-semibold text-foreground sm:text-4xl">{t.about.whyTitle}</h2>
+            <p className="mt-2 font-sans text-sm leading-6 text-foreground/70 sm:text-base">{t.about.whySubtitle}</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
             {whyTravel.map(({ icon: Icon, titleKey, bodyKey }) => (
-              <article key={titleKey} className="rounded-2xl border border-sand-200 bg-sand-50 p-6 shadow-card">
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-safari-500 text-white"><Icon className="h-6 w-6" /></div>
-                <h3 className="mb-2 font-poppins text-lg font-bold leading-snug text-foreground">{t.about[titleKey as keyof typeof t.about] as string}</h3>
-                <p className="font-inter text-sm leading-6 text-foreground/75">{t.about[bodyKey as keyof typeof t.about] as string}</p>
+              <article key={titleKey} className="rounded-2xl border border-border bg-surface p-6 shadow-card">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground"><Icon className="h-6 w-6" /></div>
+                <h3 className="mb-2 font-sans text-lg font-semibold leading-snug text-foreground">{t.about[titleKey as keyof typeof t.about] as string}</h3>
+                <p className="font-sans text-sm leading-6 text-foreground/75">{t.about[bodyKey as keyof typeof t.about] as string}</p>
               </article>
             ))}
           </div>
@@ -115,17 +115,17 @@ export default function AboutPageClient() {
 
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 justify-center mb-4"><Users className="w-5 h-5 text-safari-500" /><h2 className="font-poppins font-bold text-2xl sm:text-3xl text-foreground">{aboutPage.guidesTitle}</h2></div>
-          <p className="font-inter text-muted-foreground text-sm text-center max-w-xl mx-auto mb-10">{aboutPage.guidesIntro}</p>
+          <div className="flex items-center gap-2 justify-center mb-4"><Users className="w-5 h-5 text-muted-foreground" /><h2 className="font-sans font-semibold text-2xl sm:text-3xl text-foreground">{aboutPage.guidesTitle}</h2></div>
+          <p className="font-sans text-muted-foreground text-sm text-center max-w-xl mx-auto mb-10">{aboutPage.guidesIntro}</p>
           <div className="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
             {guideQualities.map(({ icon: Icon, key }) => (
-              <div key={key} className="bg-sand-50 rounded-2xl p-6 border border-sand-200 text-center"><Icon className="w-8 h-8 mx-auto text-safari-500 mb-4" /><h3 className="font-poppins font-bold text-base text-foreground mb-1.5">{aboutPage.guides[key].title}</h3><p className="font-inter text-sm text-muted-foreground">{aboutPage.guides[key].body}</p></div>
+              <div key={key} className="bg-surface rounded-2xl p-6 border border-border text-center"><Icon className="w-8 h-8 mx-auto text-muted-foreground mb-4" /><h3 className="font-sans font-semibold text-base text-foreground mb-1.5">{aboutPage.guides[key].title}</h3><p className="font-sans text-sm text-muted-foreground">{aboutPage.guides[key].body}</p></div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="pb-20 lg:pb-28 bg-white"><div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center"><p className="font-inter text-muted-foreground text-sm mb-2">{aboutPage.signatureIntro}</p><p className="font-poppins text-3xl italic text-[var(--brand-primary-deep)] sm:text-4xl">— Shadrack</p></div></section>
+      <section className="pb-20 lg:pb-28 bg-white"><div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center"><p className="font-sans text-muted-foreground text-sm mb-2">{aboutPage.signatureIntro}</p><p className="font-sans text-3xl italic text-foreground sm:text-4xl">— Shadrack</p></div></section>
     </PageShell>
   );
 }

@@ -25,14 +25,14 @@ export default function TripDetailsStep({ value, onChange, errors }: TripDetails
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="font-poppins font-bold text-xl sm:text-2xl text-foreground mb-1">{tr.title}</h2>
-        <p className="font-inter text-sm text-muted-foreground">{tr.subtitle}</p>
+        <h2 className="font-sans font-semibold text-xl sm:text-2xl text-foreground mb-1">{tr.title}</h2>
+        <p className="font-sans text-sm text-muted-foreground">{tr.subtitle}</p>
       </div>
 
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="arrivalDate" className="font-inter text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
-            <Calendar className="w-4 h-4 text-ocean-700" /> {tr.arrivalLabel}
+          <label htmlFor="arrivalDate" className="font-sans text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
+            <Calendar className="w-4 h-4 text-foreground" /> {tr.arrivalLabel}
           </label>
           <input
             id="arrivalDate"
@@ -40,12 +40,12 @@ export default function TripDetailsStep({ value, onChange, errors }: TripDetails
             min={todayISO()}
             value={value.arrivalDate}
             onChange={(e) => onChange({ ...value, arrivalDate: e.target.value })}
-            className="w-full h-12 px-4 rounded-xl border border-border focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100 outline-none font-inter text-sm"
+            className="w-full h-12 px-4 rounded-xl border border-border focus:border-foreground focus:ring-2 focus:ring-ring outline-none font-sans text-sm"
           />
         </div>
         <div>
-          <label htmlFor="departureDate" className="font-inter text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
-            <Calendar className="w-4 h-4 text-ocean-700" /> {tr.departureLabel}
+          <label htmlFor="departureDate" className="font-sans text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
+            <Calendar className="w-4 h-4 text-foreground" /> {tr.departureLabel}
           </label>
           <input
             id="departureDate"
@@ -53,22 +53,22 @@ export default function TripDetailsStep({ value, onChange, errors }: TripDetails
             min={value.arrivalDate || todayISO()}
             value={value.departureDate}
             onChange={(e) => onChange({ ...value, departureDate: e.target.value })}
-            className="w-full h-12 px-4 rounded-xl border border-border focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100 outline-none font-inter text-sm"
+            className="w-full h-12 px-4 rounded-xl border border-border focus:border-foreground focus:ring-2 focus:ring-ring outline-none font-sans text-sm"
           />
         </div>
       </div>
-      {errors.dates && <p className="text-sm text-destructive font-inter -mt-4">{errors.dates}</p>}
+      {errors.dates && <p className="text-sm text-destructive font-sans -mt-4">{errors.dates}</p>}
 
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="startLocation" className="font-inter text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
-            <MapPin className="w-4 h-4 text-safari-500" /> {tr.startLocationLabel}
+          <label htmlFor="startLocation" className="font-sans text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
+            <MapPin className="w-4 h-4 text-muted-foreground" /> {tr.startLocationLabel}
           </label>
           <select
             id="startLocation"
             value={value.startLocation}
             onChange={(e) => onChange({ ...value, startLocation: e.target.value as StartEndLocation })}
-            className="w-full h-12 px-4 rounded-xl border border-border focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100 outline-none font-inter text-sm bg-white"
+            className="w-full h-12 px-4 rounded-xl border border-border focus:border-foreground focus:ring-2 focus:ring-ring outline-none font-sans text-sm bg-white"
           >
             <option value="">{tr.selectLocationPlaceholder}</option>
             {ALL_LOCATIONS.map((loc) => (
@@ -77,14 +77,14 @@ export default function TripDetailsStep({ value, onChange, errors }: TripDetails
           </select>
         </div>
         <div>
-          <label htmlFor="endLocation" className="font-inter text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
-            <MapPin className="w-4 h-4 text-safari-500" /> {tr.endLocationLabel}
+          <label htmlFor="endLocation" className="font-sans text-sm font-medium text-foreground mb-2 flex items-center gap-1.5">
+            <MapPin className="w-4 h-4 text-muted-foreground" /> {tr.endLocationLabel}
           </label>
           <select
             id="endLocation"
             value={value.endLocation}
             onChange={(e) => onChange({ ...value, endLocation: e.target.value as StartEndLocation })}
-            className="w-full h-12 px-4 rounded-xl border border-border focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100 outline-none font-inter text-sm bg-white"
+            className="w-full h-12 px-4 rounded-xl border border-border focus:border-foreground focus:ring-2 focus:ring-ring outline-none font-sans text-sm bg-white"
           >
             <option value="">{tr.selectLocationPlaceholder}</option>
             {ALL_LOCATIONS.map((loc) => (
@@ -93,7 +93,7 @@ export default function TripDetailsStep({ value, onChange, errors }: TripDetails
           </select>
         </div>
       </div>
-      {errors.locations && <p className="text-sm text-destructive font-inter -mt-4">{errors.locations}</p>}
+      {errors.locations && <p className="text-sm text-destructive font-sans -mt-4">{errors.locations}</p>}
     </div>
   );
 }

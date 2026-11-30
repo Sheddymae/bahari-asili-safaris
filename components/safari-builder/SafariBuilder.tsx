@@ -99,11 +99,11 @@ export default function SafariBuilder() {
   }, [step, currency, safariBuilder]);
 
   return (
-    <section className="py-14 lg:py-20 bg-[var(--brand-bg)] min-h-screen">
+    <section className="py-14 lg:py-20 bg-background min-h-screen">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10"><span className="font-inter text-safari-500 font-semibold text-sm tracking-widest uppercase block mb-2">{t.nav.buildSafari}</span><h1 className="font-poppins font-bold text-3xl sm:text-4xl text-foreground">{safariBuilder.hero.title}</h1></div>
+        <div className="text-center mb-10"><span className="font-sans text-muted-foreground font-semibold text-sm block mb-2">{t.nav.buildSafari}</span><h1 className="font-sans font-semibold text-3xl sm:text-4xl text-foreground">{safariBuilder.hero.title}</h1></div>
         <BuilderProgress steps={STEP_LABELS} currentStep={step} />
-        <div className="bg-white rounded-[4px] border border-border shadow-none p-6 sm:p-10">
+        <div className="bg-white rounded-xl border border-border shadow-none p-6 sm:p-10">
           {step === 0 && <TripDetailsStep value={trip} onChange={setTrip} errors={errors} />}
           {step === 1 && <TravellersStep value={travellers} onChange={setTravellers} errors={errors} />}
           {step === 2 && <InterestsStep value={interests} onChange={setInterests} />}

@@ -62,24 +62,24 @@ export default function TravellersStep({ value, onChange, errors }: TravellersSt
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="font-poppins font-bold text-xl sm:text-2xl text-foreground mb-1">{tr.title}</h2>
-        <p className="font-inter text-sm text-muted-foreground">{tr.subtitle}</p>
+        <h2 className="font-sans font-semibold text-xl sm:text-2xl text-foreground mb-1">{tr.title}</h2>
+        <p className="font-sans text-sm text-muted-foreground">{tr.subtitle}</p>
       </div>
 
       <div className="flex items-center gap-2 mb-2">
-        <Users className="w-5 h-5 text-ocean-700" />
-        <span className="font-inter text-sm text-muted-foreground">{tr.guestsLabel}</span>
+        <Users className="w-5 h-5 text-foreground" />
+        <span className="font-sans text-sm text-muted-foreground">{tr.guestsLabel}</span>
       </div>
 
       <div className="grid sm:grid-cols-2 gap-4">
         <Stepper label={tr.adultsLabel} value={value.adults} min={1} onChange={(n) => onChange({ ...value, adults: n })} />
         <Stepper label={`${tr.childrenLabel} (0–17)`} value={value.children} min={0} onChange={setChildren} />
       </div>
-      {errors.adults && <p className="text-sm text-destructive font-inter">{errors.adults}</p>}
+      {errors.adults && <p className="text-sm text-destructive font-sans">{errors.adults}</p>}
 
       {value.children > 0 && (
         <div>
-          <p className="font-inter text-sm font-medium text-foreground mb-3">{tr.childrenAgesTitle}</p>
+          <p className="font-sans text-sm font-medium text-foreground mb-3">{tr.childrenAgesTitle}</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {value.childrenAges.map((age, i) => (
               <div key={i}>
@@ -88,7 +88,7 @@ export default function TravellersStep({ value, onChange, errors }: TravellersSt
                   id={`child-age-${i}`}
                   value={age}
                   onChange={(e) => setAge(i, Number(e.target.value))}
-                  className="w-full h-11 px-3 rounded-lg border border-border focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100 outline-none font-inter text-sm bg-white"
+                  className="w-full h-11 px-3 rounded-lg border border-border focus:border-foreground focus:ring-2 focus:ring-ring outline-none font-sans text-sm bg-white"
                 >
                   {Array.from({ length: 18 }, (_, a) => (
                     <option key={a} value={a}>{a === 0 ? tr.under1 : `${a} ${tr.yrs}`}</option>
@@ -97,7 +97,7 @@ export default function TravellersStep({ value, onChange, errors }: TravellersSt
               </div>
             ))}
           </div>
-          {errors.childrenAges && <p className="text-sm text-destructive font-inter mt-2">{errors.childrenAges}</p>}
+          {errors.childrenAges && <p className="text-sm text-destructive font-sans mt-2">{errors.childrenAges}</p>}
         </div>
       )}
     </div>

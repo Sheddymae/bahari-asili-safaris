@@ -16,9 +16,9 @@ function SignupPageInner() {
 
   if (!loading && user) return null;
 
-  return <div className="min-h-screen bg-sand-50"><AuthModal isOpen onClose={() => router.push('/')} defaultMode="signup" redirectTo={params.get('redirect')} /></div>;
+  return <div className="min-h-screen bg-surface"><AuthModal isOpen onClose={() => router.push('/')} defaultMode="signup" redirectTo={params.get('redirect')} /></div>;
 }
 
 export default function SignupPage() {
-  return <Suspense fallback={<div className="min-h-screen bg-sand-50" />}><SignupPageInner /></Suspense>;
+  return <Suspense fallback={<div className="min-h-screen bg-surface" />}><SignupPageInner /></Suspense>;
 }

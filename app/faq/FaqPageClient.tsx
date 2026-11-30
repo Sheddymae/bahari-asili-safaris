@@ -149,32 +149,32 @@ export default function FaqPageClient() {
 
   return (
     <PageShell>
-      <section className="py-16 lg:py-24 bg-sand-50 min-h-screen">
+      <section className="py-16 lg:py-24 bg-surface min-h-screen">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <span className="font-inter text-safari-500 font-semibold text-sm tracking-widest uppercase block mb-2">
+            <span className="font-sans text-muted-foreground font-semibold text-sm block mb-2">
               {t.footer.faq}
             </span>
-            <h1 className="font-poppins font-bold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-4">
+            <h1 className="font-sans font-semibold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-4">
               {t.legal.faqTitle}
             </h1>
-            <p className="font-inter text-muted-foreground max-w-2xl mx-auto">
+            <p className="font-sans text-muted-foreground max-w-2xl mx-auto">
               Can&apos;t find your answer here? Reach us on{' '}
-              <a href={`tel:${t.footer.phone}`} className="text-safari-600 font-semibold hover:underline">
+              <a href={`tel:${t.footer.phone}`} className="text-muted-foreground font-semibold hover:underline">
                 {t.footer.phone}
               </a>{' '}
               or{' '}
-              <a href={`mailto:${t.footer.email}`} className="text-safari-600 font-semibold hover:underline">
+              <a href={`mailto:${t.footer.email}`} className="text-muted-foreground font-semibold hover:underline">
                 {t.footer.email}
               </a>
               , or visit our{' '}
-              <Link href="/contact" prefetch className="text-safari-600 font-semibold hover:underline">
+              <Link href="/contact" prefetch className="text-muted-foreground font-semibold hover:underline">
                 {t.nav.contact}
               </Link>
               .
             </p>
             {!isEn && t.legal.englishOnlyNote && (
-              <p className="font-inter text-xs text-muted-foreground/80 max-w-xl mx-auto mt-4 italic">
+              <p className="font-sans text-xs text-muted-foreground/80 max-w-xl mx-auto mt-4 italic">
                 {t.legal.englishOnlyNote}
               </p>
             )}
@@ -183,16 +183,16 @@ export default function FaqPageClient() {
           <div className="space-y-10">
             {categories.map((cat) => (
               <div key={cat.title}>
-                <h2 className="font-poppins font-bold text-xl text-foreground mb-3">
+                <h2 className="font-sans font-semibold text-xl text-foreground mb-3">
                   {categoryTitles[cat.title] ?? cat.title}
                 </h2>
                 <Accordion type="single" collapsible className="bg-white rounded-2xl shadow-card px-2">
                   {cat.items.map((item, i) => (
                     <AccordionItem key={i} value={`${cat.title}-${i}`}>
-                      <AccordionTrigger className="font-inter font-semibold text-sm sm:text-base text-foreground px-4 text-left">
+                      <AccordionTrigger className="font-sans font-semibold text-sm sm:text-base text-foreground px-4 text-left">
                         {item.q}
                       </AccordionTrigger>
-                      <AccordionContent className="font-inter text-sm text-muted-foreground px-4 leading-relaxed">
+                      <AccordionContent className="font-sans text-sm text-muted-foreground px-4 leading-relaxed">
                         {item.a}
                       </AccordionContent>
                     </AccordionItem>

@@ -39,14 +39,14 @@ function LoginForm() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--brand-primary)] via-[#1f2937] to-[#1f2937] px-4">
+    <div className="min-h-screen flex items-center justify-center bg-foreground px-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-sm mb-4">
-            <Anchor className="w-7 h-7 text-white" />
+            <Anchor className="w-7 h-7 text-background" />
           </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">Bahari Asili Safaris</h1>
-          <p className="text-white/60 text-sm mt-1">Admin Dashboard</p>
+          <h1 className="text-2xl font-semibold text-background tracking-tight">Bahari Asili Safaris</h1>
+          <p className="text-background/60 text-sm mt-1">Admin Dashboard</p>
         </div>
 
         <form
@@ -63,7 +63,7 @@ function LoginForm() {
                 onChange={(e) => setUsername(e.target.value)}
                 autoComplete="username"
                 required
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-border focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20 outline-none transition"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-border focus:border-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none transition"
                 placeholder="Admin"
               />
             </div>
@@ -79,14 +79,14 @@ function LoginForm() {
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete="current-password"
                 required
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-border focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20 outline-none transition"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-border focus:border-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none transition"
                 placeholder="••••••••"
               />
             </div>
           </div>
 
           {error && (
-            <div className="text-sm text-destructive bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-lg px-3 py-2">
+            <div className="text-sm text-destructive bg-surface border border-border rounded-lg px-3 py-2">
               {error}
             </div>
           )}
@@ -94,14 +94,14 @@ function LoginForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-primary)] text-white font-semibold py-2.5 rounded-lg transition disabled:opacity-60"
+            className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-primary-foreground font-semibold py-2.5 rounded-lg transition disabled:opacity-60"
           >
             {loading && <Loader2 className="w-4 h-4 animate-spin" />}
             {loading ? 'Signing in…' : 'Sign In'}
           </button>
         </form>
 
-        <p className="text-center text-white/40 text-xs mt-6">
+        <p className="text-center text-background/40 text-xs mt-6">
           Authorized personnel only. All access attempts are logged.
         </p>
       </div>

@@ -94,16 +94,16 @@ export default function TermsPageClient() {
 
   return (
     <PageShell>
-      <section className="py-16 lg:py-24 bg-sand-50 min-h-screen">
+      <section className="py-16 lg:py-24 bg-surface min-h-screen">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
-            <span className="font-inter text-safari-500 font-semibold text-sm tracking-widest uppercase block mb-2">
+            <span className="font-sans text-muted-foreground font-semibold text-sm block mb-2">
               {t.legal.label}
             </span>
-            <h1 className="font-poppins font-bold text-3xl sm:text-4xl text-foreground mb-4">
+            <h1 className="font-sans font-semibold text-3xl sm:text-4xl text-foreground mb-4">
               {t.legal.termsTitle}
             </h1>
-            <p className="font-inter text-muted-foreground text-sm">
+            <p className="font-sans text-muted-foreground text-sm">
               {isEn
                 ? `These terms govern bookings made with Bahari Asili Safaris, Watamu, Kenya. ${t.legal.lastUpdated}`
                 : t.legal.lastUpdated}
@@ -113,10 +113,10 @@ export default function TermsPageClient() {
           <div className="bg-white rounded-2xl shadow-card divide-y divide-border">
             {activeSections.map((s) => (
               <div key={s.title} className="p-6 sm:p-8">
-                <h2 className="font-poppins font-bold text-lg text-foreground mb-3">{s.title}</h2>
+                <h2 className="font-sans font-semibold text-lg text-foreground mb-3">{s.title}</h2>
                 <div className="space-y-3">
                   {s.body.map((p, i) => (
-                    <p key={i} className="font-inter text-sm text-muted-foreground leading-relaxed">
+                    <p key={i} className="font-sans text-sm text-muted-foreground leading-relaxed">
                       {p}
                     </p>
                   ))}
@@ -125,7 +125,7 @@ export default function TermsPageClient() {
             ))}
           </div>
 
-          <p className="font-inter text-xs text-muted-foreground mt-8 text-center">
+          <p className="font-sans text-xs text-muted-foreground mt-8 text-center">
             {t.legal.contactLabel} {t.footer.address} &middot; {t.footer.phone} &middot; {t.footer.email}
           </p>
         </div>
