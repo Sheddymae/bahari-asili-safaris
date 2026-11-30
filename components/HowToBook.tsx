@@ -1,8 +1,34 @@
 'use client';
-import { useLanguage } from '@/contexts/LanguageContext';
-import { getHomeLanding } from '@/lib/home-landing-i18n';
-import { MessageCircle, FileText, CheckCircle2, Send } from 'lucide-react';
+
+import { CheckCircle2, FileText, MessageCircle, Send } from 'lucide-react';
+import { Card, CardBody, CardText, CardTitle, Container, Section, SectionHeader } from '@/components/design-system';
+import { useHomeCopy } from '@/components/home/useHomeCopy';
+
 export default function HowToBook() {
- const {locale}=useLanguage(); const e=getHomeLanding(locale); const icons=[MessageCircle,FileText,CheckCircle2,Send];
- return <section aria-labelledby="how-to-book-title" className="border-y border-border bg-white py-14 sm:py-16"><div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"><div className="mb-10 text-center"><span className="font-inter text-xs font-bold uppercase tracking-[0.18em] text-safari-600">{e.steps.kicker}</span><h2 id="how-to-book-title" className="mt-2 font-poppins text-2xl font-bold text-foreground sm:text-3xl">{e.steps.title}</h2></div><div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">{e.steps.items.map((item,i)=>{const Icon=icons[i];return <div key={item.title} className="rounded-xl border border-border bg-sand-50 p-5"><span className="flex h-10 w-10 items-center justify-center rounded-lg bg-ocean-700 text-white"><Icon className="h-5 w-5"/></span><span className="mt-4 block font-inter text-xs font-bold text-safari-600">0{i+1}</span><h3 className="mt-1 font-poppins text-base font-bold text-foreground">{item.title}</h3><p className="mt-1 font-inter text-sm leading-6 text-muted-foreground">{item.body}</p></div>})}</div></div></section>;
+  const { c } = useHomeCopy();
+  const icons = [MessageCircle, FileText, CheckCircle2, Send];
+
+  return (
+    <Section aria-label={c.steps.title}>
+      <Container>
+        <SectionHeader title={c.steps.title} align="center" />
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {c.steps.items.map((item, i) => {
+            const Icon = icons[i];
+            return (
+              <Card key={item.title} className="h-full">
+                <CardBody>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <CardTitle className="mt-5">{item.title}</CardTitle>
+                  <CardText className="mt-2">{item.body}</CardText>
+                </CardBody>
+              </Card>
+            );
+          })}
+        </div>
+      </Container>
+    </Section>
+  );
 }

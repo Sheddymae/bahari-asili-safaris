@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { ArrowLeft, Clock, MapPin, Check, X, Info, Sparkles, BookOpen } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import WhatsAppButton from '@/components/WhatsAppButton';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { type Excursion, excursions } from '@/lib/tours-data';
 import { getLocalizedExcursion, type SupportedLocale } from '@/lib/excursion-content-i18n';
@@ -77,7 +76,6 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
         </div>
       </main>
       <Footer />
-      <WhatsAppButton />
     </>
   );
 }

@@ -5,6 +5,8 @@ export interface SectionHeaderProps {
   description?: string;
   align?: 'start' | 'center';
   as?: 'h1' | 'h2' | 'h3';
+  /** `none` drops the default bottom margin, for headers placed inside a row. */
+  spacing?: 'default' | 'none';
   className?: string;
 }
 
@@ -13,13 +15,15 @@ export function SectionHeader({
   description,
   align = 'start',
   as: Heading = 'h2',
+  spacing = 'default',
   className,
 }: SectionHeaderProps) {
   return (
     <div
       className={cn(
-        'mb-10 max-w-3xl',
+        'max-w-3xl',
         align === 'center' && 'mx-auto text-center',
+        spacing === 'default' && 'mb-10',
         className
       )}
     >

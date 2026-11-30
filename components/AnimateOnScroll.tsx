@@ -58,7 +58,7 @@ export default function AnimateOnScroll({
   return (
     <div
       ref={ref}
-      className={`transition-all ease-out ${
+      className={`transition-all ease-out motion-reduce:transition-none ${
         isVisible
           ? 'opacity-100 translate-x-0 translate-y-0'
           : `opacity-0 ${directionOffset[direction]}`
