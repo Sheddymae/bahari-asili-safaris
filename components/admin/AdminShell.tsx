@@ -1,7 +1,7 @@
-'use client';
+ 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Anchor, ArchiveRestore, BarChart3, Bell, BookOpen, CalendarCheck2, CalendarDays, ChevronDown, ChevronRight, CircleDollarSign, FileSpreadsheet, FileText, Image as ImageIcon, LayoutDashboard, LogOut, Menu, MapPinned, Newspaper, Package, PanelLeftClose, PanelLeftOpen, ReceiptText, ScrollText, Users, WalletCards, Waves, X } from 'lucide-react';
+import { Anchor, ArchiveRestore, BarChart3, Bell, BookOpen, CalendarCheck2, CalendarDays, ChevronDown, ChevronRight, CircleDollarSign, FileSpreadsheet, FileText, Image as ImageIcon, LayoutDashboard, LogOut, Menu, MapPinned, Newspaper, Package, PanelLeftClose, PanelLeftOpen, ReceiptText, ScrollText, Users, WalletCards, Waves, X, FolderOpen } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 
 const nav = [
@@ -19,6 +19,7 @@ const nav = [
   { section: 'Content', href: '/auth/dashboard/articles', label: 'Articles', icon: FileText },
   { section: 'Content', href: '/auth/dashboard/news', label: 'News', icon: Newspaper },
   { section: 'Content', href: '/auth/dashboard/media', label: 'Media', icon: ImageIcon },
+  { section: 'Documents', href: '/auth/dashboard/business-documents', label: 'Business Documents', icon: FolderOpen },
   { section: 'Documents', href: '/auth/dashboard/quotations', label: 'Quotations', icon: FileSpreadsheet },
   { section: 'Documents', href: '/auth/dashboard/invoices', label: 'Invoices', icon: FileText },
   { section: 'Documents', href: '/auth/dashboard/vouchers', label: 'Vouchers', icon: ScrollText },
