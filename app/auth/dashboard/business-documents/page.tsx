@@ -103,8 +103,8 @@ export default function BusinessDocumentsPage() {
     setSaving(true); setNotice('');
     try {
       const response = await fetch('/api/admin/business-documents', {
-        method: selected ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...(selected ? { id: selected.id } : {}), title, category, content, review_required: reviewRequired }),
+        method: selected?.id ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...(selected?.id ? { id: selected.id } : {}), title, category, content, review_required: reviewRequired }),
       });
       const data = await response.json();
       if (!response.ok || !data.success) throw new Error(data.error || 'Save failed');
