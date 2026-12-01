@@ -2,11 +2,10 @@
  * Shared brand assets for all customer-facing PDF documents (invoice,
  * payment receipt, visa/itinerary support letter, voucher).
  *
- * Official website palette (app/brand.css):
- *   Teal      #167D95  — headers, footers, primary text
- *   Orange    #FF7418  — selective accents, totals, highlights
- *   Sand      #F5F1E8  — warm light backgrounds
- *   Charcoal  #1F2937  — primary body text
+ * Colours come from `lib/pdf-theme.ts`, which mirrors `app/tokens.css`:
+ * one ink, one grey, one light panel tone, one rule and a single orange
+ * accent. The legacy names below are kept so the generators do not need
+ * churn, but they now resolve to the single-colour palette.
  *
  * The logo (public/images/logo/logo-horizontal.png) is always embedded
  * unaltered and in full color — never recolored, never cropped. It ships
@@ -14,12 +13,13 @@
  */
 
 import { LOGO_HORIZONTAL_BASE64 } from './pdf-assets/logo-base64';
+import { INK, MUTED, PRIMARY, SURFACE } from './pdf-theme';
 
-export const BRAND_TEAL: [number, number, number] = [22, 125, 149];
-export const BRAND_ORANGE: [number, number, number] = [255, 116, 24];
-export const BRAND_OFFWHITE: [number, number, number] = [245, 241, 232];
-export const BRAND_TEXT: [number, number, number] = [31, 41, 55];
-export const BRAND_LIGHT: [number, number, number] = [82, 97, 107];
+export const BRAND_TEAL: [number, number, number] = INK;
+export const BRAND_ORANGE: [number, number, number] = PRIMARY;
+export const BRAND_OFFWHITE: [number, number, number] = SURFACE;
+export const BRAND_TEXT: [number, number, number] = INK;
+export const BRAND_LIGHT: [number, number, number] = MUTED;
 
 export const COMPANY = {
   name: 'BAHARI ASILI SAFARIS',

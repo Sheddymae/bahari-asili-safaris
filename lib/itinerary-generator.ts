@@ -7,6 +7,7 @@ import { generateQrPngDataUrl } from './qr';
 import { loadBrandLogo, drawBrandLogo } from './pdf-brand';
 import { loadBrandStamp, drawStamp } from './pdf-stamp';
 import { durationLabel } from './format';
+import { INK, LINE, MUTED, PRIMARY, SURFACE, WHITE } from './pdf-theme';
 
 const labels: Record<Locale, Record<string,string>> = {
   en:{title:'DETAILED SAFARI ITINERARY',guest:'Guest',booking:'Booking Reference',safari:'Safari',destinations:'Destinations',dates:'Travel Dates',duration:'Duration',notConfirmed:'Detailed itinerary to be confirmed.',notes:'Notes',overnight:'Overnight'},
@@ -40,21 +41,21 @@ export async function generateDetailedItineraryPDF(booking: Booking, requestedLo
 
   const ensure = (needed: number) => { if (y + needed > BOTTOM) { doc.addPage(); y = 18; } };
   const row = (a: string, b: string) => {
-    doc.setTextColor(100, 116, 139); doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.text(a, M, y);
-    doc.setTextColor(31, 41, 55); doc.setFont('helvetica', 'normal');
+    doc.setTextColor(...MUTED); doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.text(a, M, y);
+    doc.setTextColor(...INK); doc.setFont('helvetica', 'normal');
     const lines = doc.splitTextToSize(b || '—', W - M - 62);
     doc.text(lines, 62, y); y += Math.max(6, lines.length * 4.2);
   };
 
   // Header — white band with full-color logo top-left, document title top-right
   // (same pattern as the voucher/invoice/visa-support letter).
-  doc.setFillColor(255, 255, 255); doc.rect(0, 0, W, 34, 'F');
+  doc.setFillColor(...WHITE); doc.rect(0, 0, W, 34, 'F');
   drawBrandLogo(doc, logo, M, 7, 18);
-  doc.setTextColor(14, 116, 144); doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+  doc.setTextColor(...INK); doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
   doc.text(L.title, W - M, 13, { align: 'right', maxWidth: 110 });
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(100, 116, 139);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...MUTED);
   doc.text('Watamu, Kenya · +254 101 923 355 · booking@bahariasilisafaris.co.ke', W - M, 19, { align: 'right', maxWidth: 110 });
-  doc.setDrawColor(14, 116, 144); doc.setLineWidth(0.5); doc.line(0, 34, W, 34);
+  doc.setDrawColor(...INK); doc.setLineWidth(0.5); doc.line(0, 34, W, 34);
   y = 44;
 
   row(L.guest, `${booking.first_name} ${booking.last_name}`);
@@ -66,18 +67,18 @@ export async function generateDetailedItineraryPDF(booking: Booking, requestedLo
 
   if (days.length === 0) {
     ensure(12);
-    doc.setFillColor(255, 247, 237); doc.roundedRect(M, y, W - 2 * M, 14, 3, 3, 'F');
-    doc.setTextColor(154, 52, 18); doc.setFontSize(9); doc.text(L.notConfirmed, M + 5, y + 8);
+    doc.setFillColor(...SURFACE); doc.roundedRect(M, y, W - 2 * M, 14, 3, 3, 'F');
+    doc.setTextColor(...INK); doc.setFontSize(9); doc.text(L.notConfirmed, M + 5, y + 8);
     y += 22;
   } else {
     for (const d of days) {
       ensure(18);
-      doc.setFillColor(249, 115, 22); doc.circle(M + 3, y, 2.6, 'F');
-      doc.setTextColor(14, 116, 144); doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+      doc.setFillColor(...PRIMARY); doc.circle(M + 3, y, 2.6, 'F');
+      doc.setTextColor(...INK); doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
       doc.text(`${d.dayLabel}${d.title ? ` — ${d.title}` : ''}`, M + 9, y + 1.5);
       y += 7;
-      doc.setDrawColor(226, 232, 240); doc.setLineDashPattern([1, 1], 0); doc.line(M + 3, y - 4, M + 3, y + 2); doc.setLineDashPattern([], 0);
-      doc.setTextColor(55, 65, 81); doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
+      doc.setDrawColor(...LINE); doc.setLineDashPattern([1, 1], 0); doc.line(M + 3, y - 4, M + 3, y + 2); doc.setLineDashPattern([], 0);
+      doc.setTextColor(...INK); doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
       for (const part of d.bodyLines) {
         const lines = doc.splitTextToSize(part, W - 2 * M - 14);
         ensure(lines.length * 4.4);
@@ -85,7 +86,7 @@ export async function generateDetailedItineraryPDF(booking: Booking, requestedLo
       }
       if (d.overnight) {
         ensure(5);
-        doc.setFont('helvetica', 'italic'); doc.setFontSize(7.5); doc.setTextColor(100, 116, 139);
+        doc.setFont('helvetica', 'italic'); doc.setFontSize(7.5); doc.setTextColor(...MUTED);
         doc.text(`${L.overnight}: ${d.overnight}`, M + 9, y); y += 6;
       }
       y += 4;
@@ -93,8 +94,8 @@ export async function generateDetailedItineraryPDF(booking: Booking, requestedLo
   }
 
   ensure(20);
-  doc.setDrawColor(148, 163, 184); doc.line(M, y, W - M, y); y += 8;
-  doc.setFontSize(8); doc.setTextColor(100, 116, 139);
+  doc.setDrawColor(...LINE); doc.line(M, y, W - M, y); y += 8;
+  doc.setFontSize(8); doc.setTextColor(...MUTED);
   doc.text(`${L.booking}: ${booking.booking_ref}`, M, y);
   doc.text(`${formatLocaleDate(new Date().toISOString(), locale)}`, W - M, y, { align: 'right' });
 

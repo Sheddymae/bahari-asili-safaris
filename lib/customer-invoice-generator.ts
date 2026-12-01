@@ -4,7 +4,6 @@ import { normalizeLocale, formatLocaleDate } from './locale-content';
 import { registerInvoiceFont } from './invoice-font';
 import {
   BRAND_TEAL,
-  BRAND_ORANGE,
   BRAND_OFFWHITE,
   BRAND_TEXT,
   BRAND_LIGHT,
@@ -12,6 +11,7 @@ import {
   loadBrandLogo,
   drawBrandLogo,
 } from './pdf-brand';
+import { INK, LINE, MUTED_ON_INK, SURFACE, WHITE } from './pdf-theme';
 
 export interface CustomerInvoicePackage {
   name: string;
@@ -276,7 +276,7 @@ export async function generateCustomerInvoicePDF(input: CustomerInvoiceInput): P
 
   const header = (firstPage = false) => {
     if (firstPage) {
-      doc.setFillColor(255, 255, 255);
+      doc.setFillColor(...WHITE);
       doc.rect(0, 0, W, 43, 'F');
       if (logo) drawBrandLogo(doc, logo, M, 8, 22);
 
@@ -296,12 +296,12 @@ export async function generateCustomerInvoicePDF(input: CustomerInvoiceInput): P
       doc.roundedRect(M, 49, contentW, 27, 2, 2, 'F');
       setFont(8.2, BRAND_OFFWHITE, 'bold');
       doc.text(L.title, M + 5, 57);
-      setFont(17, [255, 255, 255], 'bold');
+      setFont(17, WHITE, 'bold');
       doc.text(cleanText(input.booking_ref), M + 5, 68);
-      setFont(7.4, [230, 248, 250]);
+      setFont(7.4, MUTED_ON_INK);
       doc.text(`${L.status}: ${displayStatus(input.reservation_status, L)}`, W - M - 5, 58, { align: 'right' });
       doc.text(L.subtitle, W - M - 5, 64, { align: 'right' });
-      setFont(7.2, [255, 255, 255]);
+      setFont(7.2, WHITE);
       doc.text(`${L.pricing}: ${L.noPricing}`, W - M - 5, 70.5, { align: 'right' });
       y = 84;
     } else {
@@ -449,8 +449,8 @@ export async function generateCustomerInvoicePDF(input: CustomerInvoiceInput): P
       const col = i % 2;
       const x = M + col * (cellW + gap);
       const top = y + row * (cellH + gap);
-      doc.setFillColor(248, 250, 251);
-      doc.setDrawColor(225, 232, 236);
+      doc.setFillColor(...SURFACE);
+      doc.setDrawColor(...LINE);
       doc.setLineWidth(0.25);
       doc.roundedRect(x, top, cellW, cellH, 1.5, 1.5, 'FD');
       setFont(6.6, BRAND_LIGHT, 'bold');
@@ -478,9 +478,9 @@ export async function generateCustomerInvoicePDF(input: CustomerInvoiceInput): P
     if (day.overnight) fields.push([L.overnight, cleanText(day.overnight)]);
 
     ensure(17, true);
-    doc.setFillColor(255, 249, 244);
+    doc.setFillColor(...SURFACE);
     doc.roundedRect(M, y, contentW, 10, 1.5, 1.5, 'F');
-    setFont(9.4, BRAND_ORANGE, 'bold');
+    setFont(9.4, INK, 'bold');
     doc.text(cleanText(heading), M + 4, y + 6.7);
     y += 14;
 
@@ -499,7 +499,7 @@ export async function generateCustomerInvoicePDF(input: CustomerInvoiceInput): P
       doc.text(lines, M + 36, y);
       y += h + 1.6;
     }
-    doc.setDrawColor(220, 226, 230);
+    doc.setDrawColor(...LINE);
     doc.setLineWidth(0.25);
     doc.line(M + 2, y, W - M - 2, y);
     y += 4;
@@ -597,7 +597,7 @@ export async function generateCustomerInvoicePDF(input: CustomerInvoiceInput): P
 
   if (cleanText(input.message)) {
     section(L.requests);
-    callout(L.requests, cleanText(input.message), [255, 249, 244]);
+    callout(L.requests, cleanText(input.message), SURFACE);
   } else {
     section(L.requests);
     paragraph(L.notProvided, 8);
@@ -626,8 +626,8 @@ export async function generateCustomerInvoicePDF(input: CustomerInvoiceInput): P
     y += h + 2;
   }
 
-  callout(L.pricing, L.pricingNote, [247, 250, 251]);
-  callout(L.important, L.importantNote, [255, 249, 244]);
+  callout(L.pricing, L.pricingNote, SURFACE);
+  callout(L.important, L.importantNote, SURFACE);
 
   section(L.document);
   const generated = formatLocaleDate(new Date().toISOString().slice(0, 10), locale);
@@ -645,7 +645,7 @@ export async function generateCustomerInvoicePDF(input: CustomerInvoiceInput): P
   );
 
   section(L.support);
-  callout(L.support, `${L.supportNote}\n\n${COMPANY.name}\n${COMPANY.address}\nWhatsApp: ${COMPANY.phone}\nEmail: ${COMPANY.email}\nWebsite: ${COMPANY.website}`, [247, 250, 251]);
+  callout(L.support, `${L.supportNote}\n\n${COMPANY.name}\n${COMPANY.address}\nWhatsApp: ${COMPANY.phone}\nEmail: ${COMPANY.email}\nWebsite: ${COMPANY.website}`, SURFACE);
 
   footer();
   const arrayBuffer = doc.output('arraybuffer');

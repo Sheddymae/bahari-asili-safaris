@@ -2,7 +2,8 @@ import type { Booking } from './supabase';
 import type { Locale } from './i18n';
 import { invoiceLabels, normalizeLocale, formatLocaleDate } from './locale-content';
 import { registerInvoiceFont } from './invoice-font';
-import { BRAND_TEAL, BRAND_ORANGE, BRAND_OFFWHITE, COMPANY, loadBrandLogo, drawBrandLogo } from './pdf-brand';
+import { BRAND_TEAL, COMPANY, loadBrandLogo, drawBrandLogo } from './pdf-brand';
+import { INK, MUTED, WHITE } from './pdf-theme';
 import { loadBrandStamp, drawStamp } from './pdf-stamp';
 import { generateQrPngDataUrl } from './qr';
 import { safaris, excursions, DEFAULT_INCLUDED, DEFAULT_EXCLUDED } from './tours-data';
@@ -109,10 +110,8 @@ export async function generatePremiumInvoicePDF(invoice: InvoiceData, requestedL
   const W = 210;
   const MARGIN = 14;
   const PRIMARY = BRAND_TEAL;
-  const ACCENT = BRAND_ORANGE;
-  const OFFWHITE = BRAND_OFFWHITE;
-  const TEXT: [number, number, number] = [31, 41, 55];
-  const LIGHT: [number, number, number] = [100, 116, 139];
+  const TEXT: [number, number, number] = INK;
+  const LIGHT: [number, number, number] = MUTED;
   const isArabic = locale === 'ar';
   let y = 14;
 
@@ -121,7 +120,7 @@ export async function generatePremiumInvoicePDF(invoice: InvoiceData, requestedL
   const section = (label: string) => {
     if (y > 255) { doc.addPage(); y = 18; }
     doc.setFillColor(...PRIMARY); doc.rect(MARGIN, y - 3, W - 2 * MARGIN, 8, 'F');
-    doc.setFont(font, 'normal'); doc.setFontSize(9); doc.setTextColor(...OFFWHITE);
+    doc.setFont(font, 'normal'); doc.setFontSize(9); doc.setTextColor(...WHITE);
     text(label, MARGIN + 2, y + 2);
     y += 10;
   };
@@ -147,7 +146,7 @@ export async function generatePremiumInvoicePDF(invoice: InvoiceData, requestedL
     y += 3;
   };
 
-  doc.setFillColor(255, 255, 255); doc.rect(0, 0, W, 40, 'F');
+  doc.setFillColor(...WHITE); doc.rect(0, 0, W, 40, 'F');
   drawBrandLogo(doc, logo, MARGIN, 9, 20);
   doc.setFont(font, 'normal'); doc.setFontSize(9); doc.setTextColor(...PRIMARY);
   text(COMPANY.address + '  ·  ' + COMPANY.phone, W - MARGIN, 14, { align: 'right' });
@@ -155,8 +154,8 @@ export async function generatePremiumInvoicePDF(invoice: InvoiceData, requestedL
   doc.setFontSize(7.5); doc.setTextColor(...LIGHT); text(L.founded, W - MARGIN, 26, { align: 'right' });
   doc.setDrawColor(...PRIMARY); doc.setLineWidth(0.5); doc.line(0, 40, W, 40);
 
-  doc.setFillColor(...ACCENT); doc.rect(0, 40, W, 18, 'F');
-  doc.setTextColor(255, 255, 255); doc.setFontSize(8); text(D.invoiceTitle, MARGIN, 47);
+  doc.setFillColor(...INK); doc.rect(0, 40, W, 18, 'F');
+  doc.setTextColor(...WHITE); doc.setFontSize(8); text(D.invoiceTitle, MARGIN, 47);
   doc.setFontSize(16); text(invoice.booking_ref || '', MARGIN, 54);
   doc.setFontSize(8); text(`${L.status}: ${invoice.reservation_status === 'confirmed' ? L.confirmed : L.pending}`, W - MARGIN, 53, { align: 'right' });
   y = 66;
@@ -210,10 +209,10 @@ export async function generatePremiumInvoicePDF(invoice: InvoiceData, requestedL
     }
     doc.setDrawColor(...PRIMARY); doc.line(MARGIN + 2, y, W - MARGIN - 2, y); y += 5;
     doc.setFontSize(9); doc.setTextColor(...PRIMARY); text(L.subtotal, MARGIN + 2, y); text(money(subtotal), W - MARGIN - 2, y, { align: 'right' }); y += 6;
-    if (invoice.discount) { doc.setTextColor(34, 197, 94); doc.setFontSize(8); text(L.discount, MARGIN + 2, y); text(`-KES ${Number(invoice.discount).toLocaleString('en-KE')}`, W - MARGIN - 2, y, { align: 'right' }); y += 5; }
+    if (invoice.discount) { doc.setTextColor(...MUTED); doc.setFontSize(8); text(L.discount, MARGIN + 2, y); text(`-KES ${Number(invoice.discount).toLocaleString('en-KE')}`, W - MARGIN - 2, y, { align: 'right' }); y += 5; }
     if (invoice.tax) { doc.setTextColor(...TEXT); doc.setFontSize(8); text(L.tax, MARGIN + 2, y); text(money(invoice.tax), W - MARGIN - 2, y, { align: 'right' }); y += 5; }
     const total = subtotal - Number(invoice.discount || 0) + Number(invoice.tax || 0);
-    doc.setFillColor(...ACCENT); doc.rect(MARGIN, y - 2, W - 2 * MARGIN, 9, 'F'); doc.setTextColor(255, 255, 255); doc.setFontSize(11); text(L.total, MARGIN + 2, y + 4); text(money(total), W - MARGIN - 2, y + 4, { align: 'right' }); y += 14;
+    doc.setFillColor(...INK); doc.rect(MARGIN, y - 2, W - 2 * MARGIN, 9, 'F'); doc.setTextColor(...WHITE); doc.setFontSize(11); text(L.total, MARGIN + 2, y + 4); text(money(total), W - MARGIN - 2, y + 4, { align: 'right' }); y += 14;
   } else if (invoice.total_price != null) {
     section(L.costBreakdown);
     doc.setFont(font, 'normal'); doc.setFontSize(11); doc.setTextColor(...PRIMARY); text(L.total, MARGIN + 2, y); text(money(invoice.total_price), W - MARGIN - 2, y, { align: 'right' }); y += 10;
@@ -235,7 +234,7 @@ export async function generatePremiumInvoicePDF(invoice: InvoiceData, requestedL
   doc.setFontSize(8); doc.setTextColor(...TEXT); text(L.confirm, MARGIN, y); y += 5; text(L.questions, MARGIN, y);
 
   doc.setFillColor(...PRIMARY); doc.rect(0, 283, W, 14, 'F');
-  doc.setFont(font, 'normal'); doc.setFontSize(7.5); doc.setTextColor(...OFFWHITE);
+  doc.setFont(font, 'normal'); doc.setFontSize(7.5); doc.setTextColor(...WHITE);
   text(`© 2026 Bahari Asili Safaris, Watamu, Kenya. ${L.founded}.`, W / 2, 289, { align: 'center' });
   text(`${COMPANY.website}  ·  ${COMPANY.email}  ·  ${COMPANY.phone}`, W / 2, 294, { align: 'center' });
 

@@ -1,4 +1,5 @@
 import QRCode from 'qrcode';
+import { INK_HEX, WHITE_HEX } from './pdf-theme';
 
 /**
  * Generate a QR code as a PNG data URL, sized for embedding in a jsPDF
@@ -19,7 +20,7 @@ export async function generateQrPngDataUrl(url: string): Promise<string | null> 
     return await QRCode.toDataURL(url, {
       margin: 1,
       width: 160,
-      color: { dark: '#167D95', light: '#ffffff' },
+      color: { dark: INK_HEX, light: WHITE_HEX },
     });
   } catch (err) {
     console.error('QR code generation failed:', err);

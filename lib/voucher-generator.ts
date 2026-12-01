@@ -2,7 +2,8 @@ import type { Booking } from './supabase';
 import { safaris } from './tours-data';
 import type { Locale } from './i18n';
 import { normalizeLocale, formatLocaleDate } from './locale-content';
-import { BRAND_TEAL, BRAND_ORANGE, BRAND_OFFWHITE, COMPANY, loadBrandLogo, drawBrandLogo } from './pdf-brand';
+import { COMPANY, loadBrandLogo, drawBrandLogo } from './pdf-brand';
+import { INK, LINE, MUTED, SURFACE, WHITE } from './pdf-theme';
 import { loadBrandStamp, drawStamp } from './pdf-stamp';
 import { generateQrPngDataUrl } from './qr';
 
@@ -61,18 +62,18 @@ export async function generateVoucherPDF(booking: Booking, requestedLocale?: Loc
   const W = 210;
   const PAGE_BOTTOM = 284;
   const MARGIN = 14;
-  const COLOR_PRIMARY = BRAND_TEAL; // #107390
-  const COLOR_ACCENT = BRAND_ORANGE; // #f97216
-  const COLOR_OFFWHITE = BRAND_OFFWHITE; // #f5f1e8
-  const COLOR_TEXT = [31, 41, 55];
-  const COLOR_LIGHT = [100, 116, 139];
+  const COLOR_PRIMARY = INK;
+  const COLOR_ACCENT = INK;
+  const COLOR_OFFWHITE = SURFACE;
+  const COLOR_TEXT = INK;
+  const COLOR_LIGHT = MUTED;
 
   let y = 14;
 
   const drawContinuationHeader = () => {
     doc.setFillColor(COLOR_PRIMARY[0], COLOR_PRIMARY[1], COLOR_PRIMARY[2]);
     doc.rect(0, 0, W, 16, 'F');
-    doc.setTextColor(255, 255, 255);
+    doc.setTextColor(...WHITE);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
     doc.text(`BAHARI ASILI SAFARIS · VOUCHER ${booking.booking_ref || ''} (cont.)`, MARGIN, 10);
@@ -89,7 +90,7 @@ export async function generateVoucherPDF(booking: Booking, requestedLocale?: Loc
   };
 
   // ===== HEADER — white band with full-color logo top-left, contact info top-right =====
-  doc.setFillColor(255, 255, 255);
+  doc.setFillColor(...WHITE);
   doc.rect(0, 0, W, 40, 'F');
   drawBrandLogo(doc, logo, MARGIN, 9, 20);
   doc.setTextColor(COLOR_PRIMARY[0], COLOR_PRIMARY[1], COLOR_PRIMARY[2]);
@@ -108,7 +109,7 @@ export async function generateVoucherPDF(booking: Booking, requestedLocale?: Loc
   const typeLabelW = doc.getTextWidth(typeLabel) + 8;
   doc.setFillColor(COLOR_PRIMARY[0], COLOR_PRIMARY[1], COLOR_PRIMARY[2]);
   doc.roundedRect(W - MARGIN - typeLabelW, 30, typeLabelW, 7, 2, 2, 'F');
-  doc.setTextColor(255, 255, 255);
+  doc.setTextColor(...WHITE);
   doc.text(typeLabel, W - MARGIN - typeLabelW / 2, 34.7, { align: 'center' });
 
   doc.setDrawColor(COLOR_PRIMARY[0], COLOR_PRIMARY[1], COLOR_PRIMARY[2]);
@@ -118,7 +119,7 @@ export async function generateVoucherPDF(booking: Booking, requestedLocale?: Loc
   // ===== TRAVEL VOUCHER BANNER =====
   doc.setFillColor(COLOR_ACCENT[0], COLOR_ACCENT[1], COLOR_ACCENT[2]);
   doc.rect(0, 42, W, 22, 'F');
-  doc.setTextColor(255, 255, 255);
+  doc.setTextColor(...WHITE);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
   doc.text(L.travelVoucher, MARGIN, 50);
@@ -208,7 +209,7 @@ export async function generateVoucherPDF(booking: Booking, requestedLocale?: Loc
     row(L.amountPaid, formatMoney(booking.amount_paid ?? 0, booking.currency));
     rowTotal(L.balanceDue, formatMoney(booking.balance_due ?? (booking.total_price - (booking.amount_paid ?? 0)), booking.currency));
     const payLabel = L[(booking.payment_status || 'unpaid') as 'paid' | 'partial' | 'unpaid'] || L.unpaid;
-    const payColor = booking.payment_status === 'paid' ? [21, 128, 61] : booking.payment_status === 'partial' ? [180, 83, 9] : [185, 28, 28];
+    const payColor = INK;
     ensureSpace(6);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8);
@@ -250,12 +251,12 @@ export async function generateVoucherPDF(booking: Booking, requestedLocale?: Loc
 
   // ===== NOTE BOX =====
   ensureSpace(18);
-  doc.setFillColor(240, 253, 244);
-  doc.setDrawColor(187, 247, 208);
+  doc.setFillColor(...SURFACE);
+  doc.setDrawColor(...LINE);
   doc.roundedRect(MARGIN, y, W - 2 * MARGIN, 16, 2, 2, 'FD');
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
-  doc.setTextColor(21, 128, 61);
+  doc.setTextColor(...INK);
   doc.text(L.noteLine1, MARGIN + 4, y + 6);
   doc.text(L.noteLine2, MARGIN + 4, y + 11);
 
@@ -274,7 +275,7 @@ export async function generateVoucherPDF(booking: Booking, requestedLocale?: Loc
   doc.text(L.termsTitle, MARGIN + 4, y + 6);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7.5);
-  doc.setTextColor(55, 65, 81);
+  doc.setTextColor(...INK);
   policyLines.forEach((line, i) => {
     doc.text(`• ${line}`, MARGIN + 4, y + 12 + i * 5);
   });
@@ -331,7 +332,7 @@ export async function generateVoucherPDF(booking: Booking, requestedLocale?: Loc
     doc.setPage(p);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7);
-    doc.setTextColor(156, 163, 175);
+    doc.setTextColor(...MUTED);
     doc.text(`${L.page} ${p} ${L.of} ${totalPages}`, W - MARGIN, 292, { align: 'right' });
   }
 

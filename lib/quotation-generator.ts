@@ -4,6 +4,13 @@ import { invoiceLabels, normalizeLocale, formatLocaleDate } from './locale-conte
 import { registerInvoiceFont } from './invoice-font';
 import { generateQrPngDataUrl } from './qr';
 import { COMPANY, loadBrandLogo, drawBrandLogo } from './pdf-brand';
+import {
+  INK as THEME_INK,
+  LINE as THEME_LINE,
+  MUTED as THEME_MUTED,
+  SURFACE as THEME_SURFACE,
+  WHITE as THEME_WHITE,
+} from './pdf-theme';
 import { loadBrandStamp, drawStamp } from './pdf-stamp';
 import { durationLabel } from './format';
 
@@ -36,13 +43,13 @@ export async function generateQuotationPDF(quotation: Quotation, requestedLocale
   const logo = await loadBrandLogo();
   const stamp = await loadBrandStamp();
   const W = 210, H = 297, M = 14;
-  const PRIMARY = [14, 116, 144] as [number, number, number];
-  const ACCENT = [249, 115, 22] as [number, number, number];
-  const TEXT = [31, 41, 55] as [number, number, number];
-  const MUTED = [100, 116, 139] as [number, number, number];
-  const BORDER = [226, 232, 240] as [number, number, number];
-  const SOFT = [248, 250, 252] as [number, number, number];
-  const WHITE = [255, 255, 255] as [number, number, number];
+  const PRIMARY = THEME_INK;
+  const ACCENT = THEME_INK;
+  const TEXT = THEME_INK;
+  const MUTED = THEME_MUTED;
+  const BORDER = THEME_LINE;
+  const SOFT = THEME_SURFACE;
+  const WHITE = THEME_WHITE;
   const currency = quotation.currency || 'KES';
   let y = 14;
 

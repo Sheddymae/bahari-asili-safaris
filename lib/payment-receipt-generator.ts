@@ -1,7 +1,8 @@
 import type { Booking, Payment } from './supabase';
 import type { Locale } from './i18n';
 import { normalizeLocale, formatLocaleDate } from './locale-content';
-import { BRAND_TEAL, BRAND_ORANGE, BRAND_OFFWHITE, COMPANY, loadBrandLogo, drawBrandLogo } from './pdf-brand';
+import { BRAND_TEAL, BRAND_OFFWHITE, COMPANY, loadBrandLogo, drawBrandLogo } from './pdf-brand';
+import { INK, LINE, MUTED, SURFACE, WHITE } from './pdf-theme';
 import { loadBrandStamp, drawStamp } from './pdf-stamp';
 import { generateQrPngDataUrl } from './qr';
 
@@ -45,17 +46,17 @@ export async function generatePaymentReceiptPDF(
   const ensureSpace=(needed:number)=>{ if (y+needed>PAGE_BOTTOM){ doc.addPage(); y=18; } };
 
   // Header — white band with full-color logo top-left, contact info top-right
-  doc.setFillColor(255,255,255); doc.rect(0,0,W,38,'F');
+  doc.setFillColor(...WHITE); doc.rect(0,0,W,38,'F');
   drawBrandLogo(doc, logo, M, 9, 20);
   doc.setTextColor(...BRAND_TEAL); doc.setFont('helvetica','normal'); doc.setFontSize(9);
   doc.text(`${COMPANY.address}  ·  ${COMPANY.phone}`, W-M, 14, {align:'right'});
   doc.text(COMPANY.email, W-M, 20, {align:'right'});
   doc.setDrawColor(...BRAND_TEAL); doc.setLineWidth(0.5); doc.line(0,38,W,38);
 
-  doc.setFillColor(...BRAND_ORANGE); doc.rect(0,38,W,14,'F');
-  doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.text(L.title,M,47);
+  doc.setFillColor(...INK); doc.rect(0,38,W,14,'F');
+  doc.setTextColor(...WHITE); doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.text(L.title,M,47);
 
-  y=64; doc.setTextColor(31,41,55); doc.setFont('helvetica','bold'); doc.setFontSize(15); doc.text(L.title,M,y); y+=12;
+  y=64; doc.setTextColor(...INK); doc.setFont('helvetica','bold'); doc.setFontSize(15); doc.text(L.title,M,y); y+=12;
 
   const receipt = currentPayment?.receipt_number || `PAY-${booking.booking_ref}-${new Date().getTime().toString().slice(-6)}`;
   const paymentDate = currentPayment?.created_at || booking.payment_date || new Date().toISOString();
@@ -70,7 +71,7 @@ export async function generatePaymentReceiptPDF(
     [L.method, method],
   ];
   if (currentPayment?.reference) rows.push([L.reference, currentPayment.reference]);
-  for(const [a,b] of rows){doc.setFillColor(248,250,252);doc.roundedRect(M,y-5,W-2*M,11,2,2,'F');doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(100,116,139);doc.text(a,M+4,y+1);doc.setFont('helvetica','normal');doc.setTextColor(31,41,55);doc.text(b,M+72,y+1);y+=15;}
+  for(const [a,b] of rows){doc.setFillColor(...SURFACE);doc.roundedRect(M,y-5,W-2*M,11,2,2,'F');doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...MUTED);doc.text(a,M+4,y+1);doc.setFont('helvetica','normal');doc.setTextColor(...INK);doc.text(b,M+72,y+1);y+=15;}
 
   y+=8;
   const received=Number(currentPayment?.amount ?? booking.amount_paid ?? 0);
@@ -78,10 +79,10 @@ export async function generatePaymentReceiptPDF(
   const paid=Number(booking.amount_paid ?? received);
   const balance=Math.max(0,total-paid);
   const blocks:[string,string,boolean][]=[[L.amount,money(received),true],[L.total,money(total),false],[L.paid,money(paid),false],[L.balance,money(balance),true]];
-  for(const [a,b,emphasize] of blocks){doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(31,41,55);doc.text(a,M,y);doc.setTextColor(...(emphasize?BRAND_ORANGE:[31,41,55] as [number,number,number]));doc.text(b,W-M,y,{align:'right'});y+=10;}
+  for(const [a,b,emphasize] of blocks){doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...INK);doc.text(a,M,y);doc.setTextColor(...(emphasize?INK:MUTED as [number,number,number]));doc.text(b,W-M,y,{align:'right'});y+=10;}
 
   const receiptStatus = currentPayment?.status || 'received';
-  doc.setFillColor(240,253,244);doc.roundedRect(M,y, W-2*M,18,3,3,'F');doc.setTextColor(21,128,61);doc.setFontSize(10);doc.text(`${L.status}: ${receiptStatus.toUpperCase()}`,M+5,y+7);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(31,41,55);doc.text(L.note,M+5,y+13);y+=30;
+  doc.setFillColor(...SURFACE);doc.roundedRect(M,y, W-2*M,18,3,3,'F');doc.setTextColor(...INK);doc.setFontSize(10);doc.text(`${L.status}: ${receiptStatus.toUpperCase()}`,M+5,y+7);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...INK);doc.text(L.note,M+5,y+13);y+=30;
 
   // ===== PAYMENT HISTORY =====
   if (paymentHistory && paymentHistory.length > 0) {
@@ -101,17 +102,17 @@ export async function generatePaymentReceiptPDF(
     const tableW = W - 2*M;
     let x = M;
     ensureSpace(8);
-    doc.setFont('helvetica','bold'); doc.setFontSize(7); doc.setTextColor(100,116,139);
+    doc.setFont('helvetica','bold'); doc.setFontSize(7); doc.setTextColor(...MUTED);
     for (const c of cols) { doc.text(c.label, x+1, y); x += c.w; }
     y += 5;
-    doc.setDrawColor(226,232,240); doc.line(M,y-2,M+tableW,y-2);
+    doc.setDrawColor(...LINE); doc.line(M,y-2,M+tableW,y-2);
 
     doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
     const sorted = [...paymentHistory].sort((a,b) => new Date(a.created_at||0).getTime() - new Date(b.created_at||0).getTime());
     for (const p of sorted) {
       ensureSpace(7);
       x = M;
-      doc.setTextColor(31,41,55);
+      doc.setTextColor(...INK);
       const cells = [
         formatLocaleDate(p.created_at, locale),
         p.receipt_number,
@@ -131,7 +132,7 @@ export async function generatePaymentReceiptPDF(
   }
 
   ensureSpace(20);
-  doc.setDrawColor(...BRAND_TEAL);doc.setLineWidth(0.5);doc.line(M,y,W-M,y);y+=8;doc.setFontSize(8);doc.setTextColor(100,116,139);doc.text('Authorized signature / company stamp: ______________________________',M,y);y+=12;
+  doc.setDrawColor(...BRAND_TEAL);doc.setLineWidth(0.5);doc.line(M,y,W-M,y);y+=8;doc.setFontSize(8);doc.setTextColor(...MUTED);doc.text('Authorized signature / company stamp: ______________________________',M,y);y+=12;
 
   // QR code linking to this document's own public URL — bottom-left, clear
   // of the official stamp which owns the bottom-right corner of the footer.

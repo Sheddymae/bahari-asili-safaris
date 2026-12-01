@@ -5,6 +5,7 @@ import { safaris } from './tours-data';
 import { resolveItinerary } from './itinerary-resolve';
 import { generateQrPngDataUrl } from './qr';
 import { BRAND_TEAL, BRAND_OFFWHITE, COMPANY, loadBrandLogo, drawBrandLogo } from './pdf-brand';
+import { INK, MUTED, SURFACE, WHITE } from './pdf-theme';
 import { loadBrandStamp, drawStamp } from './pdf-stamp';
 import { durationLabel } from './format';
 
@@ -22,18 +23,18 @@ const labels: Record<Locale, Record<string,string>>={
 export async function generateVisaItineraryPDF(booking: Booking, passportNumber?: string, requestedLocale?: Locale, documentUrl?: string){
  const {jsPDF}=await import('jspdf'); const locale=normalizeLocale(requestedLocale||booking.locale); const L=labels[locale]; const safari=safaris.find(s=>s.name===booking.safari_name); const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'}); const logo=await loadBrandLogo(); const stamp=await loadBrandStamp(); const W=210,M=14; let y=14;
  const section=(title:string)=>{if(y>260){doc.addPage();y=16;}doc.setFillColor(...BRAND_TEAL);doc.rect(M,y,W-2*M,9,'F');doc.setTextColor(...BRAND_OFFWHITE);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(title,M+3,y+6);y+=15;};
- const row=(a:string,b:string)=>{doc.setTextColor(100,116,139);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text(a,M,y);doc.setTextColor(31,41,55);doc.setFont('helvetica','normal');doc.text(b||'—',75,y);y+=7;};
+ const row=(a:string,b:string)=>{doc.setTextColor(...MUTED);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text(a,M,y);doc.setTextColor(...INK);doc.setFont('helvetica','normal');doc.text(b||'—',75,y);y+=7;};
  // Header — white band with full-color logo top-left, document title top-right
- doc.setFillColor(255,255,255);doc.rect(0,0,W,34,'F');drawBrandLogo(doc,logo,M,7,18);
+ doc.setFillColor(...WHITE);doc.rect(0,0,W,34,'F');drawBrandLogo(doc,logo,M,7,18);
  doc.setTextColor(...BRAND_TEAL);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text(L.title,W-M,13,{align:'right',maxWidth:110});
- doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(100,116,139);doc.text(L.subtitle,W-M,19,{align:'right',maxWidth:110});
+ doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...MUTED);doc.text(L.subtitle,W-M,19,{align:'right',maxWidth:110});
  doc.setDrawColor(...BRAND_TEAL);doc.setLineWidth(0.5);doc.line(0,34,W,34);y=46;
  section(L.traveler);row(L.name,`${booking.first_name} ${booking.last_name}`);row(L.passport,passportNumber||'To be provided by traveller');row(L.nationality,booking.nationality||'—');row(L.email,booking.email);
  y+=4;section(L.trip);row(L.program,booking.safari_name);row(L.date,formatLocaleDate(booking.arrival_date,locale));row(L.guests,`${booking.adults} adults${booking.children?` + ${booking.children} children`:''}`);row(L.duration,safari?`${safari.days} ${durationLabel(safari.days, 'day', locale)} / ${safari.nights} ${durationLabel(safari.nights, 'night', locale)}`:'As confirmed in booking');
- y+=4;section(L.itinerary);const resolvedDays=resolveItinerary(booking);if(resolvedDays.length){for(const d of resolvedDays){if(y>255){doc.addPage();y=18;section(L.itinerary);}doc.setTextColor(...BRAND_TEAL);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(`${d.dayLabel} — ${d.title}`,M,y);y+=6;doc.setTextColor(55,65,81);doc.setFont('helvetica','normal');doc.setFontSize(7.5);for(const part of [...d.bodyLines,d.overnight].filter(Boolean) as string[]){const lines=doc.splitTextToSize(part,W-2*M-8);if(y+lines.length*4>270){doc.addPage();y=18;}doc.text(lines,M+4,y);y+=lines.length*4+2;}y+=2;}}else row(L.program,'Detailed itinerary attached / to be confirmed by operator');
- y+=4;section(L.purpose);doc.setTextColor(31,41,55);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(doc.splitTextToSize(L.purposeText,W-2*M),M,y);y+=12;doc.setFillColor(255,247,237);doc.roundedRect(M,y,W-2*M,24,3,3,'F');doc.setTextColor(154,52,18);doc.setFontSize(7.5);doc.text(doc.splitTextToSize(L.note,W-2*M-10),M+5,y+7);y+=32;
+ y+=4;section(L.itinerary);const resolvedDays=resolveItinerary(booking);if(resolvedDays.length){for(const d of resolvedDays){if(y>255){doc.addPage();y=18;section(L.itinerary);}doc.setTextColor(...BRAND_TEAL);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(`${d.dayLabel} — ${d.title}`,M,y);y+=6;doc.setTextColor(...INK);doc.setFont('helvetica','normal');doc.setFontSize(7.5);for(const part of [...d.bodyLines,d.overnight].filter(Boolean) as string[]){const lines=doc.splitTextToSize(part,W-2*M-8);if(y+lines.length*4>270){doc.addPage();y=18;}doc.text(lines,M+4,y);y+=lines.length*4+2;}y+=2;}}else row(L.program,'Detailed itinerary attached / to be confirmed by operator');
+ y+=4;section(L.purpose);doc.setTextColor(...INK);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(doc.splitTextToSize(L.purposeText,W-2*M),M,y);y+=12;doc.setFillColor(...SURFACE);doc.roundedRect(M,y,W-2*M,24,3,3,'F');doc.setTextColor(...INK);doc.setFontSize(7.5);doc.text(doc.splitTextToSize(L.note,W-2*M-10),M+5,y+7);y+=32;
  if(y+22>279){doc.addPage();y=18;}
- doc.setDrawColor(...BRAND_TEAL);doc.setLineWidth(0.5);doc.line(M,y,W-M,y);y+=8;doc.setTextColor(100,116,139);doc.setFontSize(8);doc.text('Authorized representative / company stamp: __________________________',M,y);y+=10;doc.text(`Booking reference: ${booking.booking_ref}`,M,y);doc.text(`Issued: ${formatLocaleDate(new Date().toISOString(),locale)}`,W-M,y,{align:'right'});
+ doc.setDrawColor(...BRAND_TEAL);doc.setLineWidth(0.5);doc.line(M,y,W-M,y);y+=8;doc.setTextColor(...MUTED);doc.setFontSize(8);doc.text('Authorized representative / company stamp: __________________________',M,y);y+=10;doc.text(`Booking reference: ${booking.booking_ref}`,M,y);doc.text(`Issued: ${formatLocaleDate(new Date().toISOString(),locale)}`,W-M,y,{align:'right'});
  // Footer — teal band with off-white contact details, pinned to the bottom of the page
  doc.setFillColor(...BRAND_TEAL);doc.rect(0,283,W,14,'F');doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...BRAND_OFFWHITE);
  doc.text(`© 2026 Bahari Asili Safaris, Watamu, Kenya. ${COMPANY.founded}.`,W/2,289,{align:'center'});
