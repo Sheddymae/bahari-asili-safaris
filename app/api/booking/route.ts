@@ -9,6 +9,17 @@ import { createClientDocument } from '@/lib/client-documents';
 import { resolveBookingPackage, addBookingDays } from '@/lib/booking-document';
 import type { Booking } from '@/lib/supabase';
 import { SITE_URL } from '@/lib/site';
+import {
+  EMAIL_FONT_STACK,
+  INK,
+  LINE,
+  MUTED,
+  MUTED_ON_INK,
+  ON_PRIMARY,
+  PRIMARY,
+  SURFACE,
+  WHITE,
+} from '@/lib/email-theme';
 
 import { safaris, excursions } from '@/lib/tours-data';
 
@@ -28,7 +39,7 @@ function escapeHtml(value: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
+    .replace(/'/g, '&#39;');
 }
 
 function inferBookingType(
@@ -104,37 +115,37 @@ function buildBookingEmailHtml(d: {
   const message = escapeHtml(d.message);
 
   return `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #1f2937;">
+    <div style="${EMAIL_FONT_STACK}; max-width: 600px; margin: 0 auto; color: ${INK};">
 
-      <div style="background: #0e7490; padding: 24px; border-radius: 12px 12px 0 0;">
-        <h1 style="color: white; margin: 0; font-size: 24px;">
+      <div style="background: ${INK}; padding: 24px; border-radius: 12px 12px 0 0;">
+        <h1 style="color: ${WHITE}; margin: 0; font-size: 24px;">
           Bahari Asili Safaris
         </h1>
-        <p style="color: rgba(255,255,255,0.8); margin: 4px 0 0;">
+        <p style="color: ${MUTED_ON_INK}; margin: 4px 0 0;">
           Watamu, Kenya · Founded by Shadrack Safari
         </p>
       </div>
 
-      <div style="background: #f5f1e8; padding: 20px;">
-        <p style="margin: 0; color: #f97316; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 1px;">
+      <div style="background: ${SURFACE}; padding: 20px;">
+        <p style="margin: 0; color: ${INK}; font-weight: 600; font-size: 13px; ">
           Booking Reference
         </p>
 
-        <p style="font-size: 28px; font-weight: 800; color: #0e7490; margin: 4px 0;">
+        <p style="font-size: 28px; font-weight: 600; color: ${INK}; margin: 4px 0;">
           ${bookingRef}
         </p>
       </div>
 
-      <div style="padding: 24px; background: #ffffff; border: 1px solid #e2e8f0;">
+      <div style="padding: 24px; background: ${WHITE}; border: 1px solid ${LINE};">
 
-        <h2 style="color: #0e7490; font-size: 18px; margin-top: 0;">
+        <h2 style="color: ${INK}; font-size: 18px; margin-top: 0;">
           Booking Details
         </h2>
 
         <table style="width: 100%; border-collapse: collapse;">
 
           <tr>
-            <td style="padding: 6px 0; color: #64748b; font-size: 14px;">
+            <td style="padding: 6px 0; color: ${MUTED}; font-size: 14px;">
               Name
             </td>
             <td style="padding: 6px 0; font-weight: 600;">
@@ -143,7 +154,7 @@ function buildBookingEmailHtml(d: {
           </tr>
 
           <tr>
-            <td style="padding: 6px 0; color: #64748b; font-size: 14px;">
+            <td style="padding: 6px 0; color: ${MUTED}; font-size: 14px;">
               Email
             </td>
             <td style="padding: 6px 0;">
@@ -152,7 +163,7 @@ function buildBookingEmailHtml(d: {
           </tr>
 
           <tr>
-            <td style="padding: 6px 0; color: #64748b; font-size: 14px;">
+            <td style="padding: 6px 0; color: ${MUTED}; font-size: 14px;">
               WhatsApp
             </td>
             <td style="padding: 6px 0;">
@@ -164,7 +175,7 @@ function buildBookingEmailHtml(d: {
             nationality
               ? `
           <tr>
-            <td style="padding: 6px 0; color: #64748b; font-size: 14px;">
+            <td style="padding: 6px 0; color: ${MUTED}; font-size: 14px;">
               Nationality
             </td>
             <td style="padding: 6px 0;">
@@ -176,16 +187,16 @@ function buildBookingEmailHtml(d: {
           }
 
           <tr>
-            <td style="padding: 6px 0; color: #64748b; font-size: 14px;">
+            <td style="padding: 6px 0; color: ${MUTED}; font-size: 14px;">
               Safari / Tour
             </td>
-            <td style="padding: 6px 0; font-weight: 600; color: #f97316;">
+            <td style="padding: 6px 0; font-weight: 600; color: ${INK};">
               ${safariName}
             </td>
           </tr>
 
           <tr>
-            <td style="padding: 6px 0; color: #64748b; font-size: 14px;">
+            <td style="padding: 6px 0; color: ${MUTED}; font-size: 14px;">
               Arrival Date
             </td>
             <td style="padding: 6px 0; font-weight: 600;">
@@ -194,7 +205,7 @@ function buildBookingEmailHtml(d: {
           </tr>
 
           <tr>
-            <td style="padding: 6px 0; color: #64748b; font-size: 14px;">
+            <td style="padding: 6px 0; color: ${MUTED}; font-size: 14px;">
               Adults
             </td>
             <td style="padding: 6px 0;">
@@ -203,7 +214,7 @@ function buildBookingEmailHtml(d: {
           </tr>
 
           <tr>
-            <td style="padding: 6px 0; color: #64748b; font-size: 14px;">
+            <td style="padding: 6px 0; color: ${MUTED}; font-size: 14px;">
               Bambini / Children
             </td>
             <td style="padding: 6px 0;">
@@ -215,7 +226,7 @@ function buildBookingEmailHtml(d: {
             message
               ? `
           <tr>
-            <td style="padding: 6px 0; color: #64748b; font-size: 14px; vertical-align: top;">
+            <td style="padding: 6px 0; color: ${MUTED}; font-size: 14px; vertical-align: top;">
               Message
             </td>
             <td style="padding: 6px 0;">
@@ -228,20 +239,20 @@ function buildBookingEmailHtml(d: {
 
         </table>
 
-        <div style="background: #f1f5f9; border-radius: 8px; padding: 16px; margin-top: 20px;">
-          <p style="margin: 0; font-size: 14px; color: #0e7490;">
+        <div style="background: ${SURFACE}; border-radius: 8px; padding: 16px; margin-top: 20px;">
+          <p style="margin: 0; font-size: 14px; color: ${INK};">
             Your PDF voucher is attached. Please present it on arrival in Watamu.
           </p>
         </div>
 
       </div>
 
-      <div style="background: #1f2937; padding: 20px; border-radius: 0 0 12px 12px; text-align: center;">
-        <p style="color: #94a3b8; font-size: 12px; margin: 0;">
+      <div style="background: ${INK}; padding: 20px; border-radius: 0 0 12px 12px; text-align: center;">
+        <p style="color: ${MUTED_ON_INK}; font-size: 12px; margin: 0;">
           WhatsApp: +254101923355 · booking@bahariasilisafaris.co.ke
         </p>
 
-        <p style="color: #64748b; font-size: 11px; margin: 8px 0 0;">
+        <p style="color: ${MUTED}; font-size: 11px; margin: 8px 0 0;">
           © 2026 Bahari Asili Safaris, Watamu. Founded by Shadrack Safari.
         </p>
       </div>
@@ -269,19 +280,19 @@ function buildReviewEmailHtml(d: {
     )}`;
 
   return `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #1f2937;">
+    <div style="${EMAIL_FONT_STACK}; max-width: 600px; margin: 0 auto; color: ${INK};">
 
-      <div style="background: #0e7490; padding: 24px; border-radius: 12px 12px 0 0;">
-        <h1 style="color: white; margin: 0; font-size: 22px;">
+      <div style="background: ${INK}; padding: 24px; border-radius: 12px 12px 0 0;">
+        <h1 style="color: ${WHITE}; margin: 0; font-size: 22px;">
           How was your safari, ${fullName}?
         </h1>
       </div>
 
-      <div style="padding: 24px; background: #ffffff; border: 1px solid #e2e8f0;">
+      <div style="padding: 24px; background: ${WHITE}; border: 1px solid ${LINE};">
 
         <p style="font-size: 16px; margin: 0 0 16px;">
           Thank you for booking
-          <strong style="color: #f97316;">
+          <strong style="color: ${INK};">
             ${safariName}
           </strong>
           with Bahari Asili Safaris
@@ -299,7 +310,7 @@ function buildReviewEmailHtml(d: {
               Value for Money
             </td>
             <td style="padding: 10px 0; text-align: right;">
-              <span style="display: inline-block; padding: 6px 14px; background: #f1f5f9; border-radius: 8px; font-weight: 700; color: #0e7490;">
+              <span style="display: inline-block; padding: 6px 14px; background: ${SURFACE}; border-radius: 8px; font-weight: 600; color: ${INK};">
                 ____ / 10
               </span>
             </td>
@@ -310,7 +321,7 @@ function buildReviewEmailHtml(d: {
               Value of Services
             </td>
             <td style="padding: 10px 0; text-align: right;">
-              <span style="display: inline-block; padding: 6px 14px; background: #f1f5f9; border-radius: 8px; font-weight: 700; color: #0e7490;">
+              <span style="display: inline-block; padding: 6px 14px; background: ${SURFACE}; border-radius: 8px; font-weight: 600; color: ${INK};">
                 ____ / 10
               </span>
             </td>
@@ -321,7 +332,7 @@ function buildReviewEmailHtml(d: {
               Staff
             </td>
             <td style="padding: 10px 0; text-align: right;">
-              <span style="display: inline-block; padding: 6px 14px; background: #f1f5f9; border-radius: 8px; font-weight: 700; color: #0e7490;">
+              <span style="display: inline-block; padding: 6px 14px; background: ${SURFACE}; border-radius: 8px; font-weight: 600; color: ${INK};">
                 ____ / 10
               </span>
             </td>
@@ -333,27 +344,27 @@ function buildReviewEmailHtml(d: {
 
           <a
             href="${reviewLink}"
-            style="display: inline-block; background: #0e7490; color: white; text-decoration: none; font-weight: 600; padding: 14px 32px; border-radius: 10px; font-size: 15px;"
+            style="display: inline-block; background: ${PRIMARY}; color: ${ON_PRIMARY}; text-decoration: none; font-weight: 600; padding: 14px 32px; border-radius: 10px; font-size: 15px;"
           >
             Share Your Review
           </a>
 
         </div>
 
-        <p style="font-size: 13px; color: #64748b; margin: 0;">
+        <p style="font-size: 13px; color: ${MUTED}; margin: 0;">
           You can also leave a review on our Google Business page or TripAdvisor.
           Your feedback helps us improve and helps other travelers discover the real Kenya.
         </p>
 
       </div>
 
-      <div style="background: #1f2937; padding: 20px; border-radius: 0 0 12px 12px; text-align: center;">
+      <div style="background: ${INK}; padding: 20px; border-radius: 0 0 12px 12px; text-align: center;">
 
-        <p style="color: #94a3b8; font-size: 12px; margin: 0;">
+        <p style="color: ${MUTED_ON_INK}; font-size: 12px; margin: 0;">
           WhatsApp: +254101923355 · booking@bahariasilisafaris.co.ke
         </p>
 
-        <p style="color: #64748b; font-size: 11px; margin: 8px 0 0;">
+        <p style="color: ${MUTED}; font-size: 11px; margin: 8px 0 0;">
           © 2026 Bahari Asili Safaris, Watamu. Founded by Shadrack Safari.
         </p>
 

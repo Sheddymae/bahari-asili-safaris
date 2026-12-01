@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
+import { EMAIL_FONT_STACK } from '@/lib/email-theme';
 
 const RESEND_API = 'https://api.resend.com/emails';
 const OWNER_EMAIL = process.env.EMAIL_TO || process.env.OWNER_NOTIFICATION_EMAIL || 'help@bahariasilisafaris.co.ke';
 const SENDER = process.env.EMAIL_SENDER || process.env.RESEND_FROM_EMAIL || 'Bahari Asili Safaris <help@bahariasilisafaris.co.ke>';
 
 function escapeHtml(value: string) {
-  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 export async function POST(req: NextRequest) {
@@ -37,7 +38,7 @@ export async function POST(req: NextRequest) {
         from: SENDER,
         to: [OWNER_EMAIL],
         subject: `Callback request from ${name}`,
-        html: `<div style="font-family:Arial,sans-serif;max-width:600px"><h2>Callback request</h2><p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Phone:</strong> ${escapeHtml(phone)}</p><p><strong>Language:</strong> ${escapeHtml(locale)}</p><p>Requested from the Bahari Asili Safaris website.</p></div>`,
+        html: `<div style="${EMAIL_FONT_STACK};max-width:600px"><h2>Callback request</h2><p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Phone:</strong> ${escapeHtml(phone)}</p><p><strong>Language:</strong> ${escapeHtml(locale)}</p><p>Requested from the Bahari Asili Safaris website.</p></div>`,
       }),
     });
 

@@ -13,6 +13,7 @@ const ALLOWED_FILES = new Set([
   'app/tokens.css',
   'design/tailwind-theme.ts',
   'lib/pdf-theme.ts',
+  'lib/email-theme.ts', // mail clients have no CSS variables, so the values live here
   'lib/pdf-stamp.ts', // stamp is intentionally untouched
   'components/flags/SvgFlags.tsx', // national flags are content, not UI chrome
   'app/manifest.ts', // PWA manifest is JSON: values mirror app/tokens.css by hand

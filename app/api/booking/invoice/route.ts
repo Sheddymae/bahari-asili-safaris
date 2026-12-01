@@ -4,6 +4,7 @@ import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { normalizeLocale } from '@/lib/locale-content';
 import { resolveBookingPackage, addBookingDays } from '@/lib/booking-document';
 import { generateCustomerInvoicePDF } from '@/lib/customer-invoice-generator';
+import { EMAIL_FONT_STACK, INK, LINE, MUTED_ON_INK, WHITE } from '@/lib/email-theme';
 
 const RESEND_API = 'https://api.resend.com/emails';
 
@@ -12,7 +13,7 @@ function isValidEmail(email: string): boolean {
 }
 
 function escapeHtml(value: string): string {
-  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;').replace(/'/g, '&#039;');
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 async function sendEmail(apiKey: string, sender: string, to: string, subject: string, html: string, attachment?: { filename: string; content: string }): Promise<boolean> {
@@ -133,7 +134,7 @@ export async function POST(req: NextRequest) {
     if (emailApiKey) {
       const fullName = escapeHtml(`${firstName} ${lastName}`);
       const safeTour = escapeHtml(safariName);
-      const html = `<div style="font-family:Arial,sans-serif;max-width:680px;margin:0 auto;color:#1f2937"><div style="background:#0e7490;padding:24px;border-radius:14px 14px 0 0;color:#fff"><h1 style="margin:0;font-size:22px">Your Booking Invoice</h1><p style="margin:6px 0 0;color:#dff7fb">Bahari Asili Safaris · ${escapeHtml(bookingRef)}</p></div><div style="padding:24px;background:#fff;border:1px solid #e2e8f0"><p style="margin-top:0">Dear ${fullName},</p><p>Thank you for your booking request for <strong>${safeTour}</strong>.</p><p>Your attached booking invoice contains your traveller information, selected package, package description, parks and destinations, accommodation information, complete day-by-day itinerary, highlights, inclusions, exclusions, packing and travel notes, dates, traveller numbers and special requests.</p><p><strong>This first booking invoice does not contain pricing.</strong> Bahari Asili Safaris will review your request and send the official quoted invoice separately with the approved accommodation, park fees, guide, transport, meals, other costs, discounts, taxes and total.</p><p style="margin-bottom:0">Availability, accommodation, routing and final pricing are confirmed by Bahari Asili Safaris before payment.</p></div><div style="background:#1f2937;padding:18px;border-radius:0 0 14px 14px;text-align:center;color:#cbd5e1;font-size:12px">WhatsApp: +254 101 923 355 · booking@bahariasilisafaris.co.ke</div></div>`;
+      const html = `<div style="${EMAIL_FONT_STACK};max-width:680px;margin:0 auto;color:${INK}"><div style="background:${INK};padding:24px;border-radius:14px 14px 0 0;color:${WHITE}"><h1 style="margin:0;font-size:22px">Your Booking Invoice</h1><p style="margin:6px 0 0;color:${MUTED_ON_INK}">Bahari Asili Safaris · ${escapeHtml(bookingRef)}</p></div><div style="padding:24px;background:${WHITE};border:1px solid ${LINE}"><p style="margin-top:0">Dear ${fullName},</p><p>Thank you for your booking request for <strong>${safeTour}</strong>.</p><p>Your attached booking invoice contains your traveller information, selected package, package description, parks and destinations, accommodation information, complete day-by-day itinerary, highlights, inclusions, exclusions, packing and travel notes, dates, traveller numbers and special requests.</p><p><strong>This first booking invoice does not contain pricing.</strong> Bahari Asili Safaris will review your request and send the official quoted invoice separately with the approved accommodation, park fees, guide, transport, meals, other costs, discounts, taxes and total.</p><p style="margin-bottom:0">Availability, accommodation, routing and final pricing are confirmed by Bahari Asili Safaris before payment.</p></div><div style="background:${INK};padding:18px;border-radius:0 0 14px 14px;text-align:center;color:${MUTED_ON_INK};font-size:12px">WhatsApp: +254 101 923 355 · booking@bahariasilisafaris.co.ke</div></div>`;
       invoiceEmailSent = await sendEmail(emailApiKey, emailSender, email, `Your Booking Invoice – ${bookingRef}`, html, { filename: invoiceFilename, content: base64 });
     }
 
