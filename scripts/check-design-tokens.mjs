@@ -14,6 +14,9 @@ const ALLOWED_FILES = new Set([
   'design/tailwind-theme.ts',
   'lib/pdf-theme.ts',
   'lib/pdf-stamp.ts', // stamp is intentionally untouched
+  'components/flags/SvgFlags.tsx', // national flags are content, not UI chrome
+  'app/manifest.ts', // PWA manifest is JSON: values mirror app/tokens.css by hand
+  'components/AuthModal.tsx', // Google sign-in mark must keep its official colours
 ]);
 
 const PALETTE =

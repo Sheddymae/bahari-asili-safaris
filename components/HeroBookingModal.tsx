@@ -144,8 +144,8 @@ export default function HeroBookingModal({ isOpen, onClose, initialSelection }: 
       <div role="dialog" aria-modal="true" aria-labelledby="hero-booking-title" className="relative z-10 w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-[4px] bg-white shadow-xl">
         <div className="sticky top-0 z-20 flex items-center justify-between rounded-t-3xl border-b border-border bg-white px-6 py-5 sm:px-8">
           <div>
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Bahari Asili Safaris</p>
-            <h2 id="hero-booking-title" className="mt-1 font-sans text-xl font-bold text-foreground sm:text-2xl">{t.booking?.title || 'Complete your booking'}</h2>
+            <p className="font-sans text-xs font-semibold text-muted-foreground">Bahari Asili Safaris</p>
+            <h2 id="hero-booking-title" className="mt-1 font-sans text-xl font-semibold text-foreground sm:text-2xl">{t.booking?.title || 'Complete your booking'}</h2>
             <p className="mt-1 font-sans text-sm text-muted-foreground">{t.booking?.subtitle || 'Tell us about your trip and our team will confirm availability.'}</p>
           </div>
           <button type="button" onClick={onClose} aria-label="Close booking form" className="flex h-10 w-10 items-center justify-center rounded-full bg-muted transition-colors hover:bg-surface"><X className="h-5 w-5 text-foreground" /></button>

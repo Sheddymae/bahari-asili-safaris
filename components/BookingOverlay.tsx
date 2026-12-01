@@ -162,7 +162,7 @@ export default function BookingOverlay({
         {/* Header */}
         <div className="sticky top-0 bg-white border-b border-border px-6 sm:px-8 py-6 flex items-center justify-between">
           <div>
-            <h2 id="booking-overlay-title" className="font-sans font-bold text-2xl sm:text-3xl text-foreground">
+            <h2 id="booking-overlay-title" className="font-sans font-semibold text-2xl sm:text-3xl text-foreground">
               {t.bookingOverlay.title}
             </h2>
             <p className="font-sans text-sm text-foreground mt-1">
@@ -182,7 +182,7 @@ export default function BookingOverlay({
         <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-8">
           {/* Where? */}
           <div>
-            <label className="block font-sans font-bold text-lg text-foreground mb-2">
+            <label className="block font-sans font-semibold text-lg text-foreground mb-2">
               {t.bookingOverlay.whereStep}
             </label>
             <p className="font-sans text-sm text-foreground mb-4">
@@ -222,7 +222,7 @@ export default function BookingOverlay({
           <div className="grid sm:grid-cols-2 gap-8">
             {/* Adults & Children */}
             <div>
-              <label className="block font-sans font-bold text-lg text-foreground mb-2">
+              <label className="block font-sans font-semibold text-lg text-foreground mb-2">
                 {t.bookingOverlay.peopleStep}
               </label>
               <p className="font-sans text-sm text-foreground mb-4">
@@ -240,7 +240,7 @@ export default function BookingOverlay({
                     >
                       <Minus className="w-4 h-4 text-foreground" />
                     </button>
-                    <span className="font-sans font-bold text-lg text-foreground w-8 text-center">
+                    <span className="font-sans font-semibold text-lg text-foreground w-8 text-center">
                       {adults}
                     </span>
                     <button
@@ -264,7 +264,7 @@ export default function BookingOverlay({
                     >
                       <Minus className="w-4 h-4 text-foreground" />
                     </button>
-                    <span className="font-sans font-bold text-lg text-foreground w-8 text-center">
+                    <span className="font-sans font-semibold text-lg text-foreground w-8 text-center">
                       {children}
                     </span>
                     <button
@@ -282,7 +282,7 @@ export default function BookingOverlay({
             {/* Kids Ages */}
             {children > 0 && (
               <div>
-                <label className="block font-sans font-bold text-lg text-foreground mb-2">
+                <label className="block font-sans font-semibold text-lg text-foreground mb-2">
                   {t.bookingOverlay.kidsStep}
                 </label>
                 <p className="font-sans text-sm text-foreground mb-4">
@@ -317,7 +317,7 @@ export default function BookingOverlay({
           {/* Dates */}
           <div className="grid sm:grid-cols-2 gap-8">
             <div>
-              <label className="block font-sans font-bold text-lg text-foreground mb-2">
+              <label className="block font-sans font-semibold text-lg text-foreground mb-2">
                 {t.bookingOverlay.whenStep}
               </label>
               <p className="font-sans text-sm text-foreground mb-4">
@@ -334,7 +334,7 @@ export default function BookingOverlay({
             </div>
 
             <div>
-              <label className="block font-sans font-bold text-lg text-foreground mb-2">
+              <label className="block font-sans font-semibold text-lg text-foreground mb-2">
                 {t.bookingOverlay.departureStep}
               </label>
               <p className="font-sans text-sm text-foreground mb-4">

@@ -99,7 +99,7 @@ export default function AboutSection({ variant = 'full' }: { variant?: AboutVari
 
         {variant === 'full' && <>
           <div className="mt-12 lg:mt-16">
-            <div className="mx-auto mb-7 max-w-2xl text-center lg:mb-9"><span className="mb-2 inline-flex items-center rounded-full bg-surface px-4 py-1.5 font-sans text-xs font-semibold tracking-[0.18em] text-foreground">{t.about.label}</span><h3 className="mb-2 font-sans text-2xl font-semibold text-foreground sm:text-4xl">{t.about.whyTitle}</h3><p className="font-sans text-sm leading-6 text-foreground/70 sm:text-base">{t.about.whySubtitle}</p></div>
+            <div className="mx-auto mb-7 max-w-2xl text-center lg:mb-9"><span className="mb-2 inline-flex items-center rounded-full bg-surface px-4 py-1.5 font-sans text-xs font-semibold text-foreground">{t.about.label}</span><h3 className="mb-2 font-sans text-2xl font-semibold text-foreground sm:text-4xl">{t.about.whyTitle}</h3><p className="font-sans text-sm leading-6 text-foreground/70 sm:text-base">{t.about.whySubtitle}</p></div>
             <div className="relative mx-auto h-[330px] max-w-6xl select-none touch-pan-y overflow-visible sm:h-[350px] lg:h-[360px]" onPointerDown={handlePointerDown} onPointerUp={handlePointerUp} onPointerCancel={() => { pointerStartX.current = null; }} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} aria-label={t.about.whyTitle}>
               {WHY_ITEMS.map(({ icon: Icon, titleKey, bodyKey }, index) => {
                 const offset = getOffset(index);

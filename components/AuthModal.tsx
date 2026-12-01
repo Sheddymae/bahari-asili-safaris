@@ -393,7 +393,7 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'signin', red
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 8))}
                   placeholder={copy.codePlaceholder}
-                  className="w-full text-center tracking-[0.35em] text-xl font-semibold border border-border rounded-[4px] px-4 py-3 bg-muted outline-none focus:border-foreground focus:ring-2 focus:ring-ring"
+                  className="w-full text-center text-xl font-semibold border border-border rounded-[4px] px-4 py-3 bg-muted outline-none focus:border-foreground focus:ring-2 focus:ring-ring"
                 />
               </div>
               {error && <div className="flex items-start gap-2 bg-surface border border-border rounded-[4px] px-4 py-3"><AlertCircle className="w-4 h-4 text-destructive flex-shrink-0 mt-0.5" /><p className="font-sans text-sm text-destructive">{error}</p></div>}

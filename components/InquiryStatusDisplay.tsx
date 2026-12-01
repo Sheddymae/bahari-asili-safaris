@@ -25,21 +25,21 @@ export default function InquiryStatusDisplay({
     pending: {
       icon: Clock,
       color: 'text-accent',
-      bgColor: 'bg-[var(--brand-secondary)]/10',
+      bgColor: 'bg-surface',
       title: is.receivedTitle,
       description: is.receivedDesc,
     },
     quotation_sent: {
       icon: Mail,
       color: 'text-primary',
-      bgColor: 'bg-[var(--brand-primary)]/10',
+      bgColor: 'bg-surface',
       title: is.quoteSentTitle,
       description: is.quoteSentDesc,
     },
     confirmed: {
       icon: CheckCircle,
       color: 'text-primary',
-      bgColor: 'bg-[var(--brand-primary)]/10',
+      bgColor: 'bg-surface',
       title: is.confirmedTitle,
       description: is.confirmedDesc,
     },
@@ -55,7 +55,7 @@ export default function InquiryStatusDisplay({
           <StatusIcon className="w-6 h-6" />
         </div>
         <div className="flex-1">
-          <h3 className="font-poppins font-bold text-lg text-foreground mb-2">
+          <h3 className="font-poppins font-semibold text-lg text-foreground mb-2">
             {current.title}
           </h3>
           <p className="font-inter text-sm text-foreground mb-4">
@@ -65,7 +65,7 @@ export default function InquiryStatusDisplay({
           <div className="bg-white rounded-lg p-4 space-y-2 text-sm mb-4">
             <div>
               <span className="font-medium text-foreground">{is.refLabel}:</span>
-              <span className="ml-2 font-mono font-bold text-foreground">{bookingRef}</span>
+              <span className="ml-2 font-mono font-semibold text-foreground">{bookingRef}</span>
             </div>
             <div>
               <span className="font-medium text-foreground">{is.nameLabel}:</span>
@@ -78,7 +78,7 @@ export default function InquiryStatusDisplay({
           </div>
 
           {emailSent && (
-            <div className="flex items-start gap-2 p-3 bg-[var(--brand-primary)]/10 rounded-lg mb-4">
+            <div className="flex items-start gap-2 p-3 bg-surface rounded-lg mb-4">
               <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
               <p className="text-sm text-primary">
                 {is.emailSentSuccess}
@@ -87,7 +87,7 @@ export default function InquiryStatusDisplay({
           )}
 
           {!emailSent && (
-            <div className="flex items-start gap-2 p-3 bg-[var(--brand-secondary)]/10 rounded-lg mb-4">
+            <div className="flex items-start gap-2 p-3 bg-surface rounded-lg mb-4">
               <AlertCircle className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
               <p className="text-sm text-accent">
                 {is.emailSentFail}

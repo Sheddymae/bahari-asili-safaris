@@ -148,7 +148,7 @@ export default function HomeTransfersInfiniteStack({
                     <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
                     <div className="absolute bottom-5 left-5 right-5 flex items-end justify-center gap-3 text-center">
                       <div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-black/25 px-3 py-1.5 font-sans text-[10px] font-semibold tracking-[0.14em] text-white backdrop-blur-md">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-black/25 px-3 py-1.5 font-sans text-[10px] font-semibold text-white backdrop-blur-md">
                           <Plane className="h-3.5 w-3.5" />
                           {card.code}
                         </span>
@@ -208,7 +208,7 @@ export default function HomeTransfersInfiniteStack({
         </div>
 
         <div className="mx-auto mt-7 flex max-w-2xl items-center justify-center gap-2 text-center font-sans text-xs text-muted-foreground">
-          <span className="inline-flex h-2 w-2 rounded-full bg-primary " />
+          <span className="inline-flex h-2 w-2 rounded-full bg-primary" />
           Auto-rotating transfer routes • pause by hovering
         </div>
       </div>

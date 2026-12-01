@@ -1,28 +1,27 @@
 /* Bahari Asili Safaris — presentation tokens.
- * Orange is the single primary. Near-black text is used on bright orange so
- * buttons and badges keep WCAG AA contrast; deep orange is the accessible text
- * and focus colour. Teal remains only for existing logo artwork and legacy
- * image-safe surfaces, not as a competing UI accent.
+ * Every colour here is an alias of a token in app/tokens.css, so the site has
+ * one palette: white surface, near-black ink, neutral greys and one orange
+ * used only as a fill on buttons and small marks.
  */
 :root {
   color-scheme: light;
-  --brand-primary: #F97316;
-  --brand-primary-hover: #EA580C;
-  --brand-primary-deep: #9A3412;
-  --brand-on-primary: #16181A;
+  --brand-primary: hsl(var(--primary));
+  --brand-primary-hover: hsl(var(--primary-hover));
+  --brand-primary-deep: hsl(var(--foreground));
+  --brand-on-primary: hsl(var(--primary-foreground));
   /* Legacy aliases retained so existing presentation keeps working. */
-  --brand-secondary: #F97316;
-  --brand-secondary-hover: #EA580C;
-  --brand-sand: #F5F1E8;
-  --brand-sand-deep: #EAE2D2;
-  --brand-text: #1F2937;
-  --brand-text-muted: #52616B;
-  --brand-bg: #FFFFFF;
-  --brand-border: #D9E1E3;
-  --brand-surface-soft: #F7F9F8;
-  --brand-focus: #9A3412;
-  --brand-teal: #0F5560;
-  --brand-teal-deep: #08343A;
+  --brand-secondary: hsl(var(--primary));
+  --brand-secondary-hover: hsl(var(--primary-hover));
+  --brand-sand: hsl(var(--secondary));
+  --brand-sand-deep: hsl(var(--secondary));
+  --brand-text: hsl(var(--foreground));
+  --brand-text-muted: hsl(var(--muted-foreground));
+  --brand-bg: hsl(var(--background));
+  --brand-border: hsl(var(--border));
+  --brand-surface-soft: hsl(var(--secondary));
+  --brand-focus: hsl(var(--foreground));
+  --brand-teal: hsl(var(--foreground));
+  --brand-teal-deep: hsl(var(--foreground));
 
   /* Semantic aliases for consistent component styling. */
   --color-primary: var(--brand-primary);
@@ -39,13 +38,13 @@
 
   /* Accessible surface pairs: foreground, links and muted text stay paired
      with their backgrounds. */
-  --surface-ink: #1F2937;
-  --surface-sand: #F5F1E8;
-  --surface-ocean: #1F2937;
-  --surface-link-light: #9A3412;
-  --surface-link-dark: #FDBA74;
-  --surface-muted-light: #52616B;
-  --surface-muted-dark: #D6DEE4;
+  --surface-ink: hsl(var(--foreground));
+  --surface-sand: hsl(var(--secondary));
+  --surface-ocean: hsl(var(--foreground));
+  --surface-link-light: hsl(var(--foreground));
+  --surface-link-dark: hsl(var(--background));
+  --surface-muted-light: hsl(var(--muted-foreground));
+  --surface-muted-dark: hsl(var(--background));
 
   /* 8px spacing rhythm (plus a 4px micro-space for icon alignment). */
   --space-1: 4px;
@@ -64,9 +63,9 @@
   --content-max: 760px;
   --text-measure: 68ch;
 
-  /* Type scale. Inter carries every web role; non-Latin locales use the system fallback. */
-  --font-display: var(--font-sans), Arial, sans-serif;
-  --font-body: var(--font-sans), Arial, sans-serif;
+  /* One typeface for every web role. */
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -80,16 +79,16 @@
   --leading-body: 1.65;
 
   /* Subtle geometry: consistent cards without heavy decoration. */
-  --radius-sm: 6px;
+  --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
   --radius-xl: 24px;
   --radius-pill: 999px;
   --radius: var(--radius-md);
-  --shadow-sm: 0 2px 8px rgb(31 41 55 / 6%);
-  --shadow-md: 0 8px 24px rgb(31 41 55 / 9%);
-  --shadow-lg: 0 18px 48px rgb(31 41 55 / 13%);
-  --shadow-focus: 0 0 0 3px rgb(154 52 18 / 28%);
+  --shadow-sm: 0 2px 8px hsl(var(--foreground) / .06);
+  --shadow-md: 0 8px 24px hsl(var(--foreground) / .09);
+  --shadow-lg: 0 18px 48px hsl(var(--foreground) / .13);
+  --shadow-focus: 0 0 0 3px hsl(var(--foreground) / .28);
 
   /* Motion is deliberately restrained and can be disabled globally. */
   --motion-fast: 140ms;

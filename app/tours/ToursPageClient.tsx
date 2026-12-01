@@ -78,27 +78,27 @@ function ToursPageInner() {
   const openBooking = useCallback((name: string) => setSelectedTour(name), []);
   const closeBooking = useCallback(() => setSelectedTour(null), []);
 
-  const tabClass = 'min-h-12 min-w-0 flex-1 rounded-xl px-2 py-3 font-inter text-xs font-semibold leading-tight text-[var(--brand-text-muted)] transition-colors sm:text-sm data-[state=active]:bg-[var(--brand-primary-deep)] data-[state=active]:text-white data-[state=active]:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)] focus-visible:ring-offset-2';
+  const tabClass = 'min-h-12 min-w-0 flex-1 rounded-xl px-2 py-3 font-inter text-xs font-semibold leading-tight text-muted-foreground transition-colors sm:text-sm data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 
   return (
     <PageShell>
-      <section aria-labelledby="tours-heading" className="min-h-screen bg-[var(--brand-sand)] pb-16 sm:pb-20">
-        <div className="relative overflow-hidden bg-[var(--brand-primary-deep)] text-white">
+      <section aria-labelledby="tours-heading" className="min-h-screen bg-surface pb-16 sm:pb-20">
+        <div className="relative overflow-hidden bg-foreground text-background">
           <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
             <AnimateOnScroll direction="up">
               <div className="max-w-3xl">
-                <span className="mb-3 inline-flex items-center gap-2 font-inter text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-secondary)] sm:text-sm">
-                  <span aria-hidden="true" className="h-px w-7 bg-[var(--brand-secondary)]" />
+                <span className="mb-3 inline-flex items-center gap-2 font-inter text-xs font-semibold text-background sm:text-sm">
+                  <span aria-hidden="true" className="h-px w-7 bg-primary" />
                   {t.nav.tours}
                 </span>
-                <h1 id="tours-heading" className="font-poppins text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-                  {t.tours.title} <span className="text-[var(--brand-secondary)]">{t.tours.titleHighlight}</span>
+                <h1 id="tours-heading" className="font-poppins text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+                  {t.tours.title} <span className="text-background">{t.tours.titleHighlight}</span>
                 </h1>
                 <p className="mt-4 max-w-2xl text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
                   {t.tours.noPricesNote}
                 </p>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                  <a href="#tour-options" onClick={() => setActiveTab('private')} className="inline-flex min-h-12 items-center justify-center gap-2 bg-[var(--brand-secondary)] px-5 py-3 font-inter text-sm font-bold text-[var(--brand-text)] transition-colors hover:bg-[var(--brand-secondary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--brand-primary-deep)]">
+                  <a href="#tour-options" onClick={() => setActiveTab('private')} className="inline-flex min-h-12 items-center justify-center gap-2 bg-primary px-5 py-3 font-inter text-sm font-semibold text-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-foreground">
                     {t.tours.private}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
@@ -115,10 +115,10 @@ function ToursPageInner() {
           <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as 'group' | 'private' | 'day')} className="w-full">
             <div className="mb-7 flex flex-col gap-4 sm:mb-9 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="font-inter text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-primary-deep)]">{t.nav.tours}</p>
-                <h2 className="mt-1 font-poppins text-xl font-bold text-[var(--brand-text)] sm:text-2xl">{t.tours.title} {t.tours.titleHighlight}</h2>
+                <p className="font-inter text-xs font-semibold text-foreground">{t.nav.tours}</p>
+                <h2 className="mt-1 font-poppins text-xl font-semibold text-foreground sm:text-2xl">{t.tours.title} {t.tours.titleHighlight}</h2>
               </div>
-              <TabsList aria-label={t.nav.tours} className="grid h-auto w-full grid-cols-3 gap-1 rounded-2xl border border-[var(--brand-border)] bg-white p-1 sm:max-w-xl">
+              <TabsList aria-label={t.nav.tours} className="grid h-auto w-full grid-cols-3 gap-1 rounded-2xl border border-border bg-white p-1 sm:max-w-xl">
                 <TabsTrigger value="group" className={tabClass}>{t.tours.groupJoining}</TabsTrigger>
                 <TabsTrigger value="private" className={tabClass}>{t.tours.private}</TabsTrigger>
                 <TabsTrigger value="day" className={tabClass}>{t.tours.dayTrips}</TabsTrigger>
@@ -127,12 +127,12 @@ function ToursPageInner() {
 
             <TabsContent value="group" className="mt-0 focus-visible:outline-none">
               {groupTours === null ? (
-                <div role="status" className="rounded-2xl border border-[var(--brand-border)] bg-white px-5 py-16 text-center font-inter text-sm text-[var(--brand-text-muted)]">{t.tours.loadingDepartures}</div>
+                <div role="status" className="rounded-2xl border border-border bg-white px-5 py-16 text-center font-inter text-sm text-muted-foreground">{t.tours.loadingDepartures}</div>
               ) : groupTours.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[var(--brand-border)] bg-white px-5 py-14 text-center sm:py-16">
-                  <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--brand-sand)] text-[var(--brand-primary-deep)]"><CalendarDays className="h-5 w-5" aria-hidden="true" /></span>
-                  <p className="font-inter text-sm leading-6 text-[var(--brand-text-muted)]">{t.tours.noOpenDepartures}</p>
-                  <Link href="/contact" className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 bg-[var(--brand-primary-deep)] px-5 py-3 font-inter text-sm font-bold text-white hover:bg-[var(--brand-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)] focus-visible:ring-offset-2">
+                <div className="rounded-2xl border border-dashed border-border bg-white px-5 py-14 text-center sm:py-16">
+                  <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-surface text-foreground"><CalendarDays className="h-5 w-5" aria-hidden="true" /></span>
+                  <p className="font-inter text-sm leading-6 text-muted-foreground">{t.tours.noOpenDepartures}</p>
+                  <Link href="/contact" className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 bg-foreground px-5 py-3 font-inter text-sm font-semibold text-background hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                     {t.nav.contact}<ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
@@ -146,14 +146,14 @@ function ToursPageInner() {
                       : `${groupLabels.seatsLeft.replace('{seats}', String(seats))} — ${groupLabels.firstToJoin}`;
                     return (
                       <AnimateOnScroll key={gt.id} direction="up" delay={staggerDelay(i)}>
-                        <article className="flex h-full flex-col border border-[var(--brand-border)] bg-white p-5 shadow-[var(--shadow-sm)] transition-shadow hover:shadow-[var(--shadow-md)] sm:p-6">
+                        <article className="flex h-full flex-col border border-border bg-white p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6">
                           <div className="mb-4 flex items-center gap-3">
-                            <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[var(--brand-sand)] text-[var(--brand-primary-deep)]"><CalendarDays className="h-5 w-5" aria-hidden="true" /></span>
-                            <div><p className="font-inter text-xs text-[var(--brand-text-muted)]">{t.tours.groupJoining}</p><p className="font-inter text-sm font-bold text-[var(--brand-primary-deep)]">{date}</p></div>
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-surface text-foreground"><CalendarDays className="h-5 w-5" aria-hidden="true" /></span>
+                            <div><p className="font-inter text-xs text-muted-foreground">{t.tours.groupJoining}</p><p className="font-inter text-sm font-semibold text-foreground">{date}</p></div>
                           </div>
-                          <h3 className="font-poppins text-lg font-bold leading-snug text-[var(--brand-text)]">{gt.safari_name}</h3>
-                          <p className="mt-3 flex-1 font-inter text-sm leading-6 text-[var(--brand-text-muted)]">{summary}</p>
-                          <button type="button" onClick={() => openBooking(gt.safari_name)} className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 bg-[var(--brand-primary-deep)] px-4 py-3 font-inter text-sm font-bold text-white transition-colors hover:bg-[var(--brand-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)] focus-visible:ring-offset-2">
+                          <h3 className="font-poppins text-lg font-semibold leading-snug text-foreground">{gt.safari_name}</h3>
+                          <p className="mt-3 flex-1 font-inter text-sm leading-6 text-muted-foreground">{summary}</p>
+                          <button type="button" onClick={() => openBooking(gt.safari_name)} className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 bg-foreground px-4 py-3 font-inter text-sm font-semibold text-background transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                             {t.inquiryStatus.requestToJoin}<ArrowRight className="h-4 w-4" aria-hidden="true" />
                           </button>
                         </article>
@@ -166,11 +166,11 @@ function ToursPageInner() {
 
             <TabsContent value="private" className="mt-0 focus-visible:outline-none">
               {programsLoading ? (
-                <div role="status" className="rounded-2xl border border-[var(--brand-border)] bg-white px-5 py-16 text-center font-inter text-sm text-[var(--brand-text-muted)]">{t.tours.loadingDepartures}</div>
+                <div role="status" className="rounded-2xl border border-border bg-white px-5 py-16 text-center font-inter text-sm text-muted-foreground">{t.tours.loadingDepartures}</div>
               ) : programs.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[var(--brand-border)] bg-white px-5 py-14 text-center sm:py-16">
-                  <p className="font-inter text-sm leading-6 text-[var(--brand-text-muted)]">{t.tours.noOpenDepartures}</p>
-                  <Link href="/contact" className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 bg-[var(--brand-primary-deep)] px-5 py-3 font-inter text-sm font-bold text-white hover:bg-[var(--brand-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)] focus-visible:ring-offset-2">
+                <div className="rounded-2xl border border-dashed border-border bg-white px-5 py-14 text-center sm:py-16">
+                  <p className="font-inter text-sm leading-6 text-muted-foreground">{t.tours.noOpenDepartures}</p>
+                  <Link href="/contact" className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 bg-foreground px-5 py-3 font-inter text-sm font-semibold text-background hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                     {t.nav.contact}<ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
@@ -180,20 +180,20 @@ function ToursPageInner() {
                     const content = getLocalizedSafari(s, locale as SafariLocale);
                     return (
                       <AnimateOnScroll key={s.id} direction="up" delay={staggerDelay(i)}>
-                        <article className="group flex h-full min-w-0 flex-col overflow-hidden border border-[var(--brand-border)] bg-white shadow-[var(--shadow-sm)] transition-shadow hover:shadow-[var(--shadow-md)]">
-                          <Link href={`/safaris/${safariRouteSlug(s)}`} className="relative block aspect-[4/3] overflow-hidden bg-[var(--brand-sand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand-focus)]" aria-label={content.name}>
+                        <article className="group flex h-full min-w-0 flex-col overflow-hidden border border-border bg-white shadow-sm transition-shadow hover:shadow-md">
+                          <Link href={`/safaris/${safariRouteSlug(s)}`} className="relative block aspect-[4/3] overflow-hidden bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring" aria-label={content.name}>
                             <Image src={s.image} alt={content.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
-                            <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 bg-white/95 px-3 py-2 font-inter text-xs font-bold text-[var(--brand-primary-deep)] shadow-sm">
+                            <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 bg-white/95 px-3 py-2 font-inter text-xs font-semibold text-foreground shadow-sm">
                               <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />{s.days}D / {s.nights}N
                             </span>
                           </Link>
                           <div className="flex flex-1 flex-col p-5 sm:p-6">
-                            <h3 className="font-poppins text-lg font-bold leading-snug text-[var(--brand-text)]">{content.name}</h3>
-                            <p className="mt-3 flex items-start gap-2 font-inter text-sm leading-6 text-[var(--brand-text-muted)]">
-                              <MapPin className="mt-1 h-4 w-4 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                            <h3 className="font-poppins text-lg font-semibold leading-snug text-foreground">{content.name}</h3>
+                            <p className="mt-3 flex items-start gap-2 font-inter text-sm leading-6 text-muted-foreground">
+                              <MapPin className="mt-1 h-4 w-4 shrink-0 text-foreground" aria-hidden="true" />
                               <span>{content.parks.join(' · ')}</span>
                             </p>
-                            <Link href={`/safaris/${safariRouteSlug(s)}`} className="mt-auto inline-flex min-h-12 items-center justify-between gap-3 border-t border-[var(--brand-border)] pt-4 font-inter text-sm font-bold text-[var(--brand-primary-deep)] hover:text-[var(--brand-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)]">
+                            <Link href={`/safaris/${safariRouteSlug(s)}`} className="mt-auto inline-flex min-h-12 items-center justify-between gap-3 border-t border-border pt-4 font-inter text-sm font-semibold text-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                               {t.tours.itinerary}<ArrowRight className="h-4 w-4" aria-hidden="true" />
                             </Link>
                           </div>
@@ -207,21 +207,21 @@ function ToursPageInner() {
 
             <TabsContent value="day" className="mt-0 focus-visible:outline-none">
               {dayTrips.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[var(--brand-border)] bg-white px-5 py-14 text-center font-inter text-sm text-[var(--brand-text-muted)]">{t.tours.noOpenDepartures}</div>
+                <div className="rounded-2xl border border-dashed border-border bg-white px-5 py-14 text-center font-inter text-sm text-muted-foreground">{t.tours.noOpenDepartures}</div>
               ) : (
                 <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                   {dayTrips.map((e, i) => {
                     const content = getLocalizedExcursion(e, locale as SupportedLocale);
                     return (
                       <AnimateOnScroll key={e.id} direction="up" delay={staggerDelay(i)}>
-                        <article className="group flex h-full min-w-0 flex-col overflow-hidden border border-[var(--brand-border)] bg-white shadow-[var(--shadow-sm)] transition-shadow hover:shadow-[var(--shadow-md)]">
-                          <div className="relative aspect-[4/3] overflow-hidden bg-[var(--brand-sand)]">
+                        <article className="group flex h-full min-w-0 flex-col overflow-hidden border border-border bg-white shadow-sm transition-shadow hover:shadow-md">
+                          <div className="relative aspect-[4/3] overflow-hidden bg-surface">
                             <Image src={e.image} alt={content.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
-                            <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 bg-white/95 px-3 py-2 font-inter text-xs font-bold text-[var(--brand-primary-deep)] shadow-sm"><Clock3 className="h-3.5 w-3.5" aria-hidden="true" />{content.duration}</span>
+                            <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 bg-white/95 px-3 py-2 font-inter text-xs font-semibold text-foreground shadow-sm"><Clock3 className="h-3.5 w-3.5" aria-hidden="true" />{content.duration}</span>
                           </div>
                           <div className="flex flex-1 flex-col p-5 sm:p-6">
-                            <h3 className="font-poppins text-lg font-bold leading-snug text-[var(--brand-text)]">{content.name}</h3>
-                            <button type="button" onClick={() => openBooking(content.name)} className="mt-auto inline-flex min-h-12 items-center justify-between gap-3 border-t border-[var(--brand-border)] pt-4 text-left font-inter text-sm font-bold text-[var(--brand-primary-deep)] hover:text-[var(--brand-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)]">
+                            <h3 className="font-poppins text-lg font-semibold leading-snug text-foreground">{content.name}</h3>
+                            <button type="button" onClick={() => openBooking(content.name)} className="mt-auto inline-flex min-h-12 items-center justify-between gap-3 border-t border-border pt-4 text-left font-inter text-sm font-semibold text-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                               {t.common.bookNow}<ArrowRight className="h-4 w-4" aria-hidden="true" />
                             </button>
                           </div>
@@ -241,5 +241,5 @@ function ToursPageInner() {
 }
 
 export default function ToursPageClient() {
-  return <Suspense fallback={<div className="min-h-screen bg-[var(--brand-sand)]" />}><ToursPageInner /></Suspense>;
+  return <Suspense fallback={<div className="min-h-screen bg-surface" />}><ToursPageInner /></Suspense>;
 }
