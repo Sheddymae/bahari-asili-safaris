@@ -108,7 +108,7 @@ export default function BusinessDocumentsPage() {
       });
       const data = await response.json();
       if (!response.ok || !data.success) throw new Error(data.error || 'Save failed');
-      setNotice('Saved successfully. Version history number updated.');
+      setNotice('Saved successfully. Document version number updated.');
       closeEditor(); await load();
     } catch (error) { setNotice(error instanceof Error ? error.message : 'Could not save document'); }
     finally { setSaving(false); }
