@@ -104,7 +104,7 @@ export default function RichTextEditor({ value, onChange }: Props) {
     emit();
   };
 
-  const button = 'inline-flex h-9 w-9 items-center justify-center rounded-lg hover:bg-slate-200';
+  const button = 'inline-flex h-9 w-9 items-center justify-center rounded-lg hover:bg-surface';
 
   return (
     <div className="contents">
@@ -115,24 +115,24 @@ export default function RichTextEditor({ value, onChange }: Props) {
         <select aria-label="Font size" value={size} onChange={e => changeSize(e.target.value)} className="h-9 rounded-lg border bg-white px-2 text-xs font-semibold">
           {sizes.map(x => <option key={x[0]} value={x[0]}>{x[1]}</option>)}
         </select>
-        <button type="button" title="Bold" aria-pressed={bold} onMouseDown={e => e.preventDefault()} onClick={() => run('bold')} className={button + ' ' + (bold ? 'bg-slate-200' : '')}><b>B</b></button>
-        <button type="button" title="Italic" aria-pressed={italic} onMouseDown={e => e.preventDefault()} onClick={() => run('italic')} className={button + ' ' + (italic ? 'bg-slate-200 italic' : 'italic')}>I</button>
-        <button type="button" title="Underline" aria-pressed={underline} onMouseDown={e => e.preventDefault()} onClick={() => run('underline')} className={button + ' ' + (underline ? 'bg-slate-200 underline' : 'underline')}>U</button>
+        <button type="button" title="Bold" aria-pressed={bold} onMouseDown={e => e.preventDefault()} onClick={() => run('bold')} className={button + ' ' + (bold ? 'bg-foreground text-background' : '')}><b>B</b></button>
+        <button type="button" title="Italic" aria-pressed={italic} onMouseDown={e => e.preventDefault()} onClick={() => run('italic')} className={button + ' ' + (italic ? 'bg-foreground text-background italic' : 'italic')}>I</button>
+        <button type="button" title="Underline" aria-pressed={underline} onMouseDown={e => e.preventDefault()} onClick={() => run('underline')} className={button + ' ' + (underline ? 'bg-foreground text-background underline' : 'underline')}>U</button>
         <button type="button" title="Bullet list" onMouseDown={e => e.preventDefault()} onClick={() => run('insertUnorderedList')} className={button}><List className="h-4 w-4" /></button>
         <button type="button" title="Numbered list" onMouseDown={e => e.preventDefault()} onClick={() => run('insertOrderedList')} className={button}><ListOrdered className="h-4 w-4" /></button>
-        <button type="button" title="Align left" aria-pressed={align === 'left'} onMouseDown={e => e.preventDefault()} onClick={() => run('justifyLeft')} className={button + ' ' + (align === 'left' ? 'bg-slate-200' : '')}><AlignLeft className="h-4 w-4" /></button>
-        <button type="button" title="Align center" aria-pressed={align === 'center'} onMouseDown={e => e.preventDefault()} onClick={() => run('justifyCenter')} className={button + ' ' + (align === 'center' ? 'bg-slate-200' : '')}><AlignCenter className="h-4 w-4" /></button>
-        <button type="button" title="Align right" aria-pressed={align === 'right'} onMouseDown={e => e.preventDefault()} onClick={() => run('justifyRight')} className={button + ' ' + (align === 'right' ? 'bg-slate-200' : '')}><AlignRight className="h-4 w-4" /></button>
+        <button type="button" title="Align left" aria-pressed={align === 'left'} onMouseDown={e => e.preventDefault()} onClick={() => run('justifyLeft')} className={button + ' ' + (align === 'left' ? 'bg-foreground text-background' : '')}><AlignLeft className="h-4 w-4" /></button>
+        <button type="button" title="Align center" aria-pressed={align === 'center'} onMouseDown={e => e.preventDefault()} onClick={() => run('justifyCenter')} className={button + ' ' + (align === 'center' ? 'bg-foreground text-background' : '')}><AlignCenter className="h-4 w-4" /></button>
+        <button type="button" title="Align right" aria-pressed={align === 'right'} onMouseDown={e => e.preventDefault()} onClick={() => run('justifyRight')} className={button + ' ' + (align === 'right' ? 'bg-foreground text-background' : '')}><AlignRight className="h-4 w-4" /></button>
         <button type="button" title="Add link" onMouseDown={e => e.preventDefault()} onClick={link} className={button}><Link2 className="h-4 w-4" /></button>
         <button type="button" title="Remove link" onMouseDown={e => e.preventDefault()} onClick={() => run('unlink')} className={button}><Unlink className="h-4 w-4" /></button>
-        <button type="button" title="Plan My Safari" onMouseDown={e => e.preventDefault()} onClick={() => cta('Plan My Safari','/booking')} className="rounded-lg border border-cyan-200 bg-cyan-50 px-2.5 py-2 text-[11px] font-bold text-cyan-800">Plan My Safari</button>
-        <button type="button" title="Contact Us" onMouseDown={e => e.preventDefault()} onClick={() => cta('Contact Us','/contact')} className="rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-2 text-[11px] font-bold text-orange-800">Contact Us</button>
+        <button type="button" title="Plan My Safari" onMouseDown={e => e.preventDefault()} onClick={() => cta('Plan My Safari','/booking')} className="rounded-lg border border-border bg-surface px-2.5 py-2 text-[11px] font-semibold text-muted-foreground">Plan My Safari</button>
+        <button type="button" title="Contact Us" onMouseDown={e => e.preventDefault()} onClick={() => cta('Contact Us','/contact')} className="rounded-lg border border-border bg-surface px-2.5 py-2 text-[11px] font-semibold text-muted-foreground">Contact Us</button>
         <button type="button" title="Undo" onMouseDown={e => e.preventDefault()} onClick={() => run('undo')} className={button + ' ml-auto'}><Undo2 className="h-4 w-4" /></button>
         <button type="button" title="Redo" onMouseDown={e => e.preventDefault()} onClick={() => run('redo')} className={button}><Redo2 className="h-4 w-4" /></button>
         <button type="button" title="Clear formatting" onMouseDown={e => e.preventDefault()} onClick={() => run('removeFormat')} className={button}><Minus className="h-4 w-4" /></button>
       </div>
-      <div ref={ref} contentEditable suppressContentEditableWarning onInput={emit} onKeyUp={sync} onMouseUp={sync} onFocus={sync} onSelect={sync} className="min-h-[320px] rounded-xl border bg-white p-5 text-[16px] leading-8 text-slate-800 shadow-sm focus:outline-none" />
-      <div className="border-t bg-slate-50 px-4 py-2 text-[11px] text-slate-500">Highlight text or place the cursor in a paragraph. The toolbar shows its current H1/H2/H3/body, size, bold, italic and alignment state.</div>
+      <div ref={ref} contentEditable suppressContentEditableWarning onInput={emit} onKeyUp={sync} onMouseUp={sync} onFocus={sync} onSelect={sync} className="min-h-[320px] rounded-xl border bg-white p-5 text-[16px] leading-8 text-foreground shadow-sm focus:outline-none" />
+      <div className="border-t bg-surface px-4 py-2 text-[11px] text-muted-foreground">Highlight text or place the cursor in a paragraph. The toolbar shows its current H1/H2/H3/body, size, bold, italic and alignment state.</div>
     </div>
   );
 }

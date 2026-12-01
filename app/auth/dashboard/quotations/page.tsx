@@ -25,10 +25,10 @@ interface QuotationRow {
 }
 
 const statusClass: Record<string, string> = {
-  draft: 'bg-slate-100 text-slate-600',
-  sent: 'bg-cyan-50 text-cyan-700',
-  accepted: 'bg-emerald-50 text-emerald-700',
-  rejected: 'bg-red-50 text-red-700',
+  draft: 'bg-surface text-foreground',
+  sent: 'bg-surface text-foreground',
+  accepted: 'bg-surface text-foreground',
+  rejected: 'bg-surface text-foreground',
 };
 
 function safeDate(v?: string) {
@@ -106,29 +106,29 @@ export default function QuotationsPage() {
         <div className="flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative flex-1 min-w-[220px]">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search name, email, ref..." className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground" />
+              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search name, email, ref..." className="w-full rounded-lg border border-border py-2 pl-9 pr-3 text-sm" />
             </div>
-            <select value={status} onChange={e => setStatus(e.target.value)} className="rounded-lg border border-slate-200 px-3 py-2 text-sm">
+            <select value={status} onChange={e => setStatus(e.target.value)} className="rounded-lg border border-border px-3 py-2 text-sm">
               <option value="">All statuses</option>
               <option value="draft">Draft</option>
               <option value="sent">Sent</option>
               <option value="accepted">Accepted</option>
               <option value="rejected">Rejected</option>
             </select>
-            <button onClick={load} className="rounded-lg border border-slate-200 p-2 hover:bg-slate-50"><RefreshCw className="h-4 w-4" /></button>
+            <button onClick={load} className="rounded-lg border border-border p-2 hover:bg-surface"><RefreshCw className="h-4 w-4" /></button>
           </div>
 
-          <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
+          <div className="mt-4 overflow-hidden rounded-xl border border-border">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-400">
+              <thead className="bg-surface text-left text-xs tracking-normal text-muted-foreground">
                 <tr><th className="p-3">Ref</th><th className="p-3">Guest</th><th className="p-3">Destination</th><th className="p-3">Total</th><th className="p-3">Status</th></tr>
               </thead>
               <tbody>
-                {loading && <tr><td colSpan={5} className="p-6 text-center text-slate-400">Loading…</td></tr>}
-                {!loading && filtered.length === 0 && <tr><td colSpan={5} className="p-6 text-center text-slate-400">No quotations found.</td></tr>}
+                {loading && <tr><td colSpan={5} className="p-6 text-center text-foreground">Loading…</td></tr>}
+                {!loading && filtered.length === 0 && <tr><td colSpan={5} className="p-6 text-center text-foreground">No quotations found.</td></tr>}
                 {filtered.map(q => (
-                  <tr key={q.id} onClick={() => setSelected(q)} className={`cursor-pointer border-t border-slate-100 hover:bg-slate-50 ${selected?.id === q.id ? 'bg-cyan-50/50' : ''}`}>
+                  <tr key={q.id} onClick={() => setSelected(q)} className={`cursor-pointer border-t border-border hover:bg-surface ${selected?.id === q.id ? 'bg-surface/50' : ''}`}>
                     <td className="p-3 font-mono text-xs">{q.quotation_ref}</td>
                     <td className="p-3">{q.first_name} {q.last_name}</td>
                     <td className="p-3">{q.destination || '—'}</td>
@@ -142,14 +142,14 @@ export default function QuotationsPage() {
         </div>
 
         {selected && (
-          <div className="w-full rounded-xl border border-slate-200 p-4 lg:w-96">
+          <div className="w-full rounded-xl border border-border p-4 lg:w-96">
             <div className="flex items-center justify-between">
               <p className="font-semibold">{selected.quotation_ref}</p>
-              <button onClick={() => setSelected(null)} className="rounded-lg p-1 hover:bg-slate-100"><X className="h-4 w-4" /></button>
+              <button onClick={() => setSelected(null)} className="rounded-lg p-1 hover:bg-surface"><X className="h-4 w-4" /></button>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
               {[['Guest', `${selected.first_name} ${selected.last_name}`], ['Email', selected.email], ['WhatsApp', selected.whatsapp], ['Nationality', selected.nationality || '—'], ['Destination', selected.destination || '—'], ['Arrival', safeDate(selected.arrival_date)], ['Nights', String(selected.duration_nights || '—')], ['Guests', `${selected.adults}A${selected.children ? ` + ${selected.children}C` : ''}`], ['Total', `${selected.currency || 'KES'} ${Number(selected.total_cost || 0).toLocaleString('en-KE')}`], ['Created', safeDate(selected.created_at)]].map(([a, b]) => (
-                <div key={a} className="rounded-lg bg-slate-50 p-2"><p className="text-[10px] uppercase text-slate-400">{a}</p><p className="mt-0.5 font-medium">{b}</p></div>
+                <div key={a} className="rounded-lg bg-surface p-2"><p className="text-[10px] text-muted-foreground">{a}</p><p className="mt-0.5 font-medium">{b}</p></div>
               ))}
             </div>
 
@@ -163,15 +163,15 @@ export default function QuotationsPage() {
             </label>
 
             <div className="mt-4 flex flex-wrap gap-2">
-              <button disabled={busy === 'generate_pdf'} onClick={() => runAction('generate_pdf')} className="flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white"><Download className="h-3.5 w-3.5" /> View / Download PDF</button>
-              <button disabled={busy === 'resend_email'} onClick={() => runAction('resend_email')} className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold"><Mail className="h-3.5 w-3.5" /> Resend to customer</button>
+              <button disabled={busy === 'generate_pdf'} onClick={() => runAction('generate_pdf')} className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground"><Download className="h-3.5 w-3.5" /> View / Download PDF</button>
+              <button disabled={busy === 'resend_email'} onClick={() => runAction('resend_email')} className="flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-semibold"><Mail className="h-3.5 w-3.5" /> Resend to customer</button>
             </div>
-            <p className="mt-2 text-[11px] text-slate-400">&ldquo;Resend&rdquo; emails the quotation PDF to the customer via Resend. If EMAIL_API_KEY isn&apos;t set on the server, the PDF still opens but no email goes out.</p>
+            <p className="mt-2 text-[11px] text-muted-foreground">&ldquo;Resend&rdquo; emails the quotation PDF to the customer via Resend. If EMAIL_API_KEY isn&apos;t set on the server, the PDF still opens but no email goes out.</p>
           </div>
         )}
       </div>
 
-      {toast && <div className="fixed bottom-5 right-5 z-[80] rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl">{toast}</div>}
+      {toast && <div className="fixed bottom-5 right-5 z-[80] rounded-xl bg-foreground px-4 py-3 text-sm font-medium text-background shadow-xl">{toast}</div>}
     </AdminShell>
   );
 }
