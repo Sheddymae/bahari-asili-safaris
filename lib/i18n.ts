@@ -699,43 +699,43 @@ export const translations = {
     },
    footer: {
   description:
-    "Your gateway to authentic Kenya safari adventures, Indian Ocean excursions, and cultural tours — based in Watamu, Kenya. 24-hour assistance in Italian, English and French.",
+    "La tua porta verso autentiche avventure safari in Kenya, escursioni nell'Oceano Indiano e tour culturali — con base a Watamu, Kenya. Assistenza 24 ore in italiano, inglese e francese.",
 
-  quickLinks: 'Quick Links',
-  explore: 'Explore',
-  travelWithUs: 'Travel With Us',
-  support: 'Support',
+  quickLinks: 'Link rapidi',
+  explore: 'Esplora',
+  travelWithUs: 'Viaggia con noi',
+  support: 'Assistenza',
 
-  contact: 'Contact Us',
-  address: 'Pinguili, Watamu — behind Paparemo Restaurant, blue gate',
+  contact: 'Contattaci',
+  address: 'Pinguili, Watamu — dietro il ristorante Paparemo, cancello blu',
   phone: '+254 101 923 355',
   email: 'info@bahariasilisafaris.co.ke',
 
-  followUs: 'Follow Us',
+  followUs: 'Seguici',
 
-  buildYourSafari: 'Build Your Safari',
-  partners: 'Partners',
+  buildYourSafari: 'Crea il tuo safari',
+  partners: 'Partner',
   blog: 'Blog',
 
-  faq: 'FAQ',
-  bookingInformation: 'Booking Information',
-  terms: 'Terms & Conditions',
-  privacy: 'Privacy Policy',
+  faq: 'Domande frequenti',
+  bookingInformation: 'Informazioni sulla prenotazione',
+  terms: 'Termini e Condizioni',
+  privacy: 'Informativa sulla Privacy',
 
-  paymentMethods: 'Payment Methods',
-  kwsLicensed: 'KWS Licensed',
+  paymentMethods: 'Metodi di pagamento',
+  kwsLicensed: 'Autorizzati KWS',
 
   newsletter: {
     title: 'Newsletter',
-    placeholder: 'Your email',
-    join: 'Join',
-    success: 'Karibu! You are on the list.',
-    note: 'One email a month, max. No spam.',
-    error: 'Something went wrong. Please try again.',
+    placeholder: 'La tua email',
+    join: 'Iscriviti',
+    success: 'Karibu! Sei nella lista.',
+    note: 'Una email al mese, al massimo. Nessuno spam.',
+    error: 'Qualcosa è andato storto. Riprova.',
   },
 
   copyright:
-    '© 2026 Bahari Asili Safaris, Watamu. Founded by Shadrack Safari.',
+    '© 2026 Bahari Asili Safaris, Watamu. Fondata da Shadrack Safari.',
 
   popularSafaris: {},
 },

@@ -20,7 +20,7 @@ const buttonVariants = cva(
         primary: 'bg-primary text-primary-foreground hover:bg-primary-hover',
         secondary: 'border border-foreground text-foreground hover:bg-foreground hover:text-background',
         ghost: 'text-foreground hover:bg-surface',
-        onImage: 'border border-white text-white hover:bg-white hover:text-ink focus-visible:ring-white',
+        onImage: 'border border-white/40 bg-foreground/70 text-white backdrop-blur-sm hover:bg-foreground hover:text-background focus-visible:ring-white',
 
         // Legacy shadcn aliases. They resolve to the same monochrome system.
         default: 'bg-primary text-primary-foreground hover:bg-primary-hover',

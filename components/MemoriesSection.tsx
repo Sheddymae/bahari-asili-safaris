@@ -15,7 +15,7 @@ export default function MemoriesSection({ onBook }: { onBook: () => void }) {
   ];
 
   return (
-    <section className="py-20 lg:py-28 bg-white">
+    <section className="py-16 md:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
           <h2 className="font-sans font-semibold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-3">

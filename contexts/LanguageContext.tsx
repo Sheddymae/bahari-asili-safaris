@@ -64,6 +64,21 @@ function normalize(value: string) {
     .trim();
 }
 
+/**
+ * Index a translation only when the key carries real text.
+ *
+ * Empty catalogue values (e.g. `en.legal.englishOnlyNote = ''`) normalize to an
+ * empty key. Registering that key maps `''` to a real sentence, and the DOM
+ * translator then replaces every whitespace-only text node (the indentation
+ * between elements) with that sentence — which is how the "English only" note
+ * ended up glued inside buttons, spans and the cookie banner.
+ */
+function setText(map: Record<string, string>, key: string, value: string) {
+  const normalized = normalize(key);
+  if (!normalized) return;
+  map[normalized] = value;
+}
+
 /** Flatten strings by their stable translation path, including arrays. */
 function collectStrings(value: unknown, path = '', out: Map<string, string> = new Map()) {
   if (typeof value === 'string') {
@@ -92,8 +107,8 @@ function buildLocaleTextMap(locale: Locale): Record<string, string> {
   // English is the canonical source, paired by key path—not by phrase lookup.
   for (const [path, englishText] of english) {
     const targetText = target.get(path);
-    if (targetText && targetText !== englishText) map[normalize(englishText)] = targetText;
-    else if (targetText) map[normalize(englishText)] = targetText;
+    if (targetText && targetText !== englishText) setText(map, englishText, targetText);
+    else if (targetText) setText(map, englishText, targetText);
   }
 
   // Recognize localized text already in the DOM when React replaces a node.
@@ -103,7 +118,7 @@ function buildLocaleTextMap(locale: Locale): Record<string, string> {
     for (const [path, sourceText] of source) {
       const targetText = target.get(path);
       if (targetText && !Object.prototype.hasOwnProperty.call(map, normalize(sourceText))) {
-        map[normalize(sourceText)] = targetText;
+        setText(map, sourceText, targetText);
       }
     }
   }
@@ -119,14 +134,14 @@ function buildLocaleTextMap(locale: Locale): Record<string, string> {
         ? english
         : targetCatalogue[english] || map[normalize(english)] || english;
       if (!Object.prototype.hasOwnProperty.call(map, normalize(sourceText))) {
-        map[normalize(sourceText)] = targetText;
+        setText(map, sourceText, targetText);
       }
     }
   }
 
   // Exact hardcoded UI strings are explicit overrides, not inferred matches.
   for (const [source, translated] of Object.entries(hardcodedUiTranslations[locale] || {})) {
-    map[normalize(source)] = translated;
+    setText(map, source, translated);
   }
   return map;
 }
@@ -147,6 +162,9 @@ function installCustomerAutoTranslator(locale: Locale) {
     if (!parent || skipTags.has(parent.tagName) || parent.closest('[data-no-auto-translate="true"]')) return;
     if (!textOriginals.has(node)) textOriginals.set(node, node.nodeValue ?? '');
     const original = textOriginals.get(node) ?? '';
+    // Whitespace-only nodes are layout, not copy. Translating them is what glued
+    // the fallback note into unrelated components.
+    if (!original.trim()) return;
     const translated = map[normalize(original)];
     if (!translated) return;
     const leading = original.match(/^\s*/)?.[0] || '';
@@ -167,6 +185,7 @@ function installCustomerAutoTranslator(locale: Locale) {
       if (current == null) continue;
       if (!originals.has(attr)) originals.set(attr, current);
       const original = originals.get(attr) || '';
+      if (!original.trim()) continue;
       const translated = map[normalize(original)];
       if (translated && current !== translated) el.setAttribute(attr, translated);
     }

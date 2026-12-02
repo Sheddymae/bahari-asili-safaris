@@ -28,7 +28,7 @@ export default function ServicesSection() {
   ];
 
   return (
-    <section id="services" className="py-20 lg:py-28 bg-surface">
+    <section id="services" className="py-16 md:py-24 bg-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-right mb-10">
           <span className="font-sans text-muted-foreground font-semibold text-sm tracking-widest block mb-2">

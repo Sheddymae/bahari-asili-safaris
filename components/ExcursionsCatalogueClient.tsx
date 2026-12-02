@@ -47,8 +47,8 @@ export default function ExcursionsCatalogueClient({ excursions }: { excursions: 
                   {t.excursions.subtitle}
                 </p>
                 <a href="#excursion-grid" className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-sans text-sm font-semibold text-primary-foreground shadow-lg shadow-black/15 transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-foreground">
-                  {t.excursions.viewExcursion}
-                  <ArrowRight className="h-4 w-4" />
+                  {t.nav.excursions}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
             </AnimateOnScroll>
@@ -68,14 +68,8 @@ export default function ExcursionsCatalogueClient({ excursions }: { excursions: 
           </div>
         </section>
 
-        <section id="excursion-grid" className="scroll-mt-20 py-12 sm:py-16 lg:py-20">
+        <section id="excursion-grid" className="scroll-mt-20 py-12 sm:py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-8 max-w-2xl sm:mb-10">
-              <p className="font-sans text-xs font-semibold tracking-normal text-foreground">{t.nav.excursions}</p>
-              <h2 className="mt-2 font-sans text-2xl font-semibold leading-tight text-foreground sm:text-3xl">{t.excursions.title} {t.excursions.titleHighlight}</h2>
-              <p className="mt-3 font-sans text-sm leading-6 text-muted-foreground">{t.excursions.subtitle}</p>
-            </div>
-
             {excursions.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-border/30 bg-white p-8 text-center sm:p-12">
                 <Compass className="mx-auto h-8 w-8 text-foreground" />

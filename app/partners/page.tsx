@@ -15,7 +15,7 @@ export default function PartnersPage() {
   const p = t.partners;
   return (
     <PageShell>
-      <section className="py-20 lg:py-28 bg-surface">
+      <section className="py-16 md:py-24 bg-surface">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="font-sans text-muted-foreground font-semibold text-sm block mb-2">

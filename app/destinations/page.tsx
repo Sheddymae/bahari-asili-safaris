@@ -11,6 +11,7 @@ import { getLocalizedDestination } from '@/lib/destination-translations';
 import { getExpandedLocalizedDestination } from '@/lib/expanded-destination-translations';
 import { destinationPageLabels } from '@/lib/destination-page-i18n';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { SectionHeader } from '@/components/design-system';
 
 function staggerDelay(index: number) {
   return Math.min(index * 60, 360);
@@ -77,19 +78,9 @@ export default function DestinationsPage() {
           </div>
         </section>
 
-        <section id="destination-grid" className="scroll-mt-20 py-12 sm:py-16 lg:py-20">
+        <section id="destination-grid" className="scroll-mt-20 py-12 sm:py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-8 grid min-w-0 gap-3 sm:mb-10 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] sm:items-end sm:gap-8">
-              <div className="max-w-2xl">
-                <p className="font-sans text-xs font-semibold tracking-normal text-foreground">{t.destinationsPage.label}</p>
-                <h2 className="mt-2 font-sans text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
-                  {t.destinationsPage.title}
-                </h2>
-              </div>
-              <p className="max-w-xl min-w-0 break-words font-sans text-sm leading-6 text-muted-foreground sm:justify-self-end sm:text-right">
-                {t.destinationsPage.description}
-              </p>
-            </div>
+            <SectionHeader title={t.destinationsPage.title} description={t.destinationsPage.description} />
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
               {destinations.map((d, i) => {

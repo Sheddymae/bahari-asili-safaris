@@ -18,7 +18,7 @@ const toneClasses: Record<SectionTone, string> = {
 export function Section({ className, tone = 'white', ...props }: SectionProps) {
   return (
     <section
-      className={cn('scroll-mt-24 py-20 md:py-28', toneClasses[tone], className)}
+      className={cn('scroll-mt-24 py-16 md:py-24', toneClasses[tone], className)}
       {...props}
     />
   );

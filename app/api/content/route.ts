@@ -49,7 +49,7 @@ export async function GET(req: NextRequest) {
           status: 'published',
           featured: !!e.popular,
         }));
-      const merged = staticItems.map((x) => dbBySlug.get(x.slug) || x).concat((data || []).filter((x: any) => !staticItems.some((s) => s.slug === x.slug)));
+      const merged: any[] = staticItems.map((x) => dbBySlug.get(x.slug) || x).concat((data || []).filter((x: any) => !staticItems.some((s) => s.slug === x.slug)));
       return NextResponse.json({ success: true, items: slug ? merged.filter((x) => x.slug === slug) : merged });
     }
 

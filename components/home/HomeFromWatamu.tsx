@@ -45,7 +45,7 @@ export default function HomeFromWatamu() {
           <ul className="divide-y divide-border">
             {rows.map((row) => (
               <li key={row.key}>
-                <Link href={`/destinations/${row.key}`} className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2 px-4 py-4 transition-colors hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:gap-3 sm:px-5">
+                <Link href={`/destinations/${row.key}`} className="relative z-10 grid min-h-12 grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2 px-4 py-4 transition-colors hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:gap-3 sm:px-5">
                   <span className="min-w-0 break-words font-sans text-sm font-semibold leading-5 text-foreground">{row.name}</span>
                   <span className="min-w-0 break-words font-sans text-xs leading-5 text-muted-foreground sm:text-sm">{unit(row.count, row.count === 1 ? c.units.programme : c.units.programmes)}</span>
                   <span className="min-w-0 break-words font-sans text-xs leading-5 text-muted-foreground sm:text-sm">{unit(row.min === row.max ? row.min : `${row.min}–${row.max}`, row.max === 1 ? c.units.day : c.units.days)}</span>

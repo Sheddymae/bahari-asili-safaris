@@ -56,6 +56,10 @@ export default function ReviewsSection() {
   const [loading,setLoading]=useState(true);
   useEffect(()=>{let active=true;(async()=>{const next=await fetchReviews();if(active){setData(next);setLoading(false);}})();return()=>{active=false;};},[]);
 
+  // Nothing to show: collapse the whole band rather than render an empty-state card.
+  const hasPlatformLinks = Boolean(data.google?.url || data.tripadvisor?.url);
+  if (loading || (!data.reviews.length && !hasPlatformLinks)) return null;
+
   return (
     <Section aria-label={c.reviews.title}>
       <Container>

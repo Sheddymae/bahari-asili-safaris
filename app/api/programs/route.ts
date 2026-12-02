@@ -8,11 +8,11 @@ import { rowToSafari } from '@/lib/program-utils';
 // Cached for 5 minutes per locale, tagged 'programs' so admin writes
 // (app/api/admin/programs/route.ts) can bust it immediately via revalidateTag.
 const getCachedProgramRows = unstable_cache(
-  async (locale: string) => {
+  async (locale: string): Promise<Array<{ slug: string } & Record<string, unknown>>> => {
     try {
       const admin = getSupabaseAdmin();
       const { data } = await admin.from('safari_programs').select('*').eq('locale', locale);
-      return data || [];
+      return (data as Array<{ slug: string } & Record<string, unknown>> | null) || [];
     } catch {
       return [];
     }

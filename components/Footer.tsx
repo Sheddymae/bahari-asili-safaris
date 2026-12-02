@@ -53,7 +53,7 @@ export default function Footer() {
           </ul></div>
           <div><h3 className="font-sans font-semibold text-background text-base mb-5">{t.footer.contact}</h3><ul className="space-y-3 mb-6"><li className="flex items-start gap-3"><MapPin className="w-4 h-4 text-background/70 mt-0.5 flex-shrink-0" /><span className="font-sans text-sm text-background/70">{t.footer.address}</span></li><li className="flex items-center gap-3"><Phone className="w-4 h-4 text-background/70 flex-shrink-0" /><a href={`tel:${t.footer.phone}`} className="font-sans text-sm text-background/70 hover:text-background transition-colors">{t.footer.phone}</a></li><li className="flex items-center gap-3"><Mail className="w-4 h-4 text-background/70 flex-shrink-0" /><a href={`mailto:${t.footer.email}`} className="font-sans text-sm text-background/70 hover:text-background transition-colors">{t.footer.email}</a></li></ul><p className="font-sans text-xs text-background/70 mb-2">{t.footer.newsletterTitle || 'Newsletter'}</p><form onSubmit={handleNewsletterSubmit} className="flex"><input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.footer.newsletterPlaceholder || 'Your email'} disabled={status === 'loading' || status === 'done'} className="h-9 w-full rounded-l-full bg-white/10 px-4 text-xs text-background placeholder:text-background/40 outline-none border border-white/10 disabled:opacity-60" /><button type="submit" disabled={status === 'loading' || status === 'done'} className="h-9 px-4 shrink-0 rounded-r-full bg-primary text-primary-foreground text-xs font-medium hover:bg-primary-hover transition-colors disabled:opacity-70 flex items-center justify-center gap-1">{status === 'loading' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : status === 'done' ? <Check className="w-3.5 h-3.5" /> : t.footer.newsletterBtn || 'Join'}</button></form><p className="mt-2 text-[10px] text-background/70">{status === 'error' ? errorMsg : status === 'done' ? t.footer.newsletterSuccess || 'Karibu! You are on the list.' : t.footer.newsletterSubtext || 'One email a month, max. No spam.'}</p></div>
         </div>
-        <div className="mt-12 border-t border-white/10 pt-8">
+        <div className="mt-12 border-t border-white/10 pt-8" lang="en">
           <h3 className="font-sans font-semibold text-background text-sm mb-4">Official travel resources</h3>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
             <a
@@ -80,7 +80,7 @@ export default function Footer() {
           </p>
         </div>
       </div>
-      <div className="border-t border-white/10"><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5"><p className="font-sans text-xs text-background/70 text-center">© 2026 Bahari Asili Safaris, Watamu. Founded by Shadrack Safari.</p></div></div>
+      <div className="border-t border-white/10"><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5"><p className="font-sans text-xs text-background/70 text-center">{t.footer.copyright}</p></div></div>
     </footer>
   );
 }

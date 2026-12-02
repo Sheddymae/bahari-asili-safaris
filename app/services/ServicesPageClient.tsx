@@ -53,7 +53,7 @@ export default function ServicesPageClient() {
           </div>
         </section>
 
-        <section id="service-cards" className="scroll-mt-20 py-12 sm:py-16 lg:py-20">
+        <section id="service-cards" className="scroll-mt-20 py-12 sm:py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-8 max-w-2xl sm:mb-10">
               <p className="font-sans text-xs font-semibold tracking-normal text-foreground">{copy.eyebrow}</p>

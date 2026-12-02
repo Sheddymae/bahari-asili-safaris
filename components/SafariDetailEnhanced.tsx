@@ -35,8 +35,8 @@ function QuoteSidebar({ safari, tt, detail, locale }: { safari: Safari; tt: any;
 
 export default function SafariDetailEnhanced({ safari: initialSafari, slug, guideSlot, answerCapsule }: { safari: Safari | null; slug?: string; guideSlot?: ReactNode; answerCapsule?: string }) {
   const { t, locale } = useLanguage();
-  const [safari, setSafari] = useState<Safari | null>(locale === 'en' ? initialSafari : null);
-  const [localeLoading, setLocaleLoading] = useState(locale !== 'en');
+  const [safari, setSafari] = useState<Safari | null>(initialSafari);
+  const [localeLoading, setLocaleLoading] = useState(false);
   const [shareStatus, setShareStatus] = useState<'idle' | 'copied' | 'error'>('idle');
   const detail = safariDetailTranslations[locale] || safariDetailTranslations.en;
   const safariLocale: SafariLocale = (['en', 'it', 'fr', 'es', 'de', 'ar', 'zh', 'sw'].includes(locale) ? locale : 'en') as SafariLocale;
@@ -44,13 +44,17 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
   useEffect(() => {
     if (!slug) return;
     let active = true;
-    setLocaleLoading(true);
-    setSafari(locale === 'en' ? initialSafari : null);
-    fetch(`/api/programs/${slug}?locale=${locale}`).then(r => r.json()).then(d => {
+    // Keep whatever the server already rendered visible. The localized refetch
+    // is an enhancement, never a gate: if it is slow or fails, the page still
+    // shows the initial safari data instead of an empty loading shell.
+    if (locale !== 'en') setLocaleLoading(true);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    fetch(`/api/programs/${slug}?locale=${locale}`, { signal: controller.signal }).then(r => r.json()).then(d => {
       if (!active || !d.success || !d.program) return;
       setSafari(d.staticLocalization ? getLocalizedSafari(d.program as Safari, locale as SafariLocale) : d.program as Safari);
-    }).catch(() => {}).finally(() => { if (active) setLocaleLoading(false); });
-    return () => { active = false; };
+    }).catch(() => {}).finally(() => { clearTimeout(timeout); if (active) setLocaleLoading(false); });
+    return () => { active = false; clearTimeout(timeout); controller.abort(); };
   }, [slug, locale, initialSafari]);
 
   const itineraryStops = useMemo(() => {
@@ -79,7 +83,7 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
     return [...overlap, ...popular, ...remaining].slice(0, 3);
   }, [safari]);
 
-  if (localeLoading) return <><Navbar /><main className="mx-auto max-w-4xl px-6 py-24 text-center" aria-busy="true"><p className="font-sans text-muted-foreground">{t.tours.loadingDepartures}</p></main><Footer /></>;
+  if (!safari && localeLoading) return <><Navbar /><main className="mx-auto max-w-4xl px-6 py-24 text-center" aria-busy="true"><p className="font-sans text-muted-foreground">{t.tours.loadingDepartures}</p></main><Footer /></>;
   if (!safari) return <><Navbar /><main className="mx-auto max-w-4xl px-6 py-24 text-center"><h1 className="text-2xl font-semibold">{t.tours.notFound}</h1><Link href="/tours" className="mt-4 inline-block text-foreground">{t.tours.backToAll}</Link></main><Footer /></>;
 
   const tt = t.tours;

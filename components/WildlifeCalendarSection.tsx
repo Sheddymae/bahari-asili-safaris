@@ -194,7 +194,7 @@ export default function WildlifeCalendarSection() {
   const inSeasonNow = CALENDAR_ROWS.filter((r) => r.bestMonths.includes(selectedMonth ?? currentMonth));
 
   return (
-    <section ref={sectionRef} className="py-20 lg:py-28 bg-surface/60">
+    <section ref={sectionRef} className="py-16 md:py-24 bg-surface/60">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 bg-white border border-border rounded-full px-4 py-1.5 mb-4 shadow-sm">

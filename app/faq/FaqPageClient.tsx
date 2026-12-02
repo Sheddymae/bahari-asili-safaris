@@ -133,8 +133,7 @@ const categories: FaqCategory[] = [
 ];
 
 export default function FaqPageClient() {
-  const { t, locale } = useLanguage();
-  const isEn = locale === 'en';
+  const { t } = useLanguage();
 
   const categoryTitles: Record<string, string> = {
     Booking: t.legal.catBooking,
@@ -149,7 +148,7 @@ export default function FaqPageClient() {
 
   return (
     <PageShell>
-      <section className="py-16 lg:py-24 bg-surface min-h-screen">
+      <section className="py-16 md:py-24 bg-surface min-h-screen">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <span className="font-sans text-muted-foreground font-semibold text-sm block mb-2">
@@ -173,11 +172,6 @@ export default function FaqPageClient() {
               </Link>
               .
             </p>
-            {!isEn && t.legal.englishOnlyNote && (
-              <p className="font-sans text-xs text-muted-foreground/80 max-w-xl mx-auto mt-4 italic">
-                {t.legal.englishOnlyNote}
-              </p>
-            )}
           </div>
 
           <div className="space-y-10">

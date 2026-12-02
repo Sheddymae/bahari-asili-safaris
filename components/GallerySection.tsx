@@ -98,7 +98,7 @@ export default function GallerySection({ variant = 'full' }: { variant?: Gallery
   }, [lightboxIndex]);
 
   return (
-    <section id="gallery" className="py-20 lg:py-28 bg-white">
+    <section id="gallery" className="py-16 md:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="text-center mb-10">

@@ -56,7 +56,7 @@ export default function PrivacyPageClient() {
 
   return (
     <PageShell>
-      <section className="py-16 lg:py-24 bg-surface min-h-screen">
+      <section className="py-16 md:py-24 bg-surface min-h-screen">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
             <span className="font-sans text-muted-foreground font-semibold text-sm block mb-2">

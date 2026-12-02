@@ -99,7 +99,7 @@ export default function SafariBuilder() {
   }, [step, currency, safariBuilder]);
 
   return (
-    <section className="py-14 lg:py-20 bg-background min-h-screen">
+    <section className="py-16 md:py-24 bg-background min-h-screen">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10"><span className="font-sans text-muted-foreground font-semibold text-sm block mb-2">{t.nav.buildSafari}</span><h1 className="font-sans font-semibold text-3xl sm:text-4xl text-foreground">{safariBuilder.hero.title}</h1></div>
         <BuilderProgress steps={STEP_LABELS} currentStep={step} />

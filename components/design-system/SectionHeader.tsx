@@ -1,8 +1,10 @@
+import type { ReactNode } from 'react';
+
 import { cn } from '@/lib/utils';
 
 export interface SectionHeaderProps {
-  title: string;
-  description?: string;
+  title: ReactNode;
+  description?: ReactNode;
   align?: 'start' | 'center';
   as?: 'h1' | 'h2' | 'h3';
   /** `none` drops the default bottom margin, for headers placed inside a row. */

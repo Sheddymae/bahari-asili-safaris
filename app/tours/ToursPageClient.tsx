@@ -113,11 +113,7 @@ function ToursPageInner() {
 
         <div id="tour-options" className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
           <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as 'group' | 'private' | 'day')} className="w-full">
-            <div className="mb-7 flex flex-col gap-4 sm:mb-9 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="font-inter text-xs font-semibold text-foreground">{t.nav.tours}</p>
-                <h2 className="mt-1 font-poppins text-xl font-semibold text-foreground sm:text-2xl">{t.tours.title} {t.tours.titleHighlight}</h2>
-              </div>
+            <div className="mb-7 flex flex-col gap-4 sm:mb-9 sm:flex-row sm:items-end sm:justify-end">
               <TabsList aria-label={t.nav.tours} className="grid h-auto w-full grid-cols-3 gap-1 rounded-2xl border border-border bg-white p-1 sm:max-w-xl">
                 <TabsTrigger value="group" className={tabClass}>{t.tours.groupJoining}</TabsTrigger>
                 <TabsTrigger value="private" className={tabClass}>{t.tours.private}</TabsTrigger>
@@ -216,14 +212,25 @@ function ToursPageInner() {
                       <AnimateOnScroll key={e.id} direction="up" delay={staggerDelay(i)}>
                         <article className="group flex h-full min-w-0 flex-col overflow-hidden border border-border bg-white shadow-sm transition-shadow hover:shadow-md">
                           <div className="relative aspect-[4/3] overflow-hidden bg-surface">
-                            <Image src={e.image} alt={content.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
-                            <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 bg-white/95 px-3 py-2 font-inter text-xs font-semibold text-foreground shadow-sm"><Clock3 className="h-3.5 w-3.5" aria-hidden="true" />{content.duration}</span>
+                            <Link href={`/excursions/${e.id}`} prefetch aria-label={`${t.excursions.viewExcursion}: ${content.name}`} className="block h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+                              <Image src={e.image} alt={content.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                            </Link>
+                            <span className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-2 bg-white/95 px-3 py-2 font-inter text-xs font-semibold text-foreground shadow-sm"><Clock3 className="h-3.5 w-3.5" aria-hidden="true" />{content.duration}</span>
                           </div>
                           <div className="flex flex-1 flex-col p-5 sm:p-6">
-                            <h3 className="font-poppins text-lg font-semibold leading-snug text-foreground">{content.name}</h3>
-                            <button type="button" onClick={() => openBooking(content.name)} className="mt-auto inline-flex min-h-12 items-center justify-between gap-3 border-t border-border pt-4 text-left font-inter text-sm font-semibold text-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                              {t.common.bookNow}<ArrowRight className="h-4 w-4" aria-hidden="true" />
-                            </button>
+                            <h3 className="font-poppins text-lg font-semibold leading-snug text-foreground">
+                              <Link href={`/excursions/${e.id}`} prefetch className="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                                {content.name}
+                              </Link>
+                            </h3>
+                            <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
+                              <Link href={`/excursions/${e.id}`} prefetch className="inline-flex min-h-11 items-center gap-1.5 font-inter text-sm font-semibold text-foreground underline decoration-border decoration-2 underline-offset-4 hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                                {t.excursions.viewExcursion}
+                              </Link>
+                              <button type="button" onClick={() => openBooking(content.name)} className="inline-flex min-h-11 items-center gap-2 font-inter text-sm font-semibold text-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                                {t.common.bookNow}<ArrowRight className="h-4 w-4" aria-hidden="true" />
+                              </button>
+                            </div>
                           </div>
                         </article>
                       </AnimateOnScroll>

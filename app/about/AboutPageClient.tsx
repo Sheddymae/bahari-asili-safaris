@@ -58,14 +58,14 @@ export default function AboutPageClient() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 bg-surface">
+      <section className="py-16 md:py-24 bg-surface">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-sans font-semibold text-2xl sm:text-3xl text-foreground mb-5">{aboutPage.whoWeAreTitle}</h2>
           <p className="font-sans text-foreground text-base leading-relaxed">{aboutPage.whoWeAreBody}</p>
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="py-16 md:py-24 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid sm:grid-cols-3 gap-6">
             {values.map(({ icon: Icon, key }) => (
@@ -79,7 +79,7 @@ export default function AboutPageClient() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 bg-surface">
+      <section className="py-16 md:py-24 bg-surface">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-sans font-semibold text-2xl sm:text-3xl text-foreground text-center mb-10">{aboutPage.setsApartTitle}</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -94,7 +94,7 @@ export default function AboutPageClient() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="py-16 md:py-24 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-9 max-w-2xl text-center">
             <span className="mb-2 inline-flex items-center rounded-full bg-surface px-4 py-1.5 font-sans text-xs font-semibold text-foreground">{t.about.label}</span>
@@ -113,7 +113,7 @@ export default function AboutPageClient() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="py-16 md:py-24 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 justify-center mb-4"><Users className="w-5 h-5 text-muted-foreground" /><h2 className="font-sans font-semibold text-2xl sm:text-3xl text-foreground">{aboutPage.guidesTitle}</h2></div>
           <p className="font-sans text-muted-foreground text-sm text-center max-w-xl mx-auto mb-10">{aboutPage.guidesIntro}</p>

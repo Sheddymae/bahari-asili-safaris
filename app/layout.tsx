@@ -13,6 +13,7 @@ import CookieConsent from '@/components/CookieConsent';
 import Analytics from '@/components/Analytics';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import SessionGuard from '@/components/auth/SessionGuard';
+import { FallbackLanguageBanner } from '@/components/design-system/FallbackLanguageBanner';
 import { SITE_URL } from '@/lib/site';
 import { isLocale, localeAlternates, localizedPath } from '@/lib/i18n-routing';
 
@@ -60,6 +61,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <AuthProvider>
           <LanguageProvider initialLocale={initialLocale}>
             <SessionGuard />
+            <FallbackLanguageBanner />
             {children}
             <WhatsAppButton />
             <CookieConsent />

@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { destinations } from '@/lib/destinations-data';
 import { getLocalizedDestination } from '@/lib/destination-translations';
+import { Container, Section, SectionHeader } from '@/components/design-system';
 
 export default function HomeDestinationsSection() {
   const { t, locale } = useLanguage();
@@ -13,15 +14,9 @@ export default function HomeDestinationsSection() {
   const featuredDestinations = destinations.slice(0, 8);
 
   return (
-    <section className="py-20 lg:py-28 bg-surface">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div>
-            <span className="font-sans text-muted-foreground font-semibold text-sm tracking-widest block mb-2">{e.destLabel}</span>
-            <h2 className="font-sans font-semibold text-3xl sm:text-4xl lg:text-5xl text-foreground">{e.destTitle}</h2>
-          </div>
-          <p className="font-sans text-muted-foreground text-base max-w-md lg:text-right">{e.destSubtitle}</p>
-        </div>
+    <Section tone="sand">
+      <Container>
+        <SectionHeader title={e.destTitle} description={e.destSubtitle} />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {featuredDestinations.map((d) => {
@@ -35,8 +30,8 @@ export default function HomeDestinationsSection() {
           })}
         </div>
 
-        <div className="text-center mt-10"><Link href="/destinations" prefetch className="inline-flex items-center gap-2 font-sans font-semibold text-sm text-foreground hover:text-foreground transition-colors">{e.destCta}<ArrowRight className="w-4 h-4" /></Link></div>
-      </div>
-    </section>
+        <div className="text-center mt-10"><Link href="/destinations" prefetch className="inline-flex min-h-11 items-center gap-2 font-sans font-semibold text-sm text-foreground underline decoration-border decoration-2 underline-offset-4 hover:decoration-foreground transition-colors">{e.destCta}<ArrowRight className="w-4 h-4" aria-hidden="true" /></Link></div>
+      </Container>
+    </Section>
   );
 }

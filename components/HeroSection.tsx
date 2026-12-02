@@ -14,7 +14,7 @@ import type { HeroBookingSelection } from './HeroBookingModal';
 const locations = ['Tsavo East, Kenya', 'Masai Mara, Kenya', 'Amboseli, Kenya', 'Taita Hills, Kenya', 'Lake Nakuru, Kenya', 'Tsavo West, Kenya', 'Watamu Beach', 'Lamu Island'];
 
 export default function HeroSection({ onBook }: { onBook: (selection: HeroBookingSelection) => void }) {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const { c } = useHomeCopy();
   const [location, setLocation] = useState('');
   const [people, setPeople] = useState('2');
@@ -23,6 +23,10 @@ export default function HeroSection({ onBook }: { onBook: (selection: HeroBookin
   const [mounted, setMounted] = useState(false);
   const [menuPosition, setMenuPosition] = useState({ top: 0, left: 0, width: 0 });
   const locationButtonRef = useRef<HTMLButtonElement>(null);
+
+  const displayDate = date
+    ? new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${date}T00:00:00`))
+    : null;
 
   useEffect(() => {
     const id = window.setTimeout(() => setMounted(true), 250);
@@ -142,14 +146,24 @@ export default function HeroSection({ onBook }: { onBook: (selection: HeroBookin
 
             <div className="hidden h-10 w-px self-center bg-muted sm:block" />
 
-            <label className="min-w-0 flex-1">
-              <span className="flex items-center gap-2 rounded-xl px-4 py-3 transition-colors hover:bg-surface">
-                <CalendarDays className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
+            <label className="relative min-w-0 flex-1 cursor-pointer">
+              <span className="flex items-center gap-2 rounded-xl px-4 py-3 transition-colors hover:bg-surface focus-within:ring-2 focus-within:ring-ring">
+                <CalendarDays className="h-4 w-4 flex-shrink-0 text-muted-foreground" aria-hidden="true" />
                 <span className="min-w-0 flex-1">
                   <span className="block font-sans text-xs font-medium text-muted-foreground">{t.hero.date}</span>
-                  <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full cursor-pointer border-none bg-transparent font-sans text-sm text-foreground outline-none" aria-label={t.hero.date} />
+                  <span className={'block truncate font-sans text-sm ' + (displayDate ? 'text-foreground' : 'text-muted-foreground')}>
+                    {displayDate || t.hero.date}
+                  </span>
                 </span>
               </span>
+              <input
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                onClick={(e) => { try { e.currentTarget.showPicker?.(); } catch { /* not supported */ } }}
+                className="absolute inset-0 h-full w-full cursor-pointer rounded-xl opacity-0"
+                aria-label={t.hero.date}
+              />
             </label>
 
             <Button type="button" variant="primary" onClick={handleBookClick} className="whitespace-nowrap px-8 py-3.5 font-sans">

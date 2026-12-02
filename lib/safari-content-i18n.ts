@@ -33,7 +33,7 @@ export function getLocalizedSafari(safari: Safari, locale: SafariLocale): Locali
   if (locale === 'en') return safari;
   const c = copy[locale];
   const parks = safari.parks.map((p) => localizePark(p, locale));
-  const name = `${safari.days}-${c.safari} — ${parks.join(' & ')}`;
+  const name = `${c.safari} ${safari.days} ${c.days} — ${parks.join(' & ')}`;
   const itinerary = safari.itinerary.map((day, index) => ({
     day: `${c.safari} ${index + 1}`,
     title: `${parks.join(' & ')}`,
