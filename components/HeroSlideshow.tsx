@@ -31,10 +31,10 @@ export default function HeroSlideshow({ children }: { children?: ReactNode }) {
   }, []);
 
   const slides = [
-    { src: '/images/hero/hero-diani.jpg', alt: t.hero.alt1 },
-    { src: '/images/hero/image.png', alt: t.hero.alt2 },
-    { src: '/images/gallery/safari-sunset.png', alt: t.hero.alt3 },
-    { src: '/images/gallery/safari-elephants.png', alt: t.hero.alt4 },
+    { src: '/images/hero/safari-adventure.webp', alt: t.hero.alt1 },
+    { src: '/images/hero/amboseli-elephants.webp', alt: t.hero.alt2 },
+    { src: '/images/hero/zanzibar-beach.webp', alt: t.hero.alt3 },
+    { src: '/images/hero/luxury-safari-lodge.webp', alt: t.hero.alt4 },
   ];
 
   const isPaused = isHovered || isFocused || !isPageVisible || hasReducedMotion;
