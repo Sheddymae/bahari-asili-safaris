@@ -148,45 +148,37 @@ export default function FaqPageClient() {
 
   return (
     <PageShell>
-      <section className="py-16 md:py-24 bg-surface min-h-screen">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <span className="font-sans text-muted-foreground font-semibold text-sm block mb-2">
+      <section className="border-t border-border pt-12 pb-16 bg-background">
+        <div className="container-premium">
+          <div className="text-center mb-14">
+            <span className="inline-flex items-center gap-2 rounded-full border border-teal/20 bg-teal/10 px-3 py-1 font-sans text-xs font-semibold tracking-widest text-teal backdrop-blur-sm mb-4">
               {t.footer.faq}
             </span>
-            <h1 className="font-sans font-semibold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-4">
-              {t.legal.faqTitle}
-            </h1>
+            <h1 className="font-sans font-semibold text-2xl sm:text-4xl lg:text-5xl text-foreground mb-4">{t.legal.faqTitle}</h1>
             <p className="font-sans text-muted-foreground max-w-2xl mx-auto">
               Can&apos;t find your answer here? Reach us on{' '}
-              <a href={`tel:${t.footer.phone}`} className="text-muted-foreground font-semibold hover:underline">
-                {t.footer.phone}
-              </a>{' '}
+              <a href={`tel:${t.footer.phone}`} className="text-teal font-semibold hover:underline transition-colors">{t.footer.phone}</a>{' '}
               or{' '}
-              <a href={`mailto:${t.footer.email}`} className="text-muted-foreground font-semibold hover:underline">
-                {t.footer.email}
-              </a>
+              <a href={`mailto:${t.footer.email}`} className="text-teal font-semibold hover:underline transition-colors">{t.footer.email}</a>{' '}
               , or visit our{' '}
-              <Link href="/contact" prefetch className="text-muted-foreground font-semibold hover:underline">
-                {t.nav.contact}
-              </Link>
+              <Link href="/contact" prefetch className="text-teal font-semibold hover:underline transition-colors">{t.nav.contact}</Link>
               .
             </p>
           </div>
 
-          <div className="space-y-10">
+          <div className="space-y-8">
             {categories.map((cat) => (
               <div key={cat.title}>
-                <h2 className="font-sans font-semibold text-xl text-foreground mb-3">
+                <h2 className="font-sans font-semibold text-xl text-foreground mb-4">
                   {categoryTitles[cat.title] ?? cat.title}
                 </h2>
-                <Accordion type="single" collapsible className="bg-white rounded-2xl shadow-card px-2">
+                <Accordion type="single" collapsible className="bg-white rounded-xl border border-border shadow-sm">
                   {cat.items.map((item, i) => (
                     <AccordionItem key={i} value={`${cat.title}-${i}`}>
-                      <AccordionTrigger className="font-sans font-semibold text-sm sm:text-base text-foreground px-4 text-left">
+                      <AccordionTrigger className="font-sans font-semibold text-sm sm:text-base text-foreground px-4 py-4 text-left hover:bg-teal/5 transition-colors">
                         {item.q}
                       </AccordionTrigger>
-                      <AccordionContent className="font-sans text-sm text-muted-foreground px-4 leading-relaxed">
+                      <AccordionContent className="font-sans text-sm text-muted-foreground px-4 py-4 leading-relaxed">
                         {item.a}
                       </AccordionContent>
                     </AccordionItem>

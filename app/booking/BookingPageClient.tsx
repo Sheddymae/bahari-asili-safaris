@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
+import { LionWithJeepLoader } from '@/components/loading';
 
 export default function BookingPageClient({ selectedTour }: { selectedTour: string }) {
   const router = useRouter();
@@ -11,13 +12,12 @@ export default function BookingPageClient({ selectedTour }: { selectedTour: stri
   return (
     <>
       <Navbar />
-      <main className="min-h-[70vh] bg-surface px-4 py-24">
-        <div className="mx-auto max-w-3xl rounded-3xl bg-white p-8 text-center shadow-card">
-          <p className="font-sans text-sm font-semibold tracking-normal text-muted-foreground">Bahari Asili Safaris</p>
-          <h1 className="mt-3 font-sans text-3xl font-semibold text-foreground">Request your safari quote</h1>
-          <p className="mx-auto mt-3 max-w-xl font-sans text-muted-foreground">
-            Complete the booking form and we will create your booking reference and invoice for the requested trip.
-          </p>
+      <main className="min-h-[70vh] bg-background px-4 py-24">
+        <div className="mx-auto max-w-3xl">
+          <div className="flex min-h-[60vh] flex-col items-center justify-center gap-6 pt-20">
+            <LionWithJeepLoader />
+            <p className="font-sans text-sm text-muted-foreground">Preparing your booking form…</p>
+          </div>
         </div>
       </main>
       <Footer />
