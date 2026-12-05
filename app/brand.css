@@ -1,17 +1,24 @@
 /* Bahari Asili Safaris — presentation tokens.
- * Every colour here is an alias of a token in app/tokens.css, so the site has
- * one palette: white surface, near-black ink, neutral greys and one orange
- * used only as a fill on buttons and small marks.
+ * Palette: deep teal primary (#0F5560), orange booking accent (#F97316),
+ * white + warm off-white backgrounds, near-black text.
  */
 :root {
   color-scheme: light;
-  --brand-primary: hsl(var(--primary));
-  --brand-primary-hover: hsl(var(--primary-hover));
-  --brand-primary-deep: hsl(var(--foreground));
-  --brand-on-primary: hsl(var(--primary-foreground));
+
+  /* Primary brand: deep teal. Headings, section accents, active states. */
+  --brand-primary: hsl(var(--primary));              /* #0F5560 teal */
+  --brand-primary-hover: hsl(var(--primary-hover));  /* deeper teal */
+  --brand-primary-deep: hsl(var(--primary));
+  --brand-on-primary: hsl(var(--primary-foreground)); /* white on teal */
+
+  /* Booking accent: orange #F97316 — booking CTAs ONLY. */
+  --brand-accent: hsl(var(--accent));                /* #F97316 orange */
+  --brand-accent-hover: hsl(var(--accent-hover));
+  --brand-on-accent: hsl(var(--accent-foreground));  /* black on orange */
+
   /* Legacy aliases retained so existing presentation keeps working. */
-  --brand-secondary: hsl(var(--primary));
-  --brand-secondary-hover: hsl(var(--primary-hover));
+  --brand-secondary: hsl(var(--secondary));
+  --brand-secondary-hover: hsl(var(--secondary));
   --brand-sand: hsl(var(--secondary));
   --brand-sand-deep: hsl(var(--secondary));
   --brand-text: hsl(var(--foreground));
@@ -19,28 +26,33 @@
   --brand-bg: hsl(var(--background));
   --brand-border: hsl(var(--border));
   --brand-surface-soft: hsl(var(--secondary));
-  --brand-focus: hsl(var(--foreground));
-  --brand-teal: hsl(var(--foreground));
-  --brand-teal-deep: hsl(var(--foreground));
+  --brand-focus: hsl(var(--ring));
+
+  /* Teal semantic aliases. */
+  --brand-teal: hsl(var(--primary));
+  --brand-teal-deep: hsl(var(--primary-hover));
+  --brand-on-teal: hsl(var(--primary-foreground));
 
   /* Semantic aliases for consistent component styling. */
   --color-primary: var(--brand-primary);
   --color-primary-hover: var(--brand-primary-hover);
   --color-primary-strong: var(--brand-primary-deep);
   --color-on-primary: var(--brand-on-primary);
-  --color-accent: var(--brand-primary);
-  --color-accent-hover: var(--brand-primary-hover);
+
+  --color-accent: var(--brand-accent);
+  --color-accent-hover: var(--brand-accent-hover);
+  --color-on-accent: var(--brand-on-accent);
+
   --color-text: var(--brand-text);
   --color-text-muted: var(--brand-text-muted);
   --color-surface: var(--brand-bg);
-  --color-surface-warm: var(--brand-sand);
+  --color-surface-warm: var(--brand-secondary);
   --color-border: var(--brand-border);
 
-  /* Accessible surface pairs: foreground, links and muted text stay paired
-     with their backgrounds. */
+  /* Accessible surface pairs. */
   --surface-ink: hsl(var(--foreground));
   --surface-sand: hsl(var(--secondary));
-  --surface-ocean: hsl(var(--foreground));
+  --surface-ocean: hsl(var(--primary));
   --surface-link-light: hsl(var(--foreground));
   --surface-link-dark: hsl(var(--background));
   --surface-muted-light: hsl(var(--muted-foreground));
@@ -73,7 +85,7 @@
   --text-xl: 1.25rem;
   --text-2xl: clamp(1.5rem, 2.4vw, 2rem);
   --text-3xl: clamp(1.875rem, 3.5vw, 2.75rem);
-  --text-display: clamp(2.25rem, 5vw, 4.5rem);
+  --text-display: clamp(2.5rem, 6vw, 4.5rem);
   --leading-tight: 1.12;
   --leading-heading: 1.2;
   --leading-body: 1.65;
@@ -85,10 +97,10 @@
   --radius-xl: 24px;
   --radius-pill: 999px;
   --radius: var(--radius-md);
-  --shadow-sm: 0 2px 8px hsl(var(--foreground) / .06);
-  --shadow-md: 0 8px 24px hsl(var(--foreground) / .09);
-  --shadow-lg: 0 18px 48px hsl(var(--foreground) / .13);
-  --shadow-focus: 0 0 0 3px hsl(var(--foreground) / .28);
+  --shadow-sm: 0 2px 8px hsl(var(--foreground) / 0.06);
+  --shadow-md: 0 8px 24px hsl(var(--foreground) / 0.09);
+  --shadow-lg: 0 18px 48px hsl(var(--foreground) / 0.13);
+  --shadow-focus: 0 0 0 3px hsl(var(--ring) / 0.28);
 
   /* Motion is deliberately restrained and can be disabled globally. */
   --motion-fast: 140ms;
