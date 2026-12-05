@@ -448,3 +448,14 @@ footer.bg-foreground .bg-white\/10 { color: hsl(var(--background)); }
   .container-brand { width: min(calc(100% - 32px), var(--container-max)); }
   .section-brand { padding-block: var(--space-7); }
 }
+
+/* Leaflet attribution: default #0078a8 on #f0f0f0 is 4.33:1 at 7px. Darken it and keep a readable size. */
+.leaflet-control-attribution,
+.leaflet-control-attribution a {
+  color: #0b4f66;
+  font-size: 0.75rem;
+}
+.leaflet-control-attribution a:hover {
+  color: #073b4c;
+  text-decoration: underline;
+}
