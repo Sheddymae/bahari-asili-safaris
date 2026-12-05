@@ -2,13 +2,12 @@
 
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { MapPin, Users, CalendarDays, ChevronDown, MessageCircle } from 'lucide-react';
+import { MapPin, Users, CalendarDays, ChevronDown, MessageCircle, ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { trackConversion } from '@/components/Analytics';
 import { whatsappHref } from '@/lib/contact-info';
 import { useHomeCopy } from '@/components/home/useHomeCopy';
 import HeroSlideshow from './HeroSlideshow';
-import { Button, buttonVariants } from './design-system/Button';
 import type { HeroBookingSelection } from './HeroBookingModal';
 
 const locations = ['Tsavo East, Kenya', 'Masai Mara, Kenya', 'Amboseli, Kenya', 'Taita Hills, Kenya', 'Lake Nakuru, Kenya', 'Tsavo West, Kenya', 'Watamu Beach', 'Lamu Island'];
@@ -95,22 +94,25 @@ export default function HeroSection({ onBook }: { onBook: (selection: HeroBookin
       <HeroSlideshow>
         <div className="relative z-20 flex min-h-screen flex-col items-center justify-center px-4 pb-28 pt-24 text-center sm:px-6 sm:pb-56 sm:pt-28">
           <div className="mx-auto flex w-full max-w-4xl flex-col items-center">
-            <h1 className="font-sans text-balance text-white drop-shadow-xl" style={{ fontSize: 'clamp(2.25rem, 6vw, 4.5rem)', fontWeight: 600, lineHeight: 1.04, letterSpacing: '-0.04em' }}>
+            <h1 className="font-sans text-balance text-white drop-shadow-xl" style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', fontWeight: 600, lineHeight: 1.04, letterSpacing: '-0.03em' }}>
               {c.hero.title}
             </h1>
             <p className="mx-auto mt-5 max-w-2xl font-sans text-base leading-7 text-white/95 drop-shadow-md sm:text-lg">
               {c.hero.subtitle}
             </p>
             <div className="mx-auto mt-8 flex w-full max-w-lg flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center">
-              <Button type="button" variant="primary" size="lg" onClick={handlePlanClick}>
-                {c.hero.plan}
-              </Button>
+              <a
+                href="/build-your-safari"
+                className="btn-pill btn-pill-teal flex items-center justify-center gap-2 whitespace-nowrap"
+              >
+                {c.hero.plan} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
               <a
                 href={whatsappHref(c.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackConversion('whatsapp_clicked', { location: 'hero' })}
-                className={buttonVariants({ variant: 'onImage', size: 'lg' })}
+                className="btn-pill btn-pill-outline flex items-center justify-center gap-2 whitespace-nowrap border-white text-white hover:bg-white hover:text-foreground"
               >
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
                 {c.hero.whatsapp}
@@ -166,9 +168,13 @@ export default function HeroSection({ onBook }: { onBook: (selection: HeroBookin
               />
             </label>
 
-            <Button type="button" variant="primary" onClick={handleBookClick} className="whitespace-nowrap px-8 py-3.5 font-sans">
+            <button
+              type="button"
+              onClick={handleBookClick}
+              className="whitespace-nowrap px-8 py-3.5 font-sans font-semibold bg-teal text-white rounded-full hover:bg-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-teal transition-all"
+            >
               {t.hero.planThisTrip}
-            </Button>
+            </button>
           </div>
         </div>
       </HeroSlideshow>

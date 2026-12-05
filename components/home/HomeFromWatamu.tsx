@@ -2,15 +2,18 @@
 
 import { useMemo } from 'react';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight, MapPin } from 'lucide-react';
 import type { SafariTab } from '@/lib/tours-data';
-import { Card, Container, Section, buttonVariants } from '@/components/design-system';
+import { Container, Section, SectionHeader } from '@/components/design-system';
 import { useHomeCopy } from './useHomeCopy';
 import { useSafariCatalogue } from './useSafariCatalogue';
 
 const REGIONS: { key: SafariTab; fallback: string }[] = [
-  { key: 'tsavo', fallback: 'Tsavo' }, { key: 'amboseli', fallback: 'Amboseli' },
-  { key: 'mara', fallback: 'Maasai Mara' }, { key: 'taita', fallback: 'Taita Hills' },
+  { key: 'tsavo', fallback: 'Tsavo' },
+  { key: 'amboseli', fallback: 'Amboseli' },
+  { key: 'mara', fallback: 'Maasai Mara' },
+  { key: 'taita', fallback: 'Taita Hills' },
 ];
 
 export default function HomeFromWatamu() {
@@ -26,34 +29,58 @@ export default function HomeFromWatamu() {
   }).filter((row): row is NonNullable<typeof row> => row !== null), [safaris, tabLabels]);
 
   return (
-    <Section aria-labelledby="home-watamu-title">
-      <Container className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
-        <div className="min-w-0">
-          <h2 id="home-watamu-title" className="font-sans text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">{c.watamu.title}</h2>
-          <p className="mt-5 font-sans text-base leading-7 text-muted-foreground">{c.watamu.body}</p>
-          <p className="mt-4 font-sans text-sm leading-6 text-muted-foreground">{c.watamu.note}</p>
-          <Link href="/destinations" className={`${buttonVariants({ variant: 'primary', size: 'lg' })} mt-6`}>
-            {c.watamu.cta} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-          </Link>
-        </div>
-        <Card className="min-w-0">
-          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)] gap-2 bg-surface px-4 py-3 font-sans text-[10px] font-semibold tracking-normal text-muted-foreground sm:gap-3 sm:px-5 sm:text-xs">
-            <span className="min-w-0 break-words">{c.watamu.colDestination}</span>
-            <span className="min-w-0 break-words">{c.watamu.colProgrammes}</span>
-            <span className="min-w-0 break-words">{c.watamu.colLength}</span>
+    <Section aria-labelledby="home-watamu-title" className="bg-warm">
+      <Container>
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div className="min-w-0">
+            <SectionHeader
+              title={c.watamu.title}
+              description={c.watamu.body}
+              align="start"
+              spacing="none"
+            />
+            <p className="mt-6 font-sans text-sm leading-7 text-muted-foreground">{c.watamu.note}</p>
+            <Link
+              href="/destinations"
+              className="btn-pill btn-pill-teal inline-flex items-center gap-2"
+            >
+              {c.watamu.cta} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            </Link>
           </div>
-          <ul className="divide-y divide-border">
-            {rows.map((row) => (
-              <li key={row.key}>
-                <Link href={`/destinations/${row.key}`} className="relative z-10 grid min-h-12 grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2 px-4 py-4 transition-colors hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:gap-3 sm:px-5">
-                  <span className="min-w-0 break-words font-sans text-sm font-semibold leading-5 text-foreground">{row.name}</span>
-                  <span className="min-w-0 break-words font-sans text-xs leading-5 text-muted-foreground sm:text-sm">{unit(row.count, row.count === 1 ? c.units.programme : c.units.programmes)}</span>
-                  <span className="min-w-0 break-words font-sans text-xs leading-5 text-muted-foreground sm:text-sm">{unit(row.min === row.max ? row.min : `${row.min}–${row.max}`, row.max === 1 ? c.units.day : c.units.days)}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Card>
+          <div className="relative h-[500px] lg:h-[600px] overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
+            <Image
+              src="/images/safaris/safari-2day-tsavo-east.jpg"
+              alt="Tsavo East safari landscape from Watamu"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-black/25" />
+            <div className="absolute bottom-6 left-6 right-6">
+              <div className="bg-white p-6 rounded-xl shadow-md">
+                <div className="flex items-center gap-2 mb-3">
+                  <MapPin className="h-4 w-4 text-teal" />
+                  <span className="font-sans font-semibold text-base text-foreground">{c.watamu.colDestination}</span>
+                </div>
+                <ul className="space-y-3">
+                  {rows.map((row) => (
+                    <li key={row.key}>
+                      <Link
+                        href={`/destinations/${row.key}`}
+                        className="flex items-center justify-between py-2 text-sm font-medium text-foreground hover:text-teal transition-colors border-b border-border/50 last:border-0"
+                      >
+                        <span>{row.name}</span>
+                        <span className="text-muted-foreground">
+                          {unit(row.min === row.max ? row.min : `${row.min}–${row.max}`, row.max === 1 ? c.units.day : c.units.days)}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </Container>
     </Section>
   );
