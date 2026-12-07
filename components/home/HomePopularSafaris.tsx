@@ -93,7 +93,7 @@ export default function HomePopularSafaris({ onBook }: { onBook: (name?: string)
                 <div className="flex flex-col gap-3">
                   <Link
                     href={`/safaris/${safariRouteSlug(featured[0])}`}
-                    className="btn-pill btn-pill-teal w-full flex items-center justify-center gap-2"
+                    className="btn-pill btn-pill-orange w-full flex items-center justify-center gap-2"
                   >
                     Book this safari <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -153,7 +153,7 @@ export default function HomePopularSafaris({ onBook }: { onBook: (name?: string)
                   <div className="flex flex-col gap-2">
                     <Link
                       href={`/safaris/${safariRouteSlug(safari)}`}
-                      className="btn-pill btn-pill-teal w-full flex items-center justify-center gap-2 text-xs"
+                      className="btn-pill btn-pill-orange w-full flex items-center justify-center gap-2 text-xs"
                     >
                       Book this safari <ArrowRight className="h-3 w-3" />
                     </Link>

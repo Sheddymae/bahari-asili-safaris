@@ -49,8 +49,8 @@ export default function HomeFromWatamu() {
           </div>
           <div className="relative h-[500px] lg:h-[600px] overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
             <Image
-              src="/images/safaris/safari-2day-tsavo-east.jpg"
-              alt="Tsavo East safari landscape from Watamu"
+              src="/images/safaris/safari-2day-tsavo-west.jpg"
+              alt="Tsavo safari landscape from Watamu"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"

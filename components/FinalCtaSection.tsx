@@ -25,7 +25,7 @@ export default function FinalCtaSection({ onBook }: { onBook: () => void }) {
             {e.final.based}
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
-            <Button onClick={onBook} size="lg" className="focus-visible:ring-offset-foreground">
+            <Button onClick={onBook} size="lg" variant="orange" className="focus-visible:ring-offset-foreground">
               <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
               {e.final.plan}
             </Button>

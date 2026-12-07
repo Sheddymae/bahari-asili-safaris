@@ -31,7 +31,7 @@ export default function BuildSafariPromo() {
           <p className="mt-5 max-w-xl font-sans text-base leading-7 text-white/90">
             {e.buildSubtitle}
           </p>
-          <Link href="/build-your-safari" prefetch className={`${buttonVariants({ variant: 'primary', size: 'lg' })} mt-8`}>
+          <Link href="/build-your-safari" prefetch className={`${buttonVariants({ variant: 'orange', size: 'lg' })} mt-8`}>
             {e.buildCta}
             <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
           </Link>

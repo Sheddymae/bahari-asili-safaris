@@ -103,18 +103,18 @@ export default function HeroSection({ onBook }: { onBook: (selection: HeroBookin
             <div className="mx-auto mt-8 flex w-full max-w-lg flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center">
               <a
                 href="/build-your-safari"
-                className="btn-pill btn-pill-teal flex items-center justify-center gap-2 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-8 py-3.5 font-sans font-semibold text-white transition-all hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
               >
-                {c.hero.plan} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                {c.hero.plan} <ArrowRight className="h-4 w-4 text-white" aria-hidden="true" />
               </a>
               <a
                 href={whatsappHref(c.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackConversion('whatsapp_clicked', { location: 'hero' })}
-                className="btn-pill btn-pill-outline flex items-center justify-center gap-2 whitespace-nowrap border-white text-white hover:bg-white hover:text-foreground"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-sans font-semibold text-primary-foreground transition-all hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
               >
-                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                <MessageCircle className="h-5 w-5 text-primary-foreground" aria-hidden="true" />
                 {c.hero.whatsapp}
               </a>
             </div>
@@ -171,7 +171,7 @@ export default function HeroSection({ onBook }: { onBook: (selection: HeroBookin
             <button
               type="button"
               onClick={handleBookClick}
-              className="whitespace-nowrap px-8 py-3.5 font-sans font-semibold bg-teal text-white rounded-full hover:bg-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-teal transition-all"
+              className="whitespace-nowrap px-8 py-3.5 font-sans font-semibold bg-accent text-white rounded-full hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-accent transition-all"
             >
               {t.hero.planThisTrip}
             </button>

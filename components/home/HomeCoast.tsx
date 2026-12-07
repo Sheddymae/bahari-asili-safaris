@@ -84,7 +84,7 @@ export default function HomeCoast() {
                 </p>
                 <Link
                   href={`/excursions/${featured[0].id}`}
-                  className="btn-pill btn-pill-teal w-full flex items-center justify-center gap-2"
+                  className="btn-pill btn-pill-orange w-full flex items-center justify-center gap-2"
                 >
                   Book this excursion <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
@@ -115,7 +115,7 @@ export default function HomeCoast() {
                   <p className="font-sans text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-2">{excursion.duration}</p>
                   <Link
                     href={`/excursions/${excursion.id}`}
-                    className="btn-pill btn-pill-teal w-full flex items-center justify-center gap-2 text-xs"
+                    className="btn-pill btn-pill-orange w-full flex items-center justify-center gap-2 text-xs"
                   >
                     Book this excursion <ArrowRight className="h-3 w-3" />
                   </Link>

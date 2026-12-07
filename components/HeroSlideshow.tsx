@@ -84,6 +84,7 @@ export default function HeroSlideshow({ children }: { children?: ReactNode }) {
         );
       })}
 
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-black/25" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-black/25 to-black/20" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-black/45 via-transparent to-transparent" />
 

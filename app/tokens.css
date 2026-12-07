@@ -33,7 +33,7 @@
   --secondary: 40 15% 97%;            /* #FAF8F4 warm off-white */
   --secondary-foreground: 0 0% 10%;
   --muted: 40 15% 97%;
-  --muted-foreground: 0 0% 45%;       /* #737373 secondary text */
+  --muted-foreground: 0 0% 42%;       /* #6B6B6B secondary text (>=4.9:1 on warm off-white) */
   --tertiary: 0 0% 100%;              /* white card surface */
   --tertiary-foreground: 0 0% 10%;
 
