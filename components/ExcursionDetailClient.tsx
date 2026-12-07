@@ -64,11 +64,11 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
           </div>
 
           <div className="grid sm:grid-cols-2 gap-5 mb-12">
-            <div className="p-6 rounded-xl border border-border bg-white flex flex-col items-start transition-all duration-300 hover:border-teal hover:shadow-sm">
+            <div className="p-6 rounded-xl border border-border bg-white flex flex-col items-start transition-all duration-300 hover:border-primary hover:shadow-sm">
               <h3 className="font-sans font-semibold text-base text-foreground mb-4">{ee.includedTitle}</h3>
               <ul className="space-y-2.5">{content.included.map((item, i) => <li key={i} className="flex items-start gap-2.5 font-sans text-sm text-foreground"><Check className="w-4 h-4 text-teal mt-0.5 flex-shrink-0" />{item}</li>)}</ul>
             </div>
-            <div className="p-6 rounded-xl border border-border bg-white flex flex-col items-start transition-all duration-300 hover:border-teal hover:shadow-sm">
+            <div className="p-6 rounded-xl border border-border bg-white flex flex-col items-start transition-all duration-300 hover:border-primary hover:shadow-sm">
               <h3 className="font-sans font-semibold text-base text-foreground mb-4">{ee.notIncludedTitle}</h3>
               <ul className="space-y-2.5">{content.notIncluded.map((item, i) => <li key={i} className="flex items-start gap-2.5 font-sans text-sm text-muted-foreground"><X className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />{item}</li>)}</ul>
             </div>
@@ -78,7 +78,7 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
 
           <div className="bg-teal rounded-xl p-8 sm:p-10 text-center shadow-sm"><h3 className="font-sans font-semibold text-2xl text-white mb-3">{cta.title}</h3><p className="font-sans text-white/90 text-sm mb-6 max-w-lg mx-auto">{cta.description}</p><Link href={`/booking?tour=${encodeURIComponent(excursion.id)}`} className="btn-pill btn-pill-orange flex items-center justify-center gap-2">{ee.requestThisExcursion} <ChevronRight className="h-4 w-4" aria-hidden="true" /></Link></div>
 
-          {related.length > 0 && <div className="mt-16"><h3 className="font-sans font-semibold text-xl text-foreground mb-6">{ee.moreLikeThis}</h3><div className="grid sm:grid-cols-3 gap-6">{related.map((r) => { const rc = getLocalizedExcursion(r, locale as SupportedLocale); return <Link key={r.id} href={`/excursions/${r.id}`} prefetch className="group rounded-xl overflow-hidden border border-border bg-white shadow-sm transition-all duration-300 hover:border-teal hover:shadow-md"><div className="relative h-32 w-full overflow-hidden"><Image src={r.image} alt={rc.name} fill sizes="33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div><div className="p-4"><p className="font-sans font-semibold text-sm text-foreground">{rc.name}</p><p className="font-sans text-xs text-muted-foreground mt-1">{rc.duration}</p></div></Link>; })}</div></div>}
+          {related.length > 0 && <div className="mt-16"><h3 className="font-sans font-semibold text-xl text-foreground mb-6">{ee.moreLikeThis}</h3><div className="grid sm:grid-cols-3 gap-6">{related.map((r) => { const rc = getLocalizedExcursion(r, locale as SupportedLocale); return <Link key={r.id} href={`/excursions/${r.id}`} prefetch className="group rounded-xl overflow-hidden border border-border bg-white shadow-sm transition-all duration-300 hover:border-primary hover:shadow-md"><div className="relative h-32 w-full overflow-hidden"><Image src={r.image} alt={rc.name} fill sizes="33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div><div className="p-4"><p className="font-sans font-semibold text-sm text-foreground">{rc.name}</p><p className="font-sans text-xs text-muted-foreground mt-1">{rc.duration}</p></div></Link>; })}</div></div>}
         </div>
       </main>
       <Footer />

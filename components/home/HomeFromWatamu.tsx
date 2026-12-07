@@ -67,7 +67,7 @@ export default function HomeFromWatamu() {
                     <li key={row.key}>
                       <Link
                         href={`/destinations/${row.key}`}
-                        className="flex items-center justify-between py-2 text-sm font-medium text-foreground hover:text-teal transition-colors border-b border-border/50 last:border-0"
+                        className="flex items-center justify-between py-2 text-sm font-medium text-foreground hover:text-primary transition-colors border-b border-border/50 last:border-0"
                       >
                         <span>{row.name}</span>
                         <span className="text-muted-foreground">

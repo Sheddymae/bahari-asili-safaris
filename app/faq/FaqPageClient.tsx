@@ -175,7 +175,7 @@ export default function FaqPageClient() {
                 <Accordion type="single" collapsible className="bg-white rounded-xl border border-border shadow-sm">
                   {cat.items.map((item, i) => (
                     <AccordionItem key={i} value={`${cat.title}-${i}`}>
-                      <AccordionTrigger className="font-sans font-semibold text-sm sm:text-base text-foreground px-4 py-4 text-left hover:bg-teal/5 transition-colors">
+                      <AccordionTrigger className="font-sans font-semibold text-sm sm:text-base text-foreground px-4 py-4 text-left hover:bg-primary/5 transition-colors">
                         {item.q}
                       </AccordionTrigger>
                       <AccordionContent className="font-sans text-sm text-muted-foreground px-4 py-4 leading-relaxed">

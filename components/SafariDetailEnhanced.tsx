@@ -31,10 +31,10 @@ function QuoteSidebar({ safari, tt, detail, locale }: { safari: Safari; tt: any;
         <p className="font-sans text-sm text-muted-foreground mt-1">{safari.days} {durationLabel(safari.days, 'day', locale)} / {safari.nights} {durationLabel(safari.nights, 'night', locale)}</p>
       </div>
       <div className="space-y-3">
-        <Link href={`/book?program=${encodeURIComponent(safari.id)}`} className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-5 py-4 font-sans font-semibold text-white shadow-sm hover:bg-teal-hover transition-all">
+        <Link href={`/book?program=${encodeURIComponent(safari.id)}`} className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-5 py-4 font-sans font-semibold text-white shadow-sm hover:bg-primary-hover transition-all">
           {detail.quoteTitle}
         </Link>
-        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-5 py-4 font-sans font-semibold text-foreground shadow-sm hover:bg-warm transition-colors">
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-5 py-4 font-sans font-semibold text-foreground shadow-sm hover:bg-secondary transition-colors">
           <MessageCircle className="w-4 h-4" />{detail.whatsappTitle}
         </a>
       </div>
@@ -112,7 +112,7 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
         <Navbar />
         <main className="min-h-[70vh] flex flex-col items-center justify-center pt-20 text-center">
           <h1 className="font-sans font-semibold text-2xl text-foreground">{t.tours.notFound}</h1>
-          <Link href="/tours" className="mt-6 inline-flex items-center gap-2 bg-teal px-5 py-3 font-sans text-sm font-semibold text-white hover:bg-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+          <Link href="/tours" className="mt-6 inline-flex items-center gap-2 bg-teal px-5 py-3 font-sans text-sm font-semibold text-white hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
             {t.tours.backToAll} <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </main>
@@ -178,10 +178,10 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
             <p className="font-sans text-sm text-white/90">{safari.tagline}</p>
           </div>
           <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-            <Link href="/tours" prefetch className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-3 font-sans text-sm font-semibold text-foreground hover:bg-teal hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-white">
+            <Link href="/tours" prefetch className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-3 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-white">
               <ArrowLeft className="w-4 h-4" /> {tt.backToAll}
             </Link>
-            <button type="button" onClick={shareSafari} className="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-white px-3 py-3 font-sans text-sm font-semibold text-foreground backdrop-blur-sm hover:bg-teal hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-white" aria-label={detail.shareTitle}>
+            <button type="button" onClick={shareSafari} className="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-white px-3 py-3 font-sans text-sm font-semibold text-foreground backdrop-blur-sm hover:bg-primary hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-white" aria-label={detail.shareTitle}>
               <Share2 className="h-4 w-4" aria-hidden="true" />{detail.shareTitle}
             </button>
           </div>
@@ -192,12 +192,12 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
             <div className="lg:col-span-2">
               {facts}
               <nav aria-label="Safari sections" className="sticky top-16 z-30 mb-8 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-white p-2 shadow-sm">
-                <a href="#itinerary" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-teal hover:text-white transition-colors">{tt.itinerary}</a>
-                <a href="#cost" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-teal hover:text-white transition-colors">{tt.included}</a>
-                <a href="#best-time" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-teal hover:text-white transition-colors">{tt.bestTimeTitle}</a>
-                <a href="#prepare" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-teal hover:text-white transition-colors">{tt.packing}</a>
-                <a href="#who-its-for" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-teal hover:text-white transition-colors">{detail.whoItSuits}</a>
-                <a href="#faq" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-teal hover:text-white transition-colors">{detail.faqs}</a>
+                <a href="#itinerary" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{tt.itinerary}</a>
+                <a href="#cost" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{tt.included}</a>
+                <a href="#best-time" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{tt.bestTimeTitle}</a>
+                <a href="#prepare" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{tt.packing}</a>
+                <a href="#who-its-for" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{detail.whoItSuits}</a>
+                <a href="#faq" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{detail.faqs}</a>
               </nav>
               <div className="mb-8"><h2 className="font-sans font-semibold text-xl text-foreground mb-3">{tt.whyTitle}</h2><p className="font-sans text-foreground text-base leading-relaxed">{answerCapsule || safari.tagline}</p></div>
               <div className="flex flex-wrap gap-2 mb-8">{safari.highlights.map((h, i) => <span key={i} className="bg-warm text-foreground font-sans text-sm px-3 py-1.5 rounded-full border border-border">{h}</span>)}</div>
@@ -259,7 +259,7 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
               <section className="mt-12">
                 <div className="flex items-end justify-between gap-4 mb-5">
                   <h2 className="font-sans font-semibold text-xl sm:text-2xl text-foreground">{detail.youMightAlsoLike}</h2>
-                  <Link href="/tours" className="font-sans text-sm font-semibold text-teal hover:text-teal transition-colors">{tt.backToAll} →</Link>
+                  <Link href="/tours" className="font-sans text-sm font-semibold text-teal hover:text-primary transition-colors">{tt.backToAll} →</Link>
                 </div>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                   {relatedSafaris.map((item) => <CompactSafariCard key={item.id} safari={item} t={tt} locale={safariLocale} />)}
@@ -275,10 +275,10 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
 
           {/* Bottom CTAs */}
           <div className="mt-12 flex flex-col sm:flex-row gap-3">
-            <Link href={`/book?program=${encodeURIComponent(safari.id)}`} className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-5 py-4 font-sans font-semibold text-white shadow-sm hover:bg-teal-hover transition-all">
+            <Link href={`/book?program=${encodeURIComponent(safari.id)}`} className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-5 py-4 font-sans font-semibold text-white shadow-sm hover:bg-primary-hover transition-all">
               {tt.bookNow} <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <Link href="/contact" className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-5 py-4 font-sans font-semibold text-foreground shadow-sm hover:bg-warm transition-colors">
+            <Link href="/contact" className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-5 py-4 font-sans font-semibold text-foreground shadow-sm hover:bg-secondary transition-colors">
               {t.nav.contact} <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

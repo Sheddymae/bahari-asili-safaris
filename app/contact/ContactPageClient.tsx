@@ -30,29 +30,29 @@ export default function ContactPageClient() {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
-            <div className="p-6 rounded-xl border border-border bg-white text-center shadow-sm transition-all duration-300 hover:border-teal hover:shadow-sm">
+            <div className="p-6 rounded-xl border border-border bg-white text-center shadow-sm transition-all duration-300 hover:border-primary hover:shadow-sm">
               <div className="w-11 h-11 mx-auto rounded-full bg-teal/10 flex items-center justify-center mb-3">
                 <MapPin className="w-5 h-5 text-teal" />
               </div>
               <p className="font-sans text-sm text-foreground">{t.footer.address}</p>
             </div>
-            <div className="p-6 rounded-xl border border-border bg-white text-center shadow-sm transition-all duration-300 hover:border-teal hover:shadow-sm">
+            <div className="p-6 rounded-xl border border-border bg-white text-center shadow-sm transition-all duration-300 hover:border-primary hover:shadow-sm">
               <div className="w-11 h-11 mx-auto rounded-full bg-teal/10 flex items-center justify-center mb-3">
                 <Phone className="w-5 h-5 text-teal" />
               </div>
-              <a href={`tel:${PHONE_TEL}`} className="font-sans text-sm text-foreground hover:text-teal transition-colors">{t.footer.phone}</a>
+              <a href={`tel:${PHONE_TEL}`} className="font-sans text-sm text-foreground hover:text-primary transition-colors">{t.footer.phone}</a>
             </div>
-            <div className="p-6 rounded-xl border border-border bg-white text-center shadow-sm transition-all duration-300 hover:border-teal hover:shadow-sm">
+            <div className="p-6 rounded-xl border border-border bg-white text-center shadow-sm transition-all duration-300 hover:border-primary hover:shadow-sm">
               <div className="w-11 h-11 mx-auto rounded-full bg-teal/10 flex items-center justify-center mb-3">
                 <Mail className="w-5 h-5 text-teal" />
               </div>
-              <a href={`mailto:${t.footer.email}`} className="font-sans text-sm text-foreground hover:text-teal transition-colors">{t.footer.email}</a>
+              <a href={`mailto:${t.footer.email}`} className="font-sans text-sm text-foreground hover:text-primary transition-colors">{t.footer.email}</a>
             </div>
             <a
               href={whatsappHref('Hello Bahari Asili Safaris, I would like to enquire about a safari.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-6 rounded-xl border border-border bg-white text-center shadow-sm transition-all duration-300 hover:border-teal hover:shadow-sm"
+              className="p-6 rounded-xl border border-border bg-white text-center shadow-sm transition-all duration-300 hover:border-primary hover:shadow-sm"
             >
               <div className="w-11 h-11 mx-auto rounded-full bg-teal/10 flex items-center justify-center mb-3">
                 <MessageCircle className="w-5 h-5 text-teal" />

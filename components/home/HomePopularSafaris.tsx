@@ -27,7 +27,7 @@ export default function HomePopularSafaris({ onBook }: { onBook: (name?: string)
           <SectionHeader title={c.popular.title} description={c.popular.sub} spacing="none" />
           <Link
             href="/tours"
-            className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-foreground hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-teal"
+            className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-teal"
           >
             {c.popular.seeAll} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
           </Link>
@@ -39,7 +39,7 @@ export default function HomePopularSafaris({ onBook }: { onBook: (name?: string)
           {featured[0] && (
             <article
               key={featured[0].id}
-              className="lg:col-span-2 lg:row-span-2 group relative overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-teal hover:shadow-lg"
+              className="lg:col-span-2 lg:row-span-2 group relative overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-primary hover:shadow-lg"
             >
               <div className="relative h-[320px] lg:h-[520px] overflow-hidden">
                 <Image
@@ -82,7 +82,7 @@ export default function HomePopularSafaris({ onBook }: { onBook: (name?: string)
                   <h3 className="font-sans font-semibold text-lg text-foreground">{getLocalizedSafari(featured[0], safariLocale).name}</h3>
                   <Link
                     href={`/safaris/${safariRouteSlug(featured[0])}`}
-                    className="text-sm font-semibold text-teal hover:text-teal transition-colors"
+                    className="text-sm font-semibold text-teal hover:text-primary transition-colors"
                   >
                     View details <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -115,7 +115,7 @@ export default function HomePopularSafaris({ onBook }: { onBook: (name?: string)
             return (
               <article
                 key={safari.id}
-                className="group relative overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-teal/50 hover:shadow-md"
+                className="group relative overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-primary/50 hover:shadow-md"
               >
                 <div className="relative h-[200px] overflow-hidden">
                   <Image

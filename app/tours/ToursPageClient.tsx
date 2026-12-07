@@ -16,7 +16,7 @@ import { groupDepartureLabels } from '@/lib/group-departure-i18n';
 import { getLocalizedSafari, type SafariLocale } from '@/lib/safari-content-i18n';
 import { getLocalizedExcursion, type SupportedLocale } from '@/lib/excursion-content-i18n';
 import { safariRouteSlug } from '@/lib/safari-slugs';
-import { LionWithJeepLoader } from '@/components/loading';
+import { LionWithJeepLoader, SafariJeepLoader } from '@/components/loading';
 
 const BookingModal = dynamic(() => import('@/components/BookingModal'), { ssr: false });
 
@@ -79,7 +79,7 @@ function ToursPageInner() {
   const openBooking = useCallback((name: string) => setSelectedTour(name), []);
   const closeBooking = useCallback(() => setSelectedTour(null), []);
 
-  const tabClass = 'min-h-12 min-w-0 flex-1 rounded-xl px-2 py-3 font-sans text-xs font-semibold leading-tight text-muted-foreground transition-colors data-[state=active]:bg-teal data-[state=active]:text-white data-[state=active]:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
+  const tabClass = 'min-h-12 min-w-0 flex-1 rounded-xl px-2 py-3 font-sans text-xs font-semibold leading-tight text-muted-foreground transition-colors data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 
   return (
     <PageShell>
@@ -98,7 +98,7 @@ function ToursPageInner() {
               {t.tours.noPricesNote}
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href="#tour-options" onClick={() => setActiveTab('private')} className="btn-pill btn-pill-outline border-white text-white hover:bg-white hover:text-foreground flex items-center justify-center gap-2">
+              <a href="#tour-options" onClick={() => setActiveTab('private')} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/70 px-7 py-3.5 font-sans text-[0.9375rem] font-semibold text-white transition-colors hover:bg-white hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2">
                 {t.tours.private} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <Link href="/contact" className="btn-pill btn-pill-orange flex items-center justify-center gap-2">
@@ -124,14 +124,14 @@ function ToursPageInner() {
           <TabsContent value="group" className="mt-0 focus-visible:outline-none">
             {groupTours === null ? (
               <div className="flex min-h-[60vh] flex-col items-center justify-center gap-6 pt-20">
-                <LionWithJeepLoader />
+                <SafariJeepLoader />
                 <p className="font-sans text-sm text-muted-foreground">Loading group departures…</p>
               </div>
             ) : groupTours.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-border bg-white px-5 py-16 text-center sm:py-20">
                 <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-warm text-foreground"><CalendarDays className="h-5 w-5" aria-hidden="true" /></span>
                 <p className="font-sans text-sm leading-6 text-muted-foreground">{t.tours.noOpenDepartures}</p>
-                <Link href="/contact" className="mt-6 inline-flex items-center justify-center gap-2 bg-teal px-5 py-3 font-sans text-sm font-semibold text-white hover:bg-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                <Link href="/contact" className="mt-6 inline-flex items-center justify-center gap-2 bg-teal px-5 py-3 font-sans text-sm font-semibold text-white hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                   {t.nav.contact} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -145,14 +145,14 @@ function ToursPageInner() {
                     : `${groupLabels.seatsLeft.replace('{seats}', String(seats))} — ${groupLabels.firstToJoin}`;
                   return (
                     <AnimateOnScroll key={gt.id} direction="up" delay={staggerDelay(i)}>
-                      <article className="flex h-full flex-col border border-border bg-white rounded-xl shadow-sm transition-all duration-300 hover:border-teal hover:shadow-lg">
+                      <article className="flex h-full flex-col border border-border bg-white rounded-xl shadow-sm transition-all duration-300 hover:border-primary hover:shadow-lg">
                         <div className="mb-4 flex items-center gap-3">
                           <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-warm text-foreground"><CalendarDays className="h-5 w-5" aria-hidden="true" /></span>
                           <div><p className="font-sans text-xs text-muted-foreground">{t.tours.groupJoining}</p><p className="font-sans text-sm font-semibold text-foreground">{date}</p></div>
                         </div>
                         <h3 className="font-sans font-semibold text-lg leading-snug text-foreground">{gt.safari_name}</h3>
                         <p className="mt-3 flex-1 font-sans text-sm leading-6 text-muted-foreground">{summary}</p>
-                        <button type="button" onClick={() => openBooking(gt.safari_name)} className="mt-auto inline-flex items-center justify-center gap-2 bg-teal px-4 py-3 font-sans text-sm font-semibold text-white hover:bg-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-all">
+                        <button type="button" onClick={() => openBooking(gt.safari_name)} className="mt-auto inline-flex items-center justify-center gap-2 bg-teal px-4 py-3 font-sans text-sm font-semibold text-white hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-all">
                           {t.inquiryStatus.requestToJoin} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </button>
                       </article>
@@ -168,13 +168,13 @@ function ToursPageInner() {
           <TabsContent value="private" className="mt-0 focus-visible:outline-none">
             {programsLoading ? (
               <div className="flex min-h-[60vh] flex-col items-center justify-center gap-6 pt-20">
-                <LionWithJeepLoader />
+                <SafariJeepLoader />
                 <p className="font-sans text-sm text-muted-foreground">Loading safari itineraries…</p>
               </div>
             ) : programs.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-border bg-white px-5 py-16 text-center sm:py-20">
                 <p className="font-sans text-sm leading-6 text-muted-foreground">{t.tours.noOpenDepartures}</p>
-                <Link href="/contact" className="mt-6 inline-flex items-center justify-center gap-2 bg-teal px-5 py-3 font-sans text-sm font-semibold text-white hover:bg-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                <Link href="/contact" className="mt-6 inline-flex items-center justify-center gap-2 bg-teal px-5 py-3 font-sans text-sm font-semibold text-white hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                   {t.nav.contact} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -184,7 +184,7 @@ function ToursPageInner() {
                 {programs[0] && (
                   <article
                     key={programs[0].id}
-                    className="lg:col-span-2 lg:row-span-2 group relative overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-teal hover:shadow-lg"
+                    className="lg:col-span-2 lg:row-span-2 group relative overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-primary hover:shadow-lg"
                   >
                     <div className="relative h-[320px] lg:h-[520px] overflow-hidden">
                       <Link href={`/safaris/${safariRouteSlug(programs[0])}`} className="block h-full w-full">
@@ -213,7 +213,7 @@ function ToursPageInner() {
                         <h3 className="font-sans font-semibold text-lg text-foreground">{getLocalizedSafari(programs[0], locale as SafariLocale).name}</h3>
                         <Link
                           href={`/safaris/${safariRouteSlug(programs[0])}`}
-                          className="text-sm font-semibold text-teal hover:text-teal transition-colors"
+                          className="text-sm font-semibold text-teal hover:text-primary transition-colors"
                         >
                           View details <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
@@ -234,7 +234,7 @@ function ToursPageInner() {
                   const content = getLocalizedSafari(s, locale as SafariLocale);
                   return (
                     <AnimateOnScroll key={s.id} direction="up" delay={staggerDelay(i)}>
-                      <article className="group relative overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-teal/50 hover:shadow-md">
+                      <article className="group relative overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-primary/50 hover:shadow-md">
                         <div className="relative h-[200px] overflow-hidden">
                           <Link href={`/safaris/${safariRouteSlug(s)}`} className="block h-full w-full">
                             <Image
@@ -255,7 +255,7 @@ function ToursPageInner() {
                             <h3 className="font-sans font-semibold text-base text-foreground">{content.name}</h3>
                             <Link
                               href={`/safaris/${safariRouteSlug(s)}`}
-                              className="text-xs font-semibold text-teal hover:text-teal transition-colors"
+                              className="text-xs font-semibold text-teal hover:text-primary transition-colors"
                             >
                               View <ArrowRight className="h-3 w-3" />
                             </Link>
@@ -288,7 +288,7 @@ function ToursPageInner() {
                   const content = getLocalizedExcursion(e, locale as SupportedLocale);
                   return (
                     <AnimateOnScroll key={e.id} direction="up" delay={staggerDelay(i)}>
-                      <article className="group relative overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-teal hover:shadow-md">
+                      <article className="group relative overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-primary hover:shadow-md">
                         <div className="relative h-[200px] overflow-hidden">
                           <Link href={`/excursions/${e.id}`} prefetch aria-label={`${t.excursions.viewExcursion}: ${content.name}`} className="block h-full w-full">
                             <Image src={e.image} alt={content.name} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -297,7 +297,7 @@ function ToursPageInner() {
                         </div>
                         <div className="p-5">
                           <h3 className="font-sans font-semibold text-base text-foreground mb-2">
-                            <Link href={`/excursions/${e.id}`} prefetch className="hover:text-teal transition-colors">{content.name}</Link>
+                            <Link href={`/excursions/${e.id}`} prefetch className="hover:text-primary transition-colors">{content.name}</Link>
                           </h3>
                           <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
                             <Link href={`/excursions/${e.id}`} prefetch className="inline-flex min-h-11 items-center gap-1.5 font-sans text-sm font-semibold text-foreground underline decoration-border decoration-2 underline-offset-4 hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">

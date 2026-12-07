@@ -76,7 +76,7 @@ export default function AboutPageClient() {
         <div className="container-premium">
           <div className="grid sm:grid-cols-3 gap-6">
             {values.map(({ icon: Icon, key }) => (
-              <div key={key} className="p-7 rounded-xl border border-border bg-white flex flex-col items-center text-center transition-all duration-300 hover:border-teal hover:shadow-sm">
+              <div key={key} className="p-7 rounded-xl border border-border bg-white flex flex-col items-center text-center transition-all duration-300 hover:border-primary hover:shadow-sm">
                 <div className="w-12 h-12 rounded-full bg-teal/10 flex items-center justify-center mb-4"><Icon className="w-6 h-6 text-teal" /></div>
                 <h3 className="font-sans font-semibold text-lg text-foreground mb-2">{aboutPage.values[key].title}</h3>
                 <p className="font-sans text-sm text-foreground leading-relaxed">{aboutPage.values[key].body}</p>
@@ -91,7 +91,7 @@ export default function AboutPageClient() {
           <h2 className="font-sans font-semibold text-2xl sm:text-3xl text-foreground text-center mb-10">{aboutPage.setsApartTitle}</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {setsApart.map(({ icon: Icon, key }) => (
-              <div key={key} className="p-6 rounded-xl border border-border bg-white flex flex-col items-start transition-all duration-300 hover:border-teal hover:shadow-sm">
+              <div key={key} className="p-6 rounded-xl border border-border bg-white flex flex-col items-start transition-all duration-300 hover:border-primary hover:shadow-sm">
                 <Icon className="w-6 h-6 text-teal mb-3" />
                 <h3 className="font-sans font-semibold text-base text-foreground mb-1.5">{aboutPage.setsApart[key].title}</h3>
                 <p className="font-sans text-sm text-foreground leading-relaxed">{aboutPage.setsApart[key].body}</p>
@@ -110,7 +110,7 @@ export default function AboutPageClient() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
             {whyTravel.map(({ icon: Icon, titleKey, bodyKey }) => (
-              <article key={titleKey} className="p-6 rounded-xl border border-border bg-white flex flex-col items-start text-center transition-all duration-300 hover:border-teal hover:shadow-sm">
+              <article key={titleKey} className="p-6 rounded-xl border border-border bg-white flex flex-col items-start text-center transition-all duration-300 hover:border-primary hover:shadow-sm">
                 <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-teal text-white mx-auto"><Icon className="h-6 w-6" /></div>
                 <h3 className="mb-2 font-sans text-lg font-semibold leading-snug text-foreground">{t.about[titleKey as keyof typeof t.about] as string}</h3>
                 <p className="font-sans text-sm leading-6 text-foreground/75">{t.about[bodyKey as keyof typeof t.about] as string}</p>
@@ -126,7 +126,7 @@ export default function AboutPageClient() {
           <p className="font-sans text-muted-foreground text-sm text-center max-w-xl mx-auto mb-10">{aboutPage.guidesIntro}</p>
           <div className="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
             {guideQualities.map(({ icon: Icon, key }) => (
-              <div key={key} className="p-6 rounded-xl border border-border bg-white flex flex-col items-center text-center transition-all duration-300 hover:border-teal hover:shadow-sm"><Icon className="w-8 h-8 mx-auto text-teal mb-4" /><h3 className="font-sans font-semibold text-base text-foreground mb-1.5">{aboutPage.guides[key].title}</h3><p className="font-sans text-sm text-muted-foreground">{aboutPage.guides[key].body}</p></div>
+              <div key={key} className="p-6 rounded-xl border border-border bg-white flex flex-col items-center text-center transition-all duration-300 hover:border-primary hover:shadow-sm"><Icon className="w-8 h-8 mx-auto text-teal mb-4" /><h3 className="font-sans font-semibold text-base text-foreground mb-1.5">{aboutPage.guides[key].title}</h3><p className="font-sans text-sm text-muted-foreground">{aboutPage.guides[key].body}</p></div>
             ))}
           </div>
         </div>

@@ -8,7 +8,7 @@ import { MapPin, Plane, CarFront, Clock, Ticket, UserRound, ArrowUpRight, Chevro
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import PageShell from '@/components/PageShell';
-import { LionWithJeepLoader } from '@/components/loading';
+import { BoardingPassLoader } from '@/components/loading';
 
 const BookingModal = dynamic(() => import('@/components/BookingModal'), { ssr: false });
 
@@ -103,7 +103,7 @@ export default function TransfersPageClient() {
     return (
       <PageShell>
         <main className="min-h-[70vh] flex flex-col items-center justify-center pt-20">
-          <LionWithJeepLoader />
+          <BoardingPassLoader />
           <p className="font-sans text-sm text-muted-foreground">Preparing your transfer options…</p>
         </main>
         {isBookingOpen && (
@@ -237,7 +237,7 @@ export default function TransfersPageClient() {
                       'group relative flex flex-col overflow-hidden rounded-xl border border-border bg-white transition-all duration-300',
                       isFeatured
                         ? 'lg:col-span-2 border-teal shadow-sm'
-                        : 'hover:border-teal/50 hover:shadow-md',
+                        : 'hover:border-primary/50 hover:shadow-md',
                     )}
                   >
                     <div className="relative h-48 overflow-hidden">
@@ -293,9 +293,9 @@ export default function TransfersPageClient() {
                 return (
                   <article
                     key={service.title}
-                    className="p-6 rounded-xl border border-border bg-white flex flex-col items-start hover:border-teal transition-colors group"
+                    className="p-6 rounded-xl border border-border bg-white flex flex-col items-start hover:border-primary transition-colors group"
                   >
-                    <div className="w-12 h-12 rounded-lg bg-teal/10 flex items-center justify-center mb-4 group-hover:bg-teal transition-colors">
+                    <div className="w-12 h-12 rounded-lg bg-teal/10 flex items-center justify-center mb-4 group-hover:bg-primary transition-colors">
                       <Icon className="w-5 h-5 text-teal group-hover:text-white" />
                     </div>
                     <h4 className="font-sans font-semibold text-base text-foreground mb-2">{service.title}</h4>

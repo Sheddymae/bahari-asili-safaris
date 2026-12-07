@@ -42,7 +42,7 @@ export default function DestinationsPage() {
               </p>
               <a
                 href="#destination-grid"
-                className="btn-pill btn-pill-outline border-white text-white hover:bg-white hover:text-foreground flex items-center justify-center gap-2"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/70 px-7 py-3.5 font-sans text-[0.9375rem] font-semibold text-white transition-colors hover:bg-white hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
               >
                 {t.destinationsPage.explore} <ArrowRight className="h-4 w-4" />
               </a>
@@ -73,7 +73,7 @@ export default function DestinationsPage() {
               {destinations[0] && (
                 <article
                   key={destinations[0].slug}
-                  className="lg:col-span-2 lg:row-span-2 group relative overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-teal hover:shadow-lg"
+                  className="lg:col-span-2 lg:row-span-2 group relative overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-primary hover:shadow-lg"
                 >
                   <div className="relative h-[320px] lg:h-[520px] overflow-hidden">
                     <Link href={`/destinations/${destinations[0].slug}`} prefetch className="block h-full w-full">
@@ -102,7 +102,7 @@ export default function DestinationsPage() {
                       <h3 className="font-sans font-semibold text-lg text-foreground">{destinations[0].name}</h3>
                       <Link
                         href={`/destinations/${destinations[0].slug}`}
-                        className="text-sm font-semibold text-teal hover:text-teal transition-colors"
+                        className="text-sm font-semibold text-teal hover:text-primary transition-colors"
                       >
                         Explore <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
@@ -123,7 +123,7 @@ export default function DestinationsPage() {
                 const content = getExpandedLocalizedDestination(getLocalizedDestination(d, locale), locale);
                 return (
                   <AnimateOnScroll key={d.slug} direction="up" delay={staggerDelay(i)}>
-                    <article className="group relative overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-teal/50 hover:shadow-md">
+                    <article className="group relative overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-primary/50 hover:shadow-md">
                       <div className="relative h-[200px] overflow-hidden">
                         <Link href={`/destinations/${d.slug}`} prefetch className="block h-full w-full">
                           <Image
@@ -147,7 +147,7 @@ export default function DestinationsPage() {
                           <h3 className="font-sans font-semibold text-base text-foreground">{content.name}</h3>
                           <Link
                             href={`/destinations/${d.slug}`}
-                            className="text-xs font-semibold text-teal hover:text-teal transition-colors"
+                            className="text-xs font-semibold text-teal hover:text-primary transition-colors"
                           >
                             Explore <ArrowRight className="h-3 w-3" />
                           </Link>

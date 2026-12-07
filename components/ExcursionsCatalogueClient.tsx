@@ -52,7 +52,7 @@ export default function ExcursionsCatalogueClient({ excursions }: { excursions: 
               <p className="font-sans text-white/80 text-lg leading-relaxed mb-8 max-w-lg">
                 {t.excursions.subtitle}
               </p>
-              <a href="#excursion-grid" className="btn-pill btn-pill-outline border-white text-white hover:bg-white hover:text-foreground flex items-center justify-center gap-2">
+              <a href="#excursion-grid" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/70 px-7 py-3.5 font-sans text-[0.9375rem] font-semibold text-white transition-colors hover:bg-white hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2">
                 {t.nav.excursions} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
@@ -86,7 +86,7 @@ export default function ExcursionsCatalogueClient({ excursions }: { excursions: 
                 {excursions[0] && (
                   <article
                     key={excursions[0].id}
-                    className="lg:col-span-2 lg:row-span-2 group relative overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-teal hover:shadow-lg"
+                    className="lg:col-span-2 lg:row-span-2 group relative overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-primary hover:shadow-lg"
                   >
                     <div className="relative h-[320px] lg:h-[520px] overflow-hidden">
                       <Link href={`/excursions/${excursions[0].id}`} prefetch className="block h-full w-full">
@@ -121,7 +121,7 @@ export default function ExcursionsCatalogueClient({ excursions }: { excursions: 
                         </h3>
                         <Link
                           href={`/excursions/${excursions[0].id}`}
-                          className="text-sm font-semibold text-teal hover:text-teal transition-colors"
+                          className="text-sm font-semibold text-teal hover:text-primary transition-colors"
                         >
                           Explore <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
@@ -145,7 +145,7 @@ export default function ExcursionsCatalogueClient({ excursions }: { excursions: 
                   const Icon = categoryIcon[e.category as keyof typeof categoryIcon] || Compass;
                   return (
                     <AnimateOnScroll key={e.id} direction="up" delay={Math.min(index * 60, 300)}>
-                      <article className="group relative overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-teal/50 hover:shadow-md">
+                      <article className="group relative overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-primary/50 hover:shadow-md">
                         <div className="relative h-[200px] overflow-hidden">
                           <Link href={`/excursions/${e.id}`} prefetch className="block h-full w-full">
                             <Image src={e.image} alt={content.name} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -169,7 +169,7 @@ export default function ExcursionsCatalogueClient({ excursions }: { excursions: 
                             <h3 className="font-sans font-semibold text-base text-foreground">{content.name}</h3>
                             <Link
                               href={`/excursions/${e.id}`}
-                              className="text-xs font-semibold text-teal hover:text-teal transition-colors"
+                              className="text-xs font-semibold text-teal hover:text-primary transition-colors"
                             >
                               Explore <ArrowRight className="h-3 w-3" />
                             </Link>
