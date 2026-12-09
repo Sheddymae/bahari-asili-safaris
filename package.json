@@ -101,7 +101,7 @@
     "js-yaml@^4": "^4.3.2",
     "minimatch@^3": "^3.1.5",
     "minimatch@>=5": "^11.0.10",
-    "picomatch": "^2.3.2",
+    "picomatch@^2": "^2.3.2",
     "postcss": "^8.5.33",
     "postcss-selector-parser": "^6.1.5",
     "yaml": "^2.8.3",
