@@ -611,58 +611,27 @@ export async function POST(req: NextRequest) {
     const serviceRoleKey =
       process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-    const anonKey =
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
     if (!supabaseUrl) {
-      console.error(
-        'BOOKING ERROR: NEXT_PUBLIC_SUPABASE_URL is missing.',
-      );
-
+      console.error('BOOKING CONFIGURATION ERROR: NEXT_PUBLIC_SUPABASE_URL is missing.');
       return NextResponse.json(
-        {
-          success: false,
-          error:
-            'Booking service is temporarily unavailable. Please try again or WhatsApp us.',
-        },
-        { status: 500 },
+        { success: false, error: 'Booking service is temporarily unavailable. Please contact us on WhatsApp.' },
+        { status: 503 },
       );
     }
 
-    /*
-     * Prefer the service-role key.
-     *
-     * If it is not configured, fall back to the public
-     * anonymous key. This allows guest bookings to work
-     * when Supabase has a public INSERT policy on bookings.
-     */
-    const supabaseKey = serviceRoleKey || anonKey;
-
-    if (!supabaseKey) {
-      console.error(
-        'BOOKING ERROR: No Supabase key is configured.',
-      );
-
+    if (!serviceRoleKey) {
+      console.error('BOOKING CONFIGURATION ERROR: SUPABASE_SERVICE_ROLE_KEY is missing.');
       return NextResponse.json(
-        {
-          success: false,
-          error:
-            'Booking service is temporarily unavailable. Please try again or WhatsApp us.',
-        },
-        { status: 500 },
+        { success: false, error: 'Booking service is temporarily unavailable. Please contact us on WhatsApp.' },
+        { status: 503 },
       );
     }
 
-    const supabase = createClient(
-      supabaseUrl,
-      supabaseKey,
-      {
-        auth: {
-          autoRefreshToken: false,
-          persistSession: false,
-        },
-      },
-    );
+    // Reservation writes and follow-up updates must use the server-only
+    // service-role client. The public anon key is intentionally restricted by
+    // the production RLS policies and cannot safely create/update reservations
+    // for both guests and signed-in customers.
+    const supabase = getSupabaseAdmin();
 
     // ----------------------------------------------
     // GENERATE UNIQUE BOOKING REFERENCE
