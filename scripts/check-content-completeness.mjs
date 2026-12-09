@@ -21,7 +21,17 @@ const core = loadTypeScript('lib/tours-data.ts');
 const additions = loadTypeScript('lib/safari-catalogue-additions.ts');
 const regional = loadTypeScript('lib/regional-safaris.ts');
 const format = loadTypeScript('lib/format.ts');
-const { buildProgramGuide } = loadTypeScript('lib/program-guide.ts', { './tours-data': core, './format': format });
+const pricingGenerated = loadTypeScript('lib/pricing-2027.generated.ts');
+const safariSlugs = loadTypeScript('lib/safari-slugs.ts');
+const pricing = loadTypeScript('lib/pricing-2027.ts', {
+  '@/lib/safari-slugs': safariSlugs,
+  '@/lib/pricing-2027.generated': pricingGenerated,
+});
+const { buildProgramGuide } = loadTypeScript('lib/program-guide.ts', {
+  './tours-data': core,
+  './format': format,
+  './pricing-2027': pricing,
+});
 const { contentComplete } = loadTypeScript('lib/content-completeness.ts');
 
 const safaris = [...core.safaris, ...additions.safariCatalogueAdditions, ...regional.regionalSafaris];
