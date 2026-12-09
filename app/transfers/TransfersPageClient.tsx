@@ -9,6 +9,10 @@ import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import PageShell from '@/components/PageShell';
 import { BoardingPassLoader } from '@/components/loading';
+import { TRANSFER_PRICES, JKIA_FLY_DRIVE } from '@/lib/pricing-2027';
+import { getPricingCopy } from '@/lib/pricing-i18n';
+import { TransferPricingSection, JkiaFlyDriveCard } from '@/components/pricing/TransferPricingSection';
+import { PricesPolicies } from '@/components/pricing/PricesPolicies';
 
 const BookingModal = dynamic(() => import('@/components/BookingModal'), { ssr: false });
 
@@ -79,6 +83,7 @@ const TRANSFER_SERVICES: TransferService[] = [
 export default function TransfersPageClient() {
   const { t, locale, isRTL } = useLanguage();
   const tr = t.transfers;
+  const pricingCopy = getPricingCopy(locale);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedTransfer, setSelectedTransfer] = useState<string>('');
   const [loading, setLoading] = useState(false);
@@ -276,6 +281,23 @@ export default function TransfersPageClient() {
                 );
               })}
             </div>
+          </div>
+        </section>
+
+        {/* ===== TRANSFER PRICING ===== */}
+        <section id="pricing" className="bg-warm section-lg border-t border-border scroll-mt-20">
+          <div className="container-premium">
+            <div className="max-w-2xl mb-10">
+              <h2 className="font-sans font-semibold text-2xl text-foreground mb-2">{pricingCopy.transferPricingTitle}</h2>
+              <p className="font-sans text-muted-foreground">{pricingCopy.transferPricingLead}</p>
+            </div>
+            <div className="grid gap-6 lg:grid-cols-2">
+              {TRANSFER_PRICES.map((record) => (
+                <TransferPricingSection key={record.code} record={record} locale={locale} />
+              ))}
+              <JkiaFlyDriveCard record={JKIA_FLY_DRIVE} locale={locale} />
+            </div>
+            <PricesPolicies locale={locale} className="mt-10" />
           </div>
         </section>
 

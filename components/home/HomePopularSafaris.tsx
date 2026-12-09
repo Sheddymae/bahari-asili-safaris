@@ -10,6 +10,10 @@ import { Container, Section, SectionHeader } from '@/components/design-system';
 import { useHomeCopy } from './useHomeCopy';
 import { useSafariCatalogue } from './useSafariCatalogue';
 import { safariRouteSlug } from '@/lib/safari-slugs';
+import { resolveSafariPrice, safariStartingPrice } from '@/lib/pricing-2027';
+import { PriceFrom } from '@/components/pricing/PriceFrom';
+
+const fromPrice = (safari: { id: string }) => safariStartingPrice(resolveSafariPrice(safari));
 
 export default function HomePopularSafaris({ onBook }: { onBook: (name?: string) => void }) {
   const { c, locale, unit } = useHomeCopy();
@@ -90,6 +94,7 @@ export default function HomePopularSafaris({ onBook }: { onBook: (name?: string)
                 <p className="font-sans text-sm text-muted-foreground leading-relaxed mb-6 line-clamp-2">
                   {getLocalizedSafari(featured[0], safariLocale).parks.slice(0, 3).join(' · ')}
                 </p>
+                <PriceFrom amount={fromPrice(featured[0])} locale={safariLocale} className="mb-4" />
                 <div className="flex flex-col gap-3">
                   <Link
                     href={`/safaris/${safariRouteSlug(featured[0])}`}
@@ -150,6 +155,7 @@ export default function HomePopularSafaris({ onBook }: { onBook: (name?: string)
                   <p className="font-sans text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-2">
                     {safari.parks.slice(0, 3).join(' · ')}
                   </p>
+                  <PriceFrom amount={fromPrice(safari)} locale={safariLocale} size="sm" className="mb-4" />
                   <div className="flex flex-col gap-2">
                     <Link
                       href={`/safaris/${safariRouteSlug(safari)}`}

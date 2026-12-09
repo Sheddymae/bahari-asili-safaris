@@ -1,5 +1,6 @@
 import { DEFAULT_INCLUDED, DEFAULT_EXCLUDED, type Safari } from './tours-data';
 import { pluralize } from './format';
+import { resolveSafariPrice, formatUsd } from './pricing-2027';
 
 /**
  * Single source of truth for the answer-first program content shown on every
@@ -10,8 +11,11 @@ import { pluralize } from './format';
  * packing tips) plus the general Kenya climate and health guidance verified
  * against CDC / NaTHNaC / Kenya Meteorological Department sources in
  * November 2026. Nothing is invented: where the business has not published a
- * value (fixed from-price, minimum age, maximum group size, step-free access)
+ * value (minimum age, maximum group size, step-free access)
  * the guide says so and the owner TODO is listed in the report.
+ *
+ * Prices come from the 2027 workbook via `pricing-2027.ts`; the guide never
+ * invents a figure and renders "On request" when the source value is missing.
  */
 
 export type SeasonRating = 'Excellent' | 'Good' | 'Fair' | 'Not ideal';
@@ -401,7 +405,7 @@ function seasonExtras(region: Region): string[] {
 function answerCapsule(safari: Safari, region: Region, best: string): string {
   const highlights = safari.highlights.slice(0, 2).join(' and ');
   const who = (safari.activityLevel ?? 3) >= 4 ? 'travellers comfortable with a more active safari programme' : 'couples, families and small groups';
-  return `The ${safari.name} is a ${safari.days}-day, ${safari.nights}-night private safari from ${endpoints(safari).start} visiting ${safari.parks.join(', ')}. It suits ${who}, with ${highlights} among the highlights. Prices are quoted per trip. The most reliable months are ${best}, when ${regionLabel(region)} is usually dry.`;
+  return `The ${safari.name} is a ${safari.days}-day, ${safari.nights}-night private safari from ${endpoints(safari).start} visiting ${safari.parks.join(', ')}. It suits ${who}, with ${highlights} among the highlights. Prices are published per person sharing, with low-season (January–June) and high-season (July–December) rates. The most reliable months are ${best}, when ${regionLabel(region)} is usually dry.`;
 }
 
 function bestTime(safari: Safari, region: Region): ProgramGuide['bestTime'] {
@@ -427,7 +431,7 @@ function bestTime(safari: Safari, region: Region): ProgramGuide['bestTime'] {
 function costSection(safari: Safari): ProgramGuide['cost'] {
   const includes = safari.included?.length ? safari.included : DEFAULT_INCLUDED;
   const excludes = safari.excluded?.length ? safari.excluded : DEFAULT_EXCLUDED;
-  const capsule = `Bahari Asili quotes the ${safari.name} per trip rather than per seat. The figure depends on your dates, lodge or camp tier, the number of travellers and children’s ages, so no fixed from-price is published. Ask for a dated quote and you receive a written breakdown of accommodation, park fees, vehicle and guide before you commit.`;
+  const capsule = `Bahari Asili publishes 2027 prices for the ${safari.name} per person sharing, with low-season (January–June) and high-season (July–December) rates for 2, 4 or 6 guests. The Safari Pricing section shows the exact figures for this itinerary. Children aged 3–11 sharing with two adults pay 75% of the adult price, and children under 3 travel free. Park fees or supplier rate changes can still affect the final quote.`;
   return {
     capsule,
     includes,
@@ -440,9 +444,9 @@ function costSection(safari: Safari): ProgramGuide['cost'] {
       'Optional extras such as a hot-air balloon, extra park days or domestic flights.',
     ],
     highSeasonNote:
-      'High season in Kenya is roughly July–October and the Christmas/New Year period; April–May and November are normally the lowest-priced months. These are market patterns, not a published price list — confirm current rates with the team.',
+      'Published seasons: low season runs 1 January–30 June and high season 1 July–31 December, with a festive supplement possible from 20 December–5 January. These 2027 prices are subject to change if park fees or supplier rates change.',
     todo:
-      'TODO(owner): publish a reviewed “from” price per programme, currency, per-person/sharing basis and the date the price was last checked. Until then the site correctly says prices are quoted per trip.',
+      'Owner approval: the 2027 rates are imported from the draft price workbook. Confirm the workbook is final before publication and re-run `npm run prices:import` after any change.',
   };
 }
 
@@ -542,7 +546,7 @@ function faqsFor(safari: Safari, guide: Omit<ProgramGuide, 'faqs'>): GuideFaq[] 
   return [
     {
       q: `How much does the ${safari.name} cost?`,
-      a: `The safari is quoted per trip, not per seat. The quote depends on travel dates, accommodation choice, group size and children’s ages. Ask for a written quote and itemised breakdown before confirming.`,
+      a: `Published 2027 prices are per person sharing, with low-season (January–June) and high-season (July–December) rates for 2, 4 or 6 guests. The Safari Pricing section shows the figures for this itinerary, and children aged 3–11 sharing with two adults pay 75%. Ask for a written quote to confirm the final total for your dates and group.`,
     },
     {
       q: `Where does the ${safari.name} start and finish?`,
@@ -574,6 +578,9 @@ export function buildProgramGuide(safari: Safari): ProgramGuide {
   const excellent = time.months.filter((m) => m.rating === 'Excellent').map((m) => m.month);
   const bestMonths = excellent.length ? excellent.slice(0, 3).join(', ') : 'January to February and June to October';
   const cost = costSection(safari);
+  const priceRecord = resolveSafariPrice(safari);
+  const fromPrice = priceRecord ? priceRecord.low.p6 : null;
+  const fromPriceLabel = formatUsd(fromPrice);
   const children = childrenSection(safari, region);
   const mobility = mobilitySection(safari);
   const packing = packingSection(safari, region);
@@ -592,15 +599,15 @@ export function buildProgramGuide(safari: Safari): ProgramGuide {
     pace: paceLabel(safari.activityLevel ?? 3),
     activityLevel: safari.activityLevel ?? 3,
     comfortLevel: safari.comfortLevel ?? 3,
-    priceBasis: 'Quoted per trip — not per seat; no published from-price',
-    priceFrom: null,
+    priceBasis: 'Per person sharing — 2027 low-season and high-season rates',
+    priceFrom: fromPrice,
     currency: 'USD',
     answerCapsule: answerCapsule(safari, region, bestMonths),
     quickFacts: [
       { label: 'Duration', value: `${safari.days} ${pluralize(safari.days, 'day')} / ${safari.nights} ${pluralize(safari.nights, 'night')}` },
       { label: 'Start / finish', value: `${start} → ${end}` },
       { label: 'Parks and reserves', value: safari.parks.join(', ') },
-      { label: 'Price', value: 'Quoted per trip — no fixed from-price published' },
+      { label: 'Price', value: fromPriceLabel ? `From ${fromPriceLabel} per person sharing (low season, 6 guests)` : 'On request' },
       { label: 'Group type', value: safari.private ? 'Private departure' : 'Private or small group — confirm at booking' },
       { label: 'Pace', value: paceLabel(safari.activityLevel ?? 3) },
       { label: 'Best months', value: time.headline.replace(/^Best months: /, '').replace(/\.$/, '') },

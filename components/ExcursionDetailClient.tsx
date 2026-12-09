@@ -9,6 +9,9 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { type Excursion, excursions } from '@/lib/tours-data';
 import { getLocalizedExcursion, type SupportedLocale } from '@/lib/excursion-content-i18n';
 import { excursionExperienceContent } from '@/lib/excursion-experience-content';
+import { getExcursionPriceById } from '@/lib/pricing-2027';
+import { ExcursionPricingPanel } from '@/components/pricing/ExcursionPricingPanel';
+import { PricesPolicies } from '@/components/pricing/PricesPolicies';
 
 const ctaCopy: Record<Exclude<SupportedLocale, 'en'>, { title: string; description: string }> = {
   it: { title: 'Richiedi informazioni su questa escursione', description: 'Indicaci le date e il numero di partecipanti: confermeremo la disponibilità e potremo suggerire un safari da abbinare.' },
@@ -31,6 +34,7 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
     ? { title: ee.askAboutExcursion.replace('this excursion', content.name), description: 'Tell us your dates and group size — we’ll confirm availability and, if useful, suggest a safari to pair it with.' }
     : ctaCopy[locale as Exclude<SupportedLocale, 'en'>];
   const related = excursions.filter((e) => e.category === excursion.category && e.id !== excursion.id).slice(0, 3);
+  const priceRecord = getExcursionPriceById(excursion.id);
 
   return (
     <>
@@ -52,6 +56,8 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
         <div className="container-premium section-lg">
           {content.startingLocation && <div className="flex items-center gap-2 mb-8 text-muted-foreground font-sans text-sm"><MapPin className="w-4 h-4 text-muted-foreground" />{content.startingLocation}</div>}
           <div className="flex flex-wrap gap-2 mb-10">{content.highlights.map((h, i) => <span key={i} className="bg-warm text-foreground font-sans text-sm px-3 py-1.5 rounded-full border border-border">{h}</span>)}</div>
+
+          {priceRecord && <ExcursionPricingPanel record={priceRecord} locale={locale} duration={content.duration} className="mb-10" />}
 
           {rich?.story && <div className="mb-12 rounded-xl border border-border bg-white p-6 sm:p-8 shadow-sm">
             <div className="flex items-center gap-2 mb-4"><BookOpen className="w-5 h-5 text-teal" /><h2 className="font-sans font-semibold text-xl text-foreground">The story behind the experience</h2></div>
@@ -75,6 +81,8 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
           </div>
 
           <div className="mb-12 p-6 rounded-xl border border-border bg-white shadow-sm"><div className="flex items-center gap-2 mb-3"><Info className="w-5 h-5 text-teal" /><h3 className="font-sans font-semibold text-base text-foreground">{ee.goodToKnow}</h3></div><ul className="space-y-2">{goodToKnow.map((line, i) => <li key={i} className="font-sans text-sm text-foreground leading-relaxed">{line}</li>)}</ul></div>
+
+          <PricesPolicies locale={locale} className="mb-12" />
 
           <div className="bg-teal rounded-xl p-8 sm:p-10 text-center shadow-sm"><h3 className="font-sans font-semibold text-2xl text-white mb-3">{cta.title}</h3><p className="font-sans text-white/90 text-sm mb-6 max-w-lg mx-auto">{cta.description}</p><Link href={`/booking?tour=${encodeURIComponent(excursion.id)}`} className="btn-pill btn-pill-orange flex items-center justify-center gap-2">{ee.requestThisExcursion} <ChevronRight className="h-4 w-4" aria-hidden="true" /></Link></div>
 

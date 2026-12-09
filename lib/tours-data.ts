@@ -43,7 +43,7 @@ export interface Safari {
 
 // Legacy comfort and price-tier fields are retained for backwards compatibility
 // with existing catalogue/admin records. Do not display inferred price tiers:
-// the public pricing basis is quoted per trip until the owner approves figures.
+// public prices come from the 2027 workbook via `lib/pricing-2027.ts`.
 export function getPriceTier(safari: Pick<Safari, 'priceTier' | 'comfortLevel'>): 'budget' | 'mid-range' | 'luxury' {
   if (safari.priceTier) return safari.priceTier;
   const c = safari.comfortLevel ?? 3;

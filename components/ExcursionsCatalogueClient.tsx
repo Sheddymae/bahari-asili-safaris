@@ -8,6 +8,12 @@ import AnimateOnScroll from '@/components/AnimateOnScroll';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { Excursion } from '@/lib/tours-data';
 import { getLocalizedExcursion, type SupportedLocale } from '@/lib/excursion-content-i18n';
+import { getExcursionPriceById, excursionStartingPrice } from '@/lib/pricing-2027';
+import { PriceFrom } from '@/components/pricing/PriceFrom';
+
+function fromPrice(excursion: { id: string }): number | null {
+  return excursionStartingPrice(getExcursionPriceById(excursion.id));
+}
 
 export default function ExcursionsCatalogueClient({ excursions }: { excursions: Excursion[] }) {
   const { t, locale } = useLanguage();
@@ -129,6 +135,7 @@ export default function ExcursionsCatalogueClient({ excursions }: { excursions: 
                       <p className="font-sans text-sm text-muted-foreground leading-relaxed mb-6 line-clamp-2">
                         {getLocalizedExcursion(excursions[0], locale as SupportedLocale).description}
                       </p>
+                      <PriceFrom amount={fromPrice(excursions[0])} locale={locale} className="mb-4" />
                       <Link
                         href={`/excursions/${excursions[0].id}`}
                         className="btn-pill btn-pill-teal w-full flex items-center justify-center gap-2"
@@ -175,6 +182,7 @@ export default function ExcursionsCatalogueClient({ excursions }: { excursions: 
                             </Link>
                           </div>
                           <p className="font-sans text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-2">{content.description}</p>
+                          <PriceFrom amount={fromPrice(e)} locale={locale} size="sm" className="mb-4" />
                           <Link
                             href={`/excursions/${e.id}`}
                             className="btn-pill btn-pill-teal w-full flex items-center justify-center gap-2 text-xs"

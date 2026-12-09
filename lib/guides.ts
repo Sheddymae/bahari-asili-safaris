@@ -34,17 +34,17 @@ export const hubGuides: HubGuide[] = [
     description:
       'How Kenya safari prices are built, what changes the number, what is normally included and how to compare quotes from Watamu, Tsavo, Amboseli and the Masai Mara.',
     answerCapsule:
-      'A Kenya safari is priced per trip, not per seat. The number depends on the number of days and park fees, the lodge tier, how many travellers share the vehicle and guide, the season and children’s ages. Bahari Asili quotes each itinerary individually and sends a written breakdown before you commit.',
+      'A Kenya safari is priced per person sharing, with published 2027 rates for 2, 4 or 6 guests. The number depends on the number of days and park fees, the lodge tier, how many travellers share the vehicle and guide, the season and children’s ages. Bahari Asili shows a low-season and high-season price for each itinerary and still sends a written breakdown before you commit.',
     intro: [
       'Kenya safari pricing looks opaque because almost every operator quotes privately. Two travellers can compare the same four-day Tsavo itinerary and see very different totals, not because one is a bargain, but because the two quotes contain different lodges, different park-fee assumptions and different vehicle arrangements.',
-      'This page explains how the price is put together, so you can read a quote properly and compare like with like. It deliberately does not publish a from-price: Bahari Asili has not reviewed a fixed price list for publication, and an invented number would be worse than no number.',
+      'This page explains how the price is put together, so you can read a quote properly and compare like with like. Published 2027 prices are per person sharing, with a low-season rate (January–June) and a high-season rate (July–December) for 2, 4 or 6 guests.',
     ],
     sections: [
       {
-        heading: 'Why is there no fixed from-price on this site?',
+        heading: 'How are the published 2027 prices set?',
         paragraphs: [
-          'Park fees are set by the Kenya Wildlife Service and change by park and by season. Lodge and camp rates also move between high and green season, and a private safari shares one vehicle and guide across the group. A single headline figure would be wrong for most travellers.',
-          'What you can ask for, and should expect, is a dated quote with a line-by-line breakdown: accommodation, park fees, guide and vehicle, meals as listed, and any optional extras. That is the document to compare against another operator.',
+          'Park fees are set by the Kenya Wildlife Service and change by park and by season. Lodge and camp rates also move between high and green season, and a private safari shares one vehicle and guide across the group. That is why the site shows a low-season and a high-season figure rather than one headline number.',
+          'Each safari page lists the per-person price for 2, 4 and 6 guests in both seasons, plus the single supplement and any applicable resident or citizen rate. Ask for a dated quote and you still receive a line-by-line breakdown: accommodation, park fees, guide and vehicle, meals as listed, and any optional extras. That is the document to compare against another operator.',
         ],
       },
       {
@@ -68,6 +68,9 @@ export const hubGuides: HubGuide[] = [
       },
       {
         heading: 'When is a Kenya safari cheapest?',
+        paragraphs: [
+          'The published 2027 rate card uses two seasons: low season from 1 January to 30 June, and high season from 1 July to 31 December, with a festive supplement possible from 20 December to 5 January. The table below describes general market demand, which is why some low-season dates still feel busy.',
+        ],
         table: {
           caption: 'How the season usually affects price',
           head: ['Period', 'Demand', 'What it means for value'],
@@ -96,7 +99,7 @@ export const hubGuides: HubGuide[] = [
       {
         heading: 'How to get an accurate safari quote',
         paragraphs: [
-          'Bahari Asili quotes each itinerary individually, based on travel dates, route, accommodation and group size. Ask for a dated written quote with an itemised breakdown before you commit. The current website price basis is quoted per trip; no fixed from-price is published.',
+          'Bahari Asili prices each itinerary from its published 2027 rate card: per person sharing, low season (January–June) and high season (July–December) for 2, 4 or 6 guests. Ask for a dated written quote with an itemised breakdown before you commit. Prices are subject to change if park fees or supplier rates change.',
         ],
       },
     ],

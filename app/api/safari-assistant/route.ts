@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { safaris } from '@/lib/tours-data';
 import { checkRateLimit } from '@/lib/rate-limit';
+import { resolveSafariPrice, formatUsd } from '@/lib/pricing-2027';
 
 type Message = { role: 'user' | 'assistant'; content: string };
 const locales = ['en', 'it', 'fr', 'es', 'de', 'ar', 'zh', 'sw'] as const;
@@ -40,18 +41,25 @@ function getLocale(value: unknown): Locale {
 }
 
 function getCatalog() {
-  return safaris.map((s) => ({
-    id: s.id,
-    name: s.name,
-    days: s.days,
-    nights: s.nights,
-    parks: s.parks,
-    lodges: s.lodges,
-    tagline: s.tagline,
-    highlights: s.highlights,
-    itinerary: s.itinerary,
-    pricing: 'Quoted per trip; no public fixed price is available.',
-  }));
+  return safaris.map((s) => {
+    const price = resolveSafariPrice(s);
+    const from = price ? formatUsd(price.low.p6) : null;
+    const pricing = from
+      ? `From ${from} per person sharing (2027 low season, 6 guests). Low season January–June, high season July–December; children 3–11 pay 75%.`
+      : 'Price on request.';
+    return {
+      id: s.id,
+      name: s.name,
+      days: s.days,
+      nights: s.nights,
+      parks: s.parks,
+      lodges: s.lodges,
+      tagline: s.tagline,
+      highlights: s.highlights,
+      itinerary: s.itinerary,
+      pricing,
+    };
+  });
 }
 
 function normalizeMessages(value: unknown): Message[] {

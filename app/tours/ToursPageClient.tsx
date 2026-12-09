@@ -16,9 +16,24 @@ import { groupDepartureLabels } from '@/lib/group-departure-i18n';
 import { getLocalizedSafari, type SafariLocale } from '@/lib/safari-content-i18n';
 import { getLocalizedExcursion, type SupportedLocale } from '@/lib/excursion-content-i18n';
 import { safariRouteSlug } from '@/lib/safari-slugs';
+import {
+  resolveSafariPrice,
+  safariStartingPrice,
+  getExcursionPriceById,
+  excursionStartingPrice,
+} from '@/lib/pricing-2027';
+import { PriceFrom } from '@/components/pricing/PriceFrom';
 import { LionWithJeepLoader, SafariJeepLoader } from '@/components/loading';
 
 const BookingModal = dynamic(() => import('@/components/BookingModal'), { ssr: false });
+
+function safariFromPrice(safari: { id: string }): number | null {
+  return safariStartingPrice(resolveSafariPrice(safari));
+}
+
+function excursionFromPrice(excursion: { id: string }): number | null {
+  return excursionStartingPrice(getExcursionPriceById(excursion.id));
+}
 
 function isDayTrip(duration: string): boolean {
   const d = duration.toLowerCase();
@@ -219,6 +234,7 @@ function ToursPageInner() {
                         </Link>
                       </div>
                       <p className="font-sans text-sm text-muted-foreground leading-relaxed mb-6 line-clamp-2">{getLocalizedSafari(programs[0], locale as SafariLocale).parks.slice(0, 3).join(' · ')}</p>
+                      <PriceFrom amount={safariFromPrice(programs[0])} locale={locale} className="mb-4" />
                       <button
                         type="button"
                         onClick={() => openBooking(getLocalizedSafari(programs[0], locale as SafariLocale).name)}
@@ -261,6 +277,7 @@ function ToursPageInner() {
                             </Link>
                           </div>
                           <p className="font-sans text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-2">{content.parks.slice(0, 3).join(' · ')}</p>
+                          <PriceFrom amount={safariFromPrice(s)} locale={locale} size="sm" className="mb-4" />
                           <button
                             type="button"
                             onClick={() => openBooking(content.name)}
@@ -299,6 +316,7 @@ function ToursPageInner() {
                           <h3 className="font-sans font-semibold text-base text-foreground mb-2">
                             <Link href={`/excursions/${e.id}`} prefetch className="hover:text-primary transition-colors">{content.name}</Link>
                           </h3>
+                          <PriceFrom amount={excursionFromPrice(e)} locale={locale} size="sm" className="mb-3" />
                           <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
                             <Link href={`/excursions/${e.id}`} prefetch className="inline-flex min-h-11 items-center gap-1.5 font-sans text-sm font-semibold text-foreground underline decoration-border decoration-2 underline-offset-4 hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                               {t.excursions.viewExcursion}

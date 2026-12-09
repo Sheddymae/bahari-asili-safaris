@@ -9,9 +9,11 @@ function baseUrl(): string {
 
 /**
  * JSON-LD generated from the same ProgramGuide object that renders the visible
- * sections, so markup and visible content cannot drift. No Offer or rating is
- * emitted because the business publishes neither a fixed from-price nor
- * first-party verified reviews on the page.
+ * sections, so markup and visible content cannot drift. No Offer is emitted:
+ * TouristTrip does not accept `offers`, and collapsing six published
+ * group-size/season prices into one universal figure would misrepresent the
+ * pricing shown on the page. No rating is emitted because the business does not
+ * publish first-party verified reviews.
  */
 export default function ProgramStructuredData({ guide, safari }: { guide: ProgramGuide; safari: Safari }) {
   const site = baseUrl();

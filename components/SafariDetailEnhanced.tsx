@@ -19,6 +19,10 @@ import ItineraryWithMap from '@/components/ItineraryWithMap';
 import { LionWithJeepLoader } from '@/components/loading';
 import { resolveStops } from '@/lib/kenya-safari-locations';
 import { durationLabel } from '@/lib/format';
+import { resolveSafariPrice } from '@/lib/pricing-2027';
+import { getPricingCopy } from '@/lib/pricing-i18n';
+import { SafariPricingSection } from '@/components/pricing/SafariPricingSection';
+import { PricesPolicies } from '@/components/pricing/PricesPolicies';
 
 const WHATSAPP_NUMBER = '254101923355';
 
@@ -122,6 +126,8 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
   }
 
   const tt = t.tours;
+  const pricingCopy = getPricingCopy(locale);
+  const priceRecord = resolveSafariPrice(safari);
   const mappedDestinationSlugs = getRegionalSafariDestinationSlugs(safari.id);
   const safariDestinationSlugs: string[] = mappedDestinationSlugs.length > 0 ? mappedDestinationSlugs : safari.tabs;
   const relatedDestinations = destinations.filter(d => safariDestinationSlugs.includes(d.slug)).map(d => getLocalizedSafariDestination(d, locale));
@@ -193,6 +199,9 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
               {facts}
               <nav aria-label="Safari sections" className="sticky top-16 z-30 mb-8 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-white p-2 shadow-sm">
                 <a href="#itinerary" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{tt.itinerary}</a>
+                {priceRecord && (
+                  <a href="#pricing" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{pricingCopy.safariPricingTitle}</a>
+                )}
                 <a href="#cost" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{tt.included}</a>
                 <a href="#best-time" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{tt.bestTimeTitle}</a>
                 <a href="#prepare" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{tt.packing}</a>
@@ -201,6 +210,8 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
               </nav>
               <div className="mb-8"><h2 className="font-sans font-semibold text-xl text-foreground mb-3">{tt.whyTitle}</h2><p className="font-sans text-foreground text-base leading-relaxed">{answerCapsule || safari.tagline}</p></div>
               <div className="flex flex-wrap gap-2 mb-8">{safari.highlights.map((h, i) => <span key={i} className="bg-warm text-foreground font-sans text-sm px-3 py-1.5 rounded-full border border-border">{h}</span>)}</div>
+
+              {priceRecord && <SafariPricingSection record={priceRecord} locale={locale} className="mb-10" />}
 
               <section id="itinerary" className="mb-10 scroll-mt-28">
                 <h2 className="mb-3 font-sans font-semibold text-xl text-foreground">{tt.itinerary}</h2>
@@ -274,7 +285,8 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
           </div>
 
           {/* Bottom CTAs */}
-          <div className="mt-12 flex flex-col sm:flex-row gap-3">
+          <PricesPolicies locale={locale} className="mt-12" />
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <Link href={`/book?program=${encodeURIComponent(safari.id)}`} className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-5 py-4 font-sans font-semibold text-white shadow-sm hover:bg-primary-hover transition-all">
               {tt.bookNow} <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </Link>

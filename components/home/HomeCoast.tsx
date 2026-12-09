@@ -7,6 +7,11 @@ import { ArrowRight, Plane } from 'lucide-react';
 import { excursions, type Excursion } from '@/lib/tours-data';
 import { Container, Section, SectionHeader } from '@/components/design-system';
 import { useHomeCopy } from './useHomeCopy';
+import { getExcursionPriceById, excursionStartingPrice } from '@/lib/pricing-2027';
+import { PriceFrom } from '@/components/pricing/PriceFrom';
+
+const fromPrice = (excursion: { id: string }) =>
+  excursionStartingPrice(getExcursionPriceById(excursion.id));
 
 const FEATURED_IDS = ['safari-blu-mida', 'dolphin-turtle-swim', 'malindi-tour', 'gede-ruins'];
 const STATIC_AVAILABLE = excursions.filter((e) => !e.id.startsWith('safari-blu-'));
@@ -82,6 +87,7 @@ export default function HomeCoast() {
                 <p className="font-sans text-sm text-muted-foreground leading-relaxed mb-6 line-clamp-2">
                   {featured[0].duration}
                 </p>
+                <PriceFrom amount={fromPrice(featured[0])} locale={locale} className="mb-4" />
                 <Link
                   href={`/excursions/${featured[0].id}`}
                   className="btn-pill btn-pill-orange w-full flex items-center justify-center gap-2"
@@ -113,6 +119,7 @@ export default function HomeCoast() {
                 <div className="p-5">
                   <h3 className="font-sans font-semibold text-base text-foreground mb-2">{name}</h3>
                   <p className="font-sans text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-2">{excursion.duration}</p>
+                  <PriceFrom amount={fromPrice(excursion)} locale={locale} size="sm" className="mb-4" />
                   <Link
                     href={`/excursions/${excursion.id}`}
                     className="btn-pill btn-pill-orange w-full flex items-center justify-center gap-2 text-xs"

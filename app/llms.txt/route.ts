@@ -5,6 +5,7 @@ import { excursions } from '@/lib/tours-data';
 import { SITE_URL } from '@/lib/site';
 import { pluralize } from '@/lib/format';
 import { safariRouteSlug } from '@/lib/safari-slugs';
+import { resolveSafariPrice, formatUsd, getExcursionPriceById } from '@/lib/pricing-2027';
 
 
 export const dynamic = 'force-static';
@@ -22,7 +23,7 @@ export function GET() {
   lines.push('# Bahari Asili Safaris');
   lines.push('');
   lines.push(
-    '> Kenya safari and coast travel company based in Watamu, Kenya. Private safaris from the coast to Tsavo, Amboseli, Taita Hills, the Masai Mara and the Rift Valley, plus day excursions and airport transfers. Prices are quoted per trip.',
+    '> Kenya safari and coast travel company based in Watamu, Kenya. Private safaris from the coast to Tsavo, Amboseli, Taita Hills, the Masai Mara and the Rift Valley, plus day excursions and airport transfers. 2027 prices are published per person sharing, with low-season (January–June) and high-season (July–December) rates.',
   );
   lines.push('');
   lines.push('Contact: +254 101 923 355 (call or WhatsApp) · info@bahariasilisafaris.co.ke · Watamu, Kenya');
@@ -33,7 +34,10 @@ export function GET() {
   lines.push('## Programs');
   lines.push('');
   safaris.forEach((safari) => {
-    const description = `${safari.days} ${pluralize(safari.days, 'day')} / ${safari.nights} ${pluralize(safari.nights, 'night')} from ${safari.itinerary[0]?.title.split('→')[0].trim() || 'Watamu'} to ${safari.parks.join(', ')}. Quoted per trip.`;
+    const record = resolveSafariPrice(safari);
+    const from = record ? formatUsd(record.low.p6) : null;
+    const priceNote = from ? `From ${from} per person sharing (low season, 6 guests).` : 'Price on request.';
+    const description = `${safari.days} ${pluralize(safari.days, 'day')} / ${safari.nights} ${pluralize(safari.nights, 'night')} from ${safari.itinerary[0]?.title.split('→')[0].trim() || 'Watamu'} to ${safari.parks.join(', ')}. ${priceNote}`;
     const slug = safariRouteSlug(safari);
     lines.push(`- [${safari.name}](${site}/safaris/${slug}): ${description} Markdown: ${site}/programs/${slug}.md`);
   });
@@ -57,7 +61,10 @@ export function GET() {
   lines.push('');
   excursions
     .forEach((excursion) => {
-      lines.push(`- [${excursion.name}](${site}/excursions/${excursion.id}): ${excursion.description}`);
+      const record = getExcursionPriceById(excursion.id);
+      const from = record ? formatUsd(record.p6) : null;
+      const priceNote = from ? ` From ${from} per person (6 guests); Watamu hotel pickup included.` : '';
+      lines.push(`- [${excursion.name}](${site}/excursions/${excursion.id}): ${excursion.description}${priceNote}`);
     });
   lines.push('');
 
