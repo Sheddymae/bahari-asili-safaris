@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { Clock, MapPin, Building2, Sun, Sunset, MoonStar, Check, ArrowLeft, PawPrint, MessageCircle, Share2, ChevronRight } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import CompactSafariCard from '@/components/CompactSafariCard';
+import { trackConversion } from '@/components/Analytics';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { type Safari } from '@/lib/tours-data';
 import { safaris as safariCatalogue } from '@/lib/safari-catalogue';
@@ -18,8 +18,10 @@ import { safariDetailTranslations, type SafariDetailTranslation } from '@/lib/sa
 import ItineraryWithMap from '@/components/ItineraryWithMap';
 import { LionWithJeepLoader } from '@/components/loading';
 import { resolveStops } from '@/lib/kenya-safari-locations';
-import { durationLabel } from '@/lib/format';
-import { resolveSafariPrice } from '@/lib/pricing-2027';
+import { durationLabel, tourDuration } from '@/lib/format';
+import { resolveSafariPrice, safariStartingPrice } from '@/lib/pricing-2027';
+import { safariRouteSlug } from '@/lib/safari-slugs';
+import { TourCard } from '@/components/design-system';
 import { getPricingCopy } from '@/lib/pricing-i18n';
 import { SafariPricingSection } from '@/components/pricing/SafariPricingSection';
 import { PricesPolicies } from '@/components/pricing/PricesPolicies';
@@ -35,7 +37,7 @@ function QuoteSidebar({ safari, tt, detail, locale }: { safari: Safari; tt: any;
         <p className="font-sans text-sm text-muted-foreground mt-1">{safari.days} {durationLabel(safari.days, 'day', locale)} / {safari.nights} {durationLabel(safari.nights, 'night', locale)}</p>
       </div>
       <div className="space-y-3">
-        <Link href={`/book?program=${encodeURIComponent(safari.id)}`} className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-5 py-4 font-sans font-semibold text-white shadow-sm hover:bg-primary-hover transition-all">
+        <Link href={`/book?program=${encodeURIComponent(safari.id)}`} onClick={() => trackConversion('booking_started', { location: 'safari_detail_quote' })} className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-5 py-4 font-sans font-semibold text-white shadow-sm hover:bg-primary-hover transition-all">
           {detail.quoteTitle}
         </Link>
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-5 py-4 font-sans font-semibold text-foreground shadow-sm hover:bg-secondary transition-colors">
@@ -272,8 +274,24 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
                   <h2 className="font-sans font-semibold text-xl sm:text-2xl text-foreground">{detail.youMightAlsoLike}</h2>
                   <Link href="/tours" className="font-sans text-sm font-semibold text-teal hover:text-primary transition-colors">{tt.backToAll} →</Link>
                 </div>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {relatedSafaris.map((item) => <CompactSafariCard key={item.id} safari={item} t={tt} locale={safariLocale} />)}
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {relatedSafaris.map((item) => {
+                    const localized = getLocalizedSafari(item, safariLocale);
+                    return (
+                      <TourCard
+                        key={item.id}
+                        href={`/safaris/${safariRouteSlug(item)}`}
+                        image={item.image}
+                        imageAlt={localized.name}
+                        title={localized.name}
+                        subtitle={item.parks.slice(0, 2).join(' · ')}
+                        rating={item.rating}
+                        duration={tourDuration(locale, item.days, item.nights)}
+                        priceAmount={safariStartingPrice(resolveSafariPrice(item))}
+                        locale={locale}
+                      />
+                    );
+                  })}
                 </div>
               </section>
             )}
@@ -287,7 +305,7 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
           {/* Bottom CTAs */}
           <PricesPolicies locale={locale} className="mt-12" />
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <Link href={`/book?program=${encodeURIComponent(safari.id)}`} className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-5 py-4 font-sans font-semibold text-white shadow-sm hover:bg-primary-hover transition-all">
+            <Link href={`/book?program=${encodeURIComponent(safari.id)}`} onClick={() => trackConversion('booking_started', { location: 'safari_detail_book' })} className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-5 py-4 font-sans font-semibold text-white shadow-sm hover:bg-primary-hover transition-all">
               {tt.bookNow} <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link href="/contact" className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-5 py-4 font-sans font-semibold text-foreground shadow-sm hover:bg-secondary transition-colors">

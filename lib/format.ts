@@ -22,3 +22,13 @@ export function durationLabel(count: number, unit: 'day' | 'night', locale: stri
   const words = DURATION_WORDS[(locale in DURATION_WORDS ? locale : 'en') as DurationLocale][unit];
   return pluralize(count, words[0], words[1]);
 }
+
+/**
+ * "3 days / 2 nights" in the active language, used by every package card.
+ * Day trips (no nights) render just the day count.
+ */
+export function tourDuration(locale: string, days: number, nights: number): string {
+  const dayPart = `${days} ${durationLabel(days, 'day', locale)}`;
+  if (!nights || nights < 1) return dayPart;
+  return `${dayPart} / ${nights} ${durationLabel(nights, 'night', locale)}`;
+}

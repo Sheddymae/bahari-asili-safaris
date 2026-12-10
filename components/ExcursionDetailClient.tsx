@@ -9,9 +9,11 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { type Excursion, excursions } from '@/lib/tours-data';
 import { getLocalizedExcursion, type SupportedLocale } from '@/lib/excursion-content-i18n';
 import { excursionExperienceContent } from '@/lib/excursion-experience-content';
-import { getExcursionPriceById } from '@/lib/pricing-2027';
+import { getExcursionPriceById, excursionStartingPrice } from '@/lib/pricing-2027';
 import { ExcursionPricingPanel } from '@/components/pricing/ExcursionPricingPanel';
 import { PricesPolicies } from '@/components/pricing/PricesPolicies';
+import { TourCard } from '@/components/design-system';
+import { trackConversion } from '@/components/Analytics';
 
 const ctaCopy: Record<Exclude<SupportedLocale, 'en'>, { title: string; description: string }> = {
   it: { title: 'Richiedi informazioni su questa escursione', description: 'Indicaci le date e il numero di partecipanti: confermeremo la disponibilità e potremo suggerire un safari da abbinare.' },
@@ -84,9 +86,9 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
 
           <PricesPolicies locale={locale} className="mb-12" />
 
-          <div className="bg-teal rounded-xl p-8 sm:p-10 text-center shadow-sm"><h3 className="font-sans font-semibold text-2xl text-white mb-3">{cta.title}</h3><p className="font-sans text-white/90 text-sm mb-6 max-w-lg mx-auto">{cta.description}</p><Link href={`/booking?tour=${encodeURIComponent(excursion.id)}`} className="btn-pill btn-pill-orange flex items-center justify-center gap-2">{ee.requestThisExcursion} <ChevronRight className="h-4 w-4" aria-hidden="true" /></Link></div>
+          <div className="bg-teal rounded-xl p-8 sm:p-10 text-center shadow-sm"><h3 className="font-sans font-semibold text-2xl text-white mb-3">{cta.title}</h3><p className="font-sans text-white/90 text-sm mb-6 max-w-lg mx-auto">{cta.description}</p><Link href={`/booking?tour=${encodeURIComponent(excursion.id)}`} onClick={() => trackConversion('booking_started', { location: 'excursion_detail' })} className="btn-pill btn-pill-orange flex items-center justify-center gap-2">{ee.requestThisExcursion} <ChevronRight className="h-4 w-4" aria-hidden="true" /></Link></div>
 
-          {related.length > 0 && <div className="mt-16"><h3 className="font-sans font-semibold text-xl text-foreground mb-6">{ee.moreLikeThis}</h3><div className="grid sm:grid-cols-3 gap-6">{related.map((r) => { const rc = getLocalizedExcursion(r, locale as SupportedLocale); return <Link key={r.id} href={`/excursions/${r.id}`} prefetch className="group rounded-xl overflow-hidden border border-border bg-white shadow-sm transition-all duration-300 hover:border-primary hover:shadow-md"><div className="relative h-32 w-full overflow-hidden"><Image src={r.image} alt={rc.name} fill sizes="33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div><div className="p-4"><p className="font-sans font-semibold text-sm text-foreground">{rc.name}</p><p className="font-sans text-xs text-muted-foreground mt-1">{rc.duration}</p></div></Link>; })}</div></div>}
+          {related.length > 0 && <div className="mt-16"><h3 className="font-sans font-semibold text-xl text-foreground mb-6">{ee.moreLikeThis}</h3><div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{related.map((r) => { const rc = getLocalizedExcursion(r, locale as SupportedLocale); return <TourCard key={r.id} href={`/excursions/${r.id}`} image={r.image} imageAlt={rc.name} title={rc.name} duration={rc.duration} priceAmount={excursionStartingPrice(getExcursionPriceById(r.id))} locale={locale} />; })}</div></div>}
         </div>
       </main>
       <Footer />

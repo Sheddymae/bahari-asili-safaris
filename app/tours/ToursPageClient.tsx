@@ -2,10 +2,9 @@
 
 import { useEffect, useState, useCallback, useMemo, Suspense } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
-import { ArrowRight, CalendarDays, Clock3, MapPin, ChevronRight } from 'lucide-react';
+import { ArrowRight, CalendarDays } from 'lucide-react';
 import PageShell from '@/components/PageShell';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
@@ -22,7 +21,8 @@ import {
   getExcursionPriceById,
   excursionStartingPrice,
 } from '@/lib/pricing-2027';
-import { PriceFrom } from '@/components/pricing/PriceFrom';
+import { TourCard } from '@/components/design-system';
+import { tourDuration } from '@/lib/format';
 import { LionWithJeepLoader, SafariJeepLoader } from '@/components/loading';
 
 const BookingModal = dynamic(() => import('@/components/BookingModal'), { ssr: false });
@@ -179,7 +179,7 @@ function ToursPageInner() {
           }
           </TabsContent>
 
-          {/* Private safaris - Featured first card + supporting cards */}
+          {/* Private safaris */}
           <TabsContent value="private" className="mt-0 focus-visible:outline-none">
             {programsLoading ? (
               <div className="flex min-h-[60vh] flex-col items-center justify-center gap-6 pt-20">
@@ -194,100 +194,22 @@ function ToursPageInner() {
                 </Link>
               </div>
             ) : (
-              <div className="grid gap-8 lg:grid-cols-4 lg:grid-rows-2">
-                {/* Featured safari - spans 2 columns */}
-                {programs[0] && (
-                  <article
-                    key={programs[0].id}
-                    className="lg:col-span-2 lg:row-span-2 group relative overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-primary hover:shadow-lg"
-                  >
-                    <div className="relative h-[320px] lg:h-[520px] overflow-hidden">
-                      <Link href={`/safaris/${safariRouteSlug(programs[0])}`} className="block h-full w-full">
-                        <Image
-                          src={programs[0].image}
-                          alt={getLocalizedSafari(programs[0], locale as SafariLocale).name}
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 50vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors" />
-                        <div className="absolute top-6 left-6">
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal px-3 py-1 font-sans text-[10px] font-semibold text-white">
-                            <Clock3 className="h-3 w-3" />
-                            {programs[0].days}D{programs[0].nights > 0 && ` / ${programs[0].nights}N`}
-                          </span>
-                        </div>
-                        <div className="absolute bottom-6 left-6 right-6">
-                          <h3 className="font-sans font-semibold text-xl text-white leading-tight mb-2">{getLocalizedSafari(programs[0], locale as SafariLocale).name}</h3>
-                          <p className="font-sans text-sm text-white/90 leading-relaxed line-clamp-3">{getLocalizedSafari(programs[0], locale as SafariLocale).parks.slice(0, 3).join(' · ')}</p>
-                        </div>
-                      </Link>
-                    </div>
-                    <div className="p-6 pt-4">
-                      <div className="flex items-center justify-between mb-4">
-                        <h3 className="font-sans font-semibold text-lg text-foreground">{getLocalizedSafari(programs[0], locale as SafariLocale).name}</h3>
-                        <Link
-                          href={`/safaris/${safariRouteSlug(programs[0])}`}
-                          className="text-sm font-semibold text-teal hover:text-primary transition-colors"
-                        >
-                          View details <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
-                      <p className="font-sans text-sm text-muted-foreground leading-relaxed mb-6 line-clamp-2">{getLocalizedSafari(programs[0], locale as SafariLocale).parks.slice(0, 3).join(' · ')}</p>
-                      <PriceFrom amount={safariFromPrice(programs[0])} locale={locale} className="mb-4" />
-                      <button
-                        type="button"
-                        onClick={() => openBooking(getLocalizedSafari(programs[0], locale as SafariLocale).name)}
-                        className="btn-pill btn-pill-orange w-full flex items-center justify-center gap-2"
-                      >
-                        Book this safari <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </article>
-                )}
-                {/* Supporting safari cards */}
-                {programs.slice(1, 6).map((s, i) => {
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {programs.slice(0, 8).map((s) => {
                   const content = getLocalizedSafari(s, locale as SafariLocale);
                   return (
-                    <AnimateOnScroll key={s.id} direction="up" delay={staggerDelay(i)}>
-                      <article className="group relative overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-primary/50 hover:shadow-md">
-                        <div className="relative h-[200px] overflow-hidden">
-                          <Link href={`/safaris/${safariRouteSlug(s)}`} className="block h-full w-full">
-                            <Image
-                              src={s.image}
-                              alt={content.name}
-                              fill
-                              sizes="(max-width: 640px) 100vw, 25vw"
-                              className="object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                            <div className="absolute inset-0 bg-black/15 group-hover:bg-black/25 transition-colors" />
-                            <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 bg-white/95 px-3 py-2 font-sans text-xs font-semibold text-foreground shadow-sm">
-                              <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />{s.days}D / {s.nights}N
-                            </span>
-                          </Link>
-                        </div>
-                        <div className="p-5">
-                          <div className="flex items-center justify-between mb-2">
-                            <h3 className="font-sans font-semibold text-base text-foreground">{content.name}</h3>
-                            <Link
-                              href={`/safaris/${safariRouteSlug(s)}`}
-                              className="text-xs font-semibold text-teal hover:text-primary transition-colors"
-                            >
-                              View <ArrowRight className="h-3 w-3" />
-                            </Link>
-                          </div>
-                          <p className="font-sans text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-2">{content.parks.slice(0, 3).join(' · ')}</p>
-                          <PriceFrom amount={safariFromPrice(s)} locale={locale} size="sm" className="mb-4" />
-                          <button
-                            type="button"
-                            onClick={() => openBooking(content.name)}
-                            className="btn-pill btn-pill-orange w-full flex items-center justify-center gap-2 text-xs"
-                          >
-                            Book this safari <ArrowRight className="h-3 w-3" />
-                          </button>
-                        </div>
-                      </article>
-                    </AnimateOnScroll>
+                    <TourCard
+                      key={s.id}
+                      href={`/safaris/${safariRouteSlug(s)}`}
+                      image={s.image}
+                      imageAlt={content.name}
+                      title={content.name}
+                      subtitle={content.parks.slice(0, 3).join(' · ')}
+                      rating={s.rating}
+                      duration={tourDuration(locale, s.days, s.nights)}
+                      priceAmount={safariFromPrice(s)}
+                      locale={locale}
+                    />
                   );
                 })}
               </div>
@@ -300,34 +222,20 @@ function ToursPageInner() {
             {dayTrips.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-border bg-white px-5 py-16 text-center font-sans text-sm text-muted-foreground">{t.tours.noOpenDepartures}</div>
             ) : (
-              <div className="grid gap-5 lg:grid-cols-4">
-                {dayTrips.map((e, i) => {
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {dayTrips.map((e) => {
                   const content = getLocalizedExcursion(e, locale as SupportedLocale);
                   return (
-                    <AnimateOnScroll key={e.id} direction="up" delay={staggerDelay(i)}>
-                      <article className="group relative overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-all duration-300 hover:border-primary hover:shadow-md">
-                        <div className="relative h-[200px] overflow-hidden">
-                          <Link href={`/excursions/${e.id}`} prefetch aria-label={`${t.excursions.viewExcursion}: ${content.name}`} className="block h-full w-full">
-                            <Image src={e.image} alt={content.name} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                            <span className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-2 bg-white/95 px-3 py-2 font-sans text-xs font-semibold text-foreground shadow-sm"><Clock3 className="h-3.5 w-3.5" aria-hidden="true" />{content.duration}</span>
-                          </Link>
-                        </div>
-                        <div className="p-5">
-                          <h3 className="font-sans font-semibold text-base text-foreground mb-2">
-                            <Link href={`/excursions/${e.id}`} prefetch className="hover:text-primary transition-colors">{content.name}</Link>
-                          </h3>
-                          <PriceFrom amount={excursionFromPrice(e)} locale={locale} size="sm" className="mb-3" />
-                          <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
-                            <Link href={`/excursions/${e.id}`} prefetch className="inline-flex min-h-11 items-center gap-1.5 font-sans text-sm font-semibold text-foreground underline decoration-border decoration-2 underline-offset-4 hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                              {t.excursions.viewExcursion}
-                            </Link>
-                            <button type="button" onClick={() => openBooking(content.name)} className="inline-flex min-h-11 items-center gap-2 font-sans text-sm font-semibold text-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                              {t.common.bookNow} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                            </button>
-                          </div>
-                        </div>
-                      </article>
-                    </AnimateOnScroll>
+                    <TourCard
+                      key={e.id}
+                      href={`/excursions/${e.id}`}
+                      image={e.image}
+                      imageAlt={content.name}
+                      title={content.name}
+                      duration={content.duration}
+                      priceAmount={excursionFromPrice(e)}
+                      locale={locale}
+                    />
                   );
                 })}
               </div>

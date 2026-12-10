@@ -3189,3 +3189,87 @@ type DeepPartialAny<T> = T extends readonly unknown[]
     : T;
 
 export type TranslationKeys = DeepPartialAny<typeof translations.en>;
+
+/* -------------------------------------------------------------------------
+ * Shared tour / package card copy.
+ *
+ * `TourCard` (components/design-system/TourCard.tsx) and the inline price
+ * variant of `PriceFrom` read from here, so every card on the site renders
+ * the same strings in all eight languages. `{title}` and `{rating}` are
+ * replaced at render time.
+ * ---------------------------------------------------------------------- */
+export interface TourCardCopy {
+  /** Centered pill below a card grid. */
+  seeAll: string;
+  /** Accessible name of the single link that wraps a card. */
+  viewDetails: string;
+  /** Tiny prefix shown only for starting prices. */
+  from: string;
+  /** Rendered after the amount as "/person". */
+  perPerson: string;
+  /** Accessible label of the rating pill. */
+  rating: string;
+}
+
+const tourCardCopy: Record<Locale, TourCardCopy> = {
+  en: {
+    seeAll: 'See all',
+    viewDetails: 'View details: {title}',
+    from: 'From',
+    perPerson: 'person',
+    rating: '{rating} out of 5',
+  },
+  it: {
+    seeAll: 'Vedi tutti',
+    viewDetails: 'Vedi dettagli: {title}',
+    from: 'Da',
+    perPerson: 'persona',
+    rating: '{rating} su 5',
+  },
+  fr: {
+    seeAll: 'Tout voir',
+    viewDetails: 'Voir les détails : {title}',
+    from: 'Dès',
+    perPerson: 'personne',
+    rating: '{rating} sur 5',
+  },
+  es: {
+    seeAll: 'Ver todo',
+    viewDetails: 'Ver detalles: {title}',
+    from: 'Desde',
+    perPerson: 'persona',
+    rating: '{rating} de 5',
+  },
+  de: {
+    seeAll: 'Alle ansehen',
+    viewDetails: 'Details ansehen: {title}',
+    from: 'Ab',
+    perPerson: 'Person',
+    rating: '{rating} von 5',
+  },
+  ar: {
+    seeAll: 'عرض الكل',
+    viewDetails: 'عرض التفاصيل: {title}',
+    from: 'من',
+    perPerson: 'شخص',
+    rating: '{rating} من 5',
+  },
+  zh: {
+    seeAll: '查看全部',
+    viewDetails: '查看详情：{title}',
+    from: '起价',
+    perPerson: '人',
+    rating: '{rating} 分（满分 5 分）',
+  },
+  sw: {
+    seeAll: 'Tazama zote',
+    viewDetails: 'Tazama maelezo: {title}',
+    from: 'Kuanzia',
+    perPerson: 'mtu',
+    rating: 'Alama {rating} kati ya 5',
+  },
+};
+
+export function getTourCardCopy(locale: string): TourCardCopy {
+  return tourCardCopy[(locale as Locale) in tourCardCopy ? (locale as Locale) : 'en'];
+}

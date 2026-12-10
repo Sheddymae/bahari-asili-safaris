@@ -18,7 +18,7 @@ export default function HomeTeam() {
   ];
 
   return (
-    <Section tone="sand" aria-label={c.team.title}>
+    <Section tone="sand">
       <Container className="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-16">
         <SectionHeader
           title={c.team.title}
