@@ -713,10 +713,9 @@ export async function POST(req: NextRequest) {
      */
     if (
       saveResult.error &&
-      /locale|column.*does not exist|schema cache/i.test(
-        `${saveResult.error.message} ${
-          saveResult.error.details || ''
-        }`,
+      /locale/i.test(saveResult.error.message) &&
+      /column|schema cache|does not exist|could not find/i.test(
+        `${saveResult.error.message} ${saveResult.error.details || ''}`,
       )
     ) {
       console.warn(
@@ -754,10 +753,11 @@ export async function POST(req: NextRequest) {
           error:
             'We could not save your booking. Please try again or contact us on WhatsApp.',
           code: error.code,
-          details:
-            process.env.NODE_ENV === 'development'
-              ? error.message
-              : undefined,
+          // PostgREST error messages identify missing columns when the
+          // deployed database schema is behind the application migrations.
+          // This diagnostic metadata contains no submitted guest data.
+          details: error.message,
+          hint: error.hint || undefined,
         },
         { status: 500 },
       );
