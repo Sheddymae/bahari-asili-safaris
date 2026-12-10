@@ -17,6 +17,7 @@ const catalogueFiles = [
   'lib/group-departure-i18n.ts',
   'lib/auto-translations.ts',
   'lib/service-hub-i18n.ts',
+  'lib/booking-flow-i18n.ts',
 ];
 const files = [];
 

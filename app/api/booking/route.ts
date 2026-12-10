@@ -83,6 +83,12 @@ function inferBookingType(
     return 'custom';
   }
 
+  // Multi-service packages and free-form descriptions are booked as custom
+  // arrangements: there is no catalogue entry or supplier mapping for them.
+  if (/package|multi-service|pacchetto|paquete|paket/.test(lower)) {
+    return 'custom';
+  }
+
   return 'safari';
 }
 
@@ -497,7 +503,10 @@ export async function POST(req: NextRequest) {
       : [];
 
     const message = String(body.message || '').trim();
-    const currency = ['KES', 'USD', 'EUR'].includes(String(body.currency || '').toUpperCase()) ? String(body.currency).toUpperCase() : 'USD';
+    // GBP is accepted because the admin quotation layer prices in GBP. The
+    // published 2027 workbook has no GBP column, so the booking itself is still
+    // created with a zero total until a quotation is issued.
+    const currency = ['KES', 'USD', 'EUR', 'GBP'].includes(String(body.currency || '').toUpperCase()) ? String(body.currency).toUpperCase() : 'USD';
     // Pricing is never accepted from the browser. The booking form submits no
     // amount and the admin-controlled quotation is authoritative, so a crafted
     // request cannot create a booking (or invoice) with a total it chose.
@@ -822,6 +831,26 @@ export async function POST(req: NextRequest) {
       const upload = await admin.storage.from(process.env.SUPABASE_DOCUMENTS_BUCKET || 'documents').upload(invoicePath, Buffer.from(invoiceBase64, 'base64'), { contentType: 'application/pdf', upsert: true });
       if (upload.error) throw upload.error;
 
+      /*
+       * The unified booking flow stores the requested service lines and the
+       * customer's payment preference inside the submitted itinerary. Preserve
+       * them alongside the resolved package (which the PDF generators read) so
+       * admin screens can still see exactly what was requested.
+       */
+      const submittedExtras =
+        submittedItinerary &&
+        (submittedItinerary.booking_items || submittedItinerary.payment_choice || submittedItinerary.travel)
+          ? {
+              requested_items: submittedItinerary.booking_items ?? null,
+              requested_payment: submittedItinerary.payment_choice ?? null,
+              requested_travel: submittedItinerary.travel ?? null,
+            }
+          : null;
+
+      const itinerarySnapshot = submittedExtras
+        ? { ...packageDetails, ...submittedExtras }
+        : packageDetails;
+
       const { error: invoiceUpdateError } = await supabase
         .from('bookings')
         .update({
@@ -830,7 +859,7 @@ export async function POST(req: NextRequest) {
           invoice_status: invoiceGenerated ? 'sent' : 'draft',
           invoice_number: invoiceNumber || bookingRef,
           invoice_url: invoicePath || null,
-          itinerary_snapshot: packageDetails,
+          itinerary_snapshot: itinerarySnapshot,
           total_amount: totalAmount,
           currency,
           updated_at: new Date().toISOString(),

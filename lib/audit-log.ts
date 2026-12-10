@@ -15,7 +15,14 @@ export type AuditAction =
   | 'reservation_permanent_delete'
   | 'export'
   | 'resend_email'
-  | 'send_email';
+  | 'send_email'
+  | 'reservation_service_change'
+  | 'supplier_confirmation'
+  | 'supplier_change'
+  | 'payment_recorded'
+  | 'payment_reconciled'
+  | 'refund_recorded'
+  | 'notification_sent';
 
 export interface AuditEntry {
   username: string;

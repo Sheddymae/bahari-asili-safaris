@@ -25,8 +25,26 @@ export async function GET(req: NextRequest) {
     const status = searchParams.get('status') || '';
     const bookingType = searchParams.get('booking_type') || '';
     const dateRange = searchParams.get('date_range') || '';
+    const bookingStatus = searchParams.get('booking_status') || '';
+    const paymentStatus = searchParams.get('payment_status') || '';
+    const currency = searchParams.get('currency') || '';
+    const travelFrom = searchParams.get('from') || '';
+    const travelTo = searchParams.get('to') || '';
     const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1);
     const pageSize = Math.min(100, Math.max(1, parseInt(searchParams.get('page_size') || '25', 10) || 25));
+
+    /** Filters shared by the primary and the migration-compatibility query. */
+    const applyFilters = <T extends { eq: Function; gte: Function; lte: Function }>(input: T): T => {
+      let query = input;
+      if (status) query = query.eq('reservation_status', status) as T;
+      if (bookingStatus) query = query.eq('booking_status', bookingStatus) as T;
+      if (paymentStatus) query = query.eq('payment_status', paymentStatus) as T;
+      if (currency) query = query.eq('currency', currency) as T;
+      if (bookingType) query = query.eq('booking_type', bookingType) as T;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(travelFrom)) query = query.gte('arrival_date', travelFrom) as T;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(travelTo)) query = query.lte('arrival_date', travelTo) as T;
+      return query;
+    };
 
     // The main reservations workspace only shows active bookings. Soft-deleted
     // records are retained in the Recycle Bin and are never mixed into totals.
@@ -35,8 +53,7 @@ export async function GET(req: NextRequest) {
     // is being applied; once is_deleted exists, only active records are returned.
     let query = admin.from('bookings').select('*', { count: 'exact' }).eq('is_deleted', false).order('created_at', { ascending: false });
 
-    if (status) query = query.eq('reservation_status', status);
-    if (bookingType) query = query.eq('booking_type', bookingType);
+    query = applyFilters(query as any) as any;
 
     if (search) {
       const like = `%${search}%`;
@@ -79,11 +96,15 @@ export async function GET(req: NextRequest) {
     // Supabase returns a schema-cache error when the Recycle Bin migration has
     // not reached the connected project yet. Do not let that take the entire
     // admin dashboard offline.
-    if (result.error && /is_deleted|column .* does not exist|schema cache/i.test(result.error.message || '')) {
+    if (result.error && /is_deleted|booking_status|payment_status|currency|column .* does not exist|schema cache/i.test(result.error.message || '')) {
       recycleBinAvailable = false;
       let legacyQuery = admin.from('bookings').select('*', { count: 'exact' }).order('created_at', { ascending: false });
+      // Degraded mode: the new lifecycle columns are not present yet, so only
+      // the filters that have always existed are applied.
       if (status) legacyQuery = legacyQuery.eq('reservation_status', status);
       if (bookingType) legacyQuery = legacyQuery.eq('booking_type', bookingType);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(travelFrom)) legacyQuery = legacyQuery.gte('arrival_date', travelFrom);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(travelTo)) legacyQuery = legacyQuery.lte('arrival_date', travelTo);
       if (search) {
         const like = '%' + search + '%';
         legacyQuery = legacyQuery.or([

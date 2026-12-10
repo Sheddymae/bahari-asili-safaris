@@ -67,6 +67,19 @@ export interface Booking {
   currency?: string;
   itinerary?: { day: number | string; title: string; location?: string; description?: string; morning?: string; afternoon?: string; overnight?: string }[] | null;
   itinerary_url?: string | null;
+
+  /* Reservation lifecycle (see supabase/migrations/20261210120000_...) */
+  booking_status?: import('./reservation-status').ReservationStatus | null;
+  quotation_ref?: string | null;
+  deposit_required?: boolean;
+  payment_deadline?: string | null;
+  supplier_confirmation_required?: boolean;
+  travel_end_date?: string | null;
+  service_details?: Record<string, unknown> | null;
+  cancellation_reason?: string | null;
+  cancelled_at?: string | null;
+  refund_status?: string | null;
+  refund_amount?: number | null;
 }
 
 export interface Payment {
@@ -81,6 +94,12 @@ export interface Payment {
   notes?: string | null;
   recorded_by?: string | null;
   created_at?: string;
+  provider?: string | null;
+  provider_reference?: string | null;
+  idempotency_key?: string | null;
+  direction?: 'payment' | 'refund';
+  parent_payment_id?: number | null;
+  verified_at?: string | null;
 }
 
 export interface EmailLog {

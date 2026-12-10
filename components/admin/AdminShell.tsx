@@ -8,7 +8,9 @@ import Link from 'next/link';
 
 const nav = [
   { section: 'Workspace', href: '/auth/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { section: 'Workspace', href: '/auth/dashboard/bookings', label: 'Bookings', icon: CalendarCheck2 },
+  { section: 'Workspace', href: '/auth/dashboard/reservations', label: 'Reservations', icon: CalendarCheck2 },
+  { section: 'Workspace', href: '/auth/dashboard/bookings', label: 'Bookings', icon: WalletCards },
+  { section: 'Workspace', href: '/auth/dashboard/suppliers', label: 'Suppliers', icon: Users },
   { section: 'Workspace', href: '/auth/dashboard/bin', label: 'Recycle Bin', icon: ArchiveRestore },
   { section: 'Workspace', href: '/auth/dashboard/calendar', label: 'Calendar', icon: CalendarDays },
   { section: 'Workspace', href: '/auth/dashboard/travelers', label: 'Travelers', icon: Users },

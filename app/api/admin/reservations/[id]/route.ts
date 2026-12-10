@@ -44,9 +44,18 @@ export async function GET(
       );
     }
 
+    // Payment history for the detail page. Best effort: a missing `payments`
+    // table (pre-migration environment) must not break the reservation view.
+    const { data: payments } = await admin
+      .from('payments')
+      .select('*')
+      .eq('booking_id', data.id)
+      .order('created_at', { ascending: false });
+
     return NextResponse.json({
       success: true,
       reservation: data,
+      payments: payments || [],
     });
   } catch (err) {
     console.error('Get reservation error:', err);
