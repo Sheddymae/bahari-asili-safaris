@@ -4,6 +4,22 @@ export const RTL_LOCALES: Locale[] = ['ar'];
 
 export const translations = {
   en: {
+  routeMap: {
+    sectionTitle: 'Explore your safari route',
+    sectionSubtitle: 'Select a numbered marker or a day below to follow the route across Kenya.',
+    dayPlanTitle: 'Your day-by-day itinerary',
+    day: 'Day {day}',
+    viewThisDay: 'View this day',
+    loading: 'Loading interactive route map…',
+    errorTitle: 'The interactive map could not start.',
+    errorBody: 'Check your connection and reload the page.',
+    legend: 'S Start · numbered pins = days · solid = road · dashed = flight/direct',
+    statusRoad: 'Road route',
+    statusPartial: 'Road route · dashed sections are direct lines',
+    statusFallback: 'Direct itinerary line',
+    statusLoading: 'Preparing route…',
+    ariaLabel: 'Interactive route map for {title}',
+  },
   bookingOverlay: {
     title: 'Book Your Safari',
     subtitle: "Fill in the details below and we'll get back to you with a tailored quote.",
@@ -381,6 +397,22 @@ export const translations = {
   },
 
   it: {
+  routeMap: {
+    sectionTitle: 'Esplora il percorso del safari',
+    sectionSubtitle: 'Seleziona un indicatore numerato o un giorno qui sotto per seguire il percorso in Kenya.',
+    dayPlanTitle: 'Il tuo itinerario giorno per giorno',
+    day: 'Giorno {day}',
+    viewThisDay: 'Vedi questo giorno',
+    loading: 'Caricamento della mappa interattiva…',
+    errorTitle: 'La mappa interattiva non si è avviata.',
+    errorBody: 'Controlla la connessione e ricarica la pagina.',
+    legend: 'S Partenza · pin numerati = giorni · continuo = strada · tratteggio = volo/diretto',
+    statusRoad: 'Percorso su strada',
+    statusPartial: 'Percorso su strada · le tratte tratteggiate sono dirette',
+    statusFallback: 'Linea diretta tra le tappe',
+    statusLoading: 'Preparazione del percorso…',
+    ariaLabel: 'Mappa interattiva del percorso per {title}',
+  },
   bookingOverlay: {
     title: 'Book Your Safari',
     subtitle: "Fill in the details below and we'll get back to you with a tailored quote.",
@@ -781,6 +813,22 @@ export const translations = {
   },
 
   fr: {
+  routeMap: {
+    sectionTitle: 'Explorez votre itinéraire safari',
+    sectionSubtitle: 'Sélectionnez un repère numéroté ou un jour ci-dessous pour suivre l’itinéraire au Kenya.',
+    dayPlanTitle: 'Votre itinéraire jour par jour',
+    day: 'Jour {day}',
+    viewThisDay: 'Voir ce jour',
+    loading: 'Chargement de la carte interactive…',
+    errorTitle: 'La carte interactive n’a pas pu démarrer.',
+    errorBody: 'Vérifiez votre connexion et rechargez la page.',
+    legend: 'S Départ · repères numérotés = jours · plein = route · pointillés = vol/direct',
+    statusRoad: 'Itinéraire routier',
+    statusPartial: 'Itinéraire routier · les sections en pointillés sont directes',
+    statusFallback: 'Ligne directe entre les étapes',
+    statusLoading: 'Préparation de l’itinéraire…',
+    ariaLabel: 'Carte interactive de l’itinéraire pour {title}',
+  },
   bookingOverlay: {
     title: 'Book Your Safari',
     subtitle: "Fill in the details below and we'll get back to you with a tailored quote.",
@@ -1180,6 +1228,22 @@ export const translations = {
   },
 
   es: {
+  routeMap: {
+    sectionTitle: 'Explora tu ruta de safari',
+    sectionSubtitle: 'Selecciona un marcador numerado o un día abajo para seguir la ruta por Kenia.',
+    dayPlanTitle: 'Tu itinerario día a día',
+    day: 'Día {day}',
+    viewThisDay: 'Ver este día',
+    statusLoading: 'Preparando la ruta…',
+    loading: 'Cargando el mapa interactivo de la ruta…',
+    errorTitle: 'El mapa interactivo no pudo iniciarse.',
+    errorBody: 'Comprueba tu conexión y vuelve a cargar la página.',
+    legend: 'S Inicio · pines numerados = días · sólido = carretera · punteado = vuelo/directo',
+    statusRoad: 'Ruta por carretera',
+    statusPartial: 'Ruta por carretera · los tramos punteados son directos',
+    statusFallback: 'Línea directa entre etapas',
+    ariaLabel: 'Mapa interactivo de la ruta para {title}',
+  },
   bookingOverlay: {
     title: 'Book Your Safari',
     subtitle: "Fill in the details below and we'll get back to you with a tailored quote.",
@@ -1578,6 +1642,22 @@ export const translations = {
   },
 
   de: {
+  routeMap: {
+    sectionTitle: 'Entdecke deine Safari-Route',
+    sectionSubtitle: 'Wähle eine nummerierte Markierung oder einen Tag unten, um der Route durch Kenia zu folgen.',
+    dayPlanTitle: 'Dein Tag-für-Tag-Reiseplan',
+    day: 'Tag {day}',
+    viewThisDay: 'Diesen Tag ansehen',
+    loading: 'Interaktive Routenkarte wird geladen…',
+    errorTitle: 'Die interaktive Karte konnte nicht starten.',
+    errorBody: 'Prüfe deine Verbindung und lade die Seite neu.',
+    legend: 'S Start · nummerierte Pins = Tage · durchgezogen = Straße · gestrichelt = Flug/direkt',
+    statusRoad: 'Straßenroute',
+    statusPartial: 'Straßenroute · gestrichelte Abschnitte sind Direktlinien',
+    statusFallback: 'Direkte Linie zwischen den Stationen',
+    statusLoading: 'Route wird vorbereitet…',
+    ariaLabel: 'Interaktive Routenkarte für {title}',
+  },
   bookingOverlay: {
     title: 'Book Your Safari',
     subtitle: "Fill in the details below and we'll get back to you with a tailored quote.",
@@ -1977,6 +2057,22 @@ export const translations = {
   },
 
   ar: {
+  routeMap: {
+    sectionTitle: 'استكشف مسار رحلة السفاري',
+    sectionSubtitle: 'اختر علامة مرقمة أو يومًا بالأسفل لتتبع المسار عبر كينيا.',
+    dayPlanTitle: 'برنامج رحلتك يومًا بعد يوم',
+    day: 'اليوم {day}',
+    viewThisDay: 'عرض هذا اليوم',
+    loading: 'جارٍ تحميل خريطة المسار التفاعلية…',
+    errorTitle: 'تعذر بدء الخريطة التفاعلية.',
+    errorBody: 'تحقق من اتصالك وأعد تحميل الصفحة.',
+    legend: 'S البداية · الدبابيس المرقمة = الأيام · متصل = طريق · متقطع = طيران/مباشر',
+    statusRoad: 'مسار الطرق',
+    statusPartial: 'مسار الطرق · المقاطع المتقطعة مباشرة',
+    statusFallback: 'خط مباشر بين المحطات',
+    statusLoading: 'جارٍ تجهيز المسار…',
+    ariaLabel: 'خريطة مسار تفاعلية لـ {title}',
+  },
   bookingOverlay: {
     title: 'Book Your Safari',
     subtitle: "Fill in the details below and we'll get back to you with a tailored quote.",
@@ -2376,6 +2472,22 @@ export const translations = {
   },
 
   zh: {
+  routeMap: {
+    sectionTitle: '探索您的 Safari 路线',
+    sectionSubtitle: '选择一个编号标记或下方的一天，沿肯尼亚路线前行。',
+    dayPlanTitle: '您的逐日行程',
+    day: '第 {day} 天',
+    viewThisDay: '查看这一天',
+    loading: '正在加载互动路线图…',
+    errorTitle: '互动地图无法启动。',
+    errorBody: '请检查您的网络连接并重新加载页面。',
+    legend: 'S 起点 · 编号图钉 = 天数 · 实线 = 公路 · 虚线 = 飞行/直线',
+    statusRoad: '公路路线',
+    statusPartial: '公路路线 · 虚线段为直连',
+    statusFallback: '站点间直连线',
+    statusLoading: '正在准备路线…',
+    ariaLabel: '{title} 的互动路线图',
+  },
   bookingOverlay: {
     title: 'Book Your Safari',
     subtitle: "Fill in the details below and we'll get back to you with a tailored quote.",
@@ -2775,6 +2887,22 @@ export const translations = {
   },
 
   sw: {
+  routeMap: {
+    sectionTitle: 'Chunguza njia ya safari yako',
+    sectionSubtitle: 'Chagua alama yenye nambari au siku hapa chini ili kufuata njia kote Kenya.',
+    dayPlanTitle: 'Ratiba yako ya siku kwa siku',
+    day: 'Siku ya {day}',
+    viewThisDay: 'Tazama siku hii',
+    loading: 'Inapakia ramani ya njia…',
+    errorTitle: 'Ramani haiwezi kuanza.',
+    errorBody: 'Angalia muunganisho wako na upakie ukurasa upya.',
+    legend: 'S Mwanzo · pini zenye nambari = siku · mstari imara = barabara · mistari = ndege/mbora',
+    statusRoad: 'Njia ya barabarani',
+    statusPartial: 'Njia ya barabarani · sehemu zenye mistari ni za moja kwa moja',
+    statusFallback: 'Mstari wa moja kwa moja kati ya vituo',
+    statusLoading: 'Inaandaa njia…',
+    ariaLabel: 'Ramani ya njia ya {title}',
+  },
   bookingOverlay: {
     title: 'Book Your Safari',
     subtitle: "Fill in the details below and we'll get back to you with a tailored quote.",

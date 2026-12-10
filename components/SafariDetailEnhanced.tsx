@@ -19,7 +19,7 @@ import { safariDetailTranslations, type SafariDetailTranslation } from '@/lib/sa
 import type { Stop } from '@/lib/kenya-safari-locations';
 const SafariRouteMap = dynamic(() => import('@/components/SafariRouteMap'), { ssr: false, loading: () => <div className="h-[280px] w-full animate-pulse rounded-xl bg-surface" aria-label="Loading safari map" /> });
 import { LionWithJeepLoader } from '@/components/loading';
-import { resolveStops } from '@/lib/kenya-safari-locations';
+import { locationByKey, resolveStops } from '@/lib/kenya-safari-locations';
 import { durationLabel, tourDuration } from '@/lib/format';
 import { resolveSafariPrice, safariStartingPrice } from '@/lib/pricing-2027';
 import { safariRouteSlug } from '@/lib/safari-slugs';
@@ -88,14 +88,37 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
       day: i + 1,
       title: day.title,
       location: day.title,
+      // Locale-independent location: resolution must never depend on the
+      // (possibly translated) display title.
+      locationKey: day.locationKey,
+      transfer: day.transfer,
       description: [
         day.morning && `${labels.morning}: ${day.morning}`,
         day.afternoon && `${labels.afternoon}: ${day.afternoon}`,
         day.overnight && `${labels.overnight}: ${day.overnight}`,
       ].filter(Boolean).join(' · '),
     }));
-    return resolveStops(rawDays);
+    return resolveStops(rawDays, { parks: safari.parks });
   }, [safari, t.tours]);
+
+  // Map stops = day stops plus a start base pin (and an explicit end base
+  // when the program defines one), so the route always begins at pickup.
+  const mapStops = useMemo(() => {
+    if (!safari || itineraryStops.length === 0) return itineraryStops;
+    const result: Stop[] = [];
+    const start = locationByKey(safari.startKey ?? 'watamu');
+    const first = itineraryStops[0];
+    if (start && first.locationKey !== start.key) {
+      result.push({ day: 0, kind: 'start', title: start.name, location: start.name, coords: start.coords, locationKey: start.key });
+    }
+    result.push(...itineraryStops);
+    const last = itineraryStops[itineraryStops.length - 1];
+    const end = locationByKey(safari.endKey ?? null);
+    if (end && end.key !== last.locationKey) {
+      result.push({ day: last.day + 1, kind: 'end', title: end.name, location: end.name, coords: end.coords, locationKey: end.key });
+    }
+    return result;
+  }, [safari, itineraryStops]);
 
   const relatedSafaris = useMemo(() => {
     if (!safari) return [];
@@ -248,7 +271,7 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
                 </div>
                 <Link href={bookingHref} onClick={() => trackConversion('booking_started', { location: 'safari_detail_intro' })} className={BOOKING_BUTTON_CLASS}>{detail.bookNow}</Link>
               </div>
-              <nav aria-label={detail.sectionNavigationLabel} className="sticky top-16 z-30 -mx-4 mb-8 flex gap-2 overflow-x-auto border-y border-border bg-white/95 px-4 py-2 shadow-sm backdrop-blur sm:mx-0 sm:rounded-xl sm:border">
+              <nav aria-label={detail.sectionNavigationLabel} className="sticky top-16 z-30 -mx-4 mb-8 lg:top-20 flex gap-2 overflow-x-auto border-y border-border bg-white/95 px-4 py-2 shadow-sm backdrop-blur sm:mx-0 sm:rounded-xl sm:border">
                 {sectionLinks.map((item) => <a key={item.id} href={`#${item.id}`} aria-current={activeSection === item.id ? 'location' : undefined} onClick={() => setActiveSection(item.id)} className={`inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${activeSection === item.id ? 'bg-primary text-primary-foreground' : 'bg-surface text-foreground hover:bg-secondary'}`}>{item.label}</a>)}
               </nav>
               <section id="overview" className="mb-8 scroll-mt-32">
@@ -258,7 +281,7 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
               </section>
               {priceRecord && <SafariPricingSection record={priceRecord} locale={locale} className="mb-8" bookHref={bookingHref} bookLabel={detail.bookNow} selectedSeason={selectedSeason} onSeasonChange={setSelectedSeason} seasonLabel={detail.seasonLabel} />}
 
-              <section id="itinerary" className="mb-8 scroll-mt-32">
+              <section id="itinerary" className="mb-10 scroll-mt-36 lg:scroll-mt-44">
                 <h2 className="mb-3 font-sans text-xl font-semibold text-foreground">{tt.itinerary}</h2>
                 {detail.drivingDisclaimer && <p className="mb-4 rounded-lg bg-surface px-3 py-2 text-sm leading-relaxed text-muted-foreground">{detail.drivingDisclaimer}</p>}
                 <p className="mb-4 text-base font-semibold text-foreground">{detail.routeLabel}: {safari.parks.join(' → ')}</p>
@@ -284,10 +307,10 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
 
               {guideSlot}
 
-              <section id="route-map" className="mb-8 scroll-mt-32">
+              <section id="route-map" className="mb-8 scroll-mt-36 lg:scroll-mt-44">
                 <h2 className="mb-3 font-sans text-xl font-semibold text-foreground">{detail.routeTitle}</h2>
                 <p className="mb-4 text-base leading-relaxed text-muted-foreground">{detail.routeDescription}</p>
-                {itineraryStops.length ? <div className="h-[280px] overflow-hidden rounded-xl border border-border">{mapVisible ? <SafariRouteMap stops={itineraryStops as Stop[]} safariTitle={safari.name} activeDay={activeMapDay} onSelectDay={setActiveMapDay} labels={{ day: detail.mapDay, viewDay: detail.mapViewDay, mapLabel: detail.routeTitle, loading: detail.mapLoading, errorTitle: detail.mapErrorTitle, errorBody: detail.mapErrorBody, pins: detail.mapPins, road: detail.mapRoad, partial: detail.mapPartial, preparing: detail.mapPreparing, direct: detail.mapDirect, zoom: detail.mapZoom }} /> : <div className="h-full animate-pulse bg-surface" aria-label={detail.mapLoading} />}</div> : <div className="flex h-[280px] items-center justify-center rounded-xl border border-border bg-surface text-base text-muted-foreground">{detail.mapUnavailable}</div>}
+                {itineraryStops.length ? (mapVisible ? <SafariRouteMap stops={mapStops} safariTitle={safari.name} activeDay={activeMapDay} onSelectDay={setActiveMapDay} /> : <div className="h-[360px] w-full animate-pulse rounded-2xl bg-surface sm:h-[480px]" aria-label={detail.mapLoading} />) : <div className="flex h-[280px] items-center justify-center rounded-xl border border-border bg-surface text-base text-muted-foreground">{detail.mapUnavailable}</div>}
               </section>
 
 

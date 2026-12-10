@@ -1,3 +1,5 @@
+import { inferLocationKey } from '@/lib/kenya-safari-locations';
+
 export type SafariTab = 'tsavo' | 'amboseli' | 'mara' | 'taita';
 
 export interface Safari {
@@ -16,7 +18,9 @@ export interface Safari {
   popular?: boolean;
   private?: boolean;
   highlights: string[];
-  itinerary: { day: string; title: string; morning: string; afternoon: string; overnight: string }[];
+  itinerary: { day: string; title: string; morning: string; afternoon: string; overnight: string; locationKey?: string; transfer?: 'road' | 'fly' }[];
+  startKey?: string;
+  endKey?: string;
   packingTips: string[];
   included?: string[];
   excluded?: string[];
@@ -666,6 +670,22 @@ export const safaris: Safari[] = [
     packingTips,
   },
 ];
+
+// Stamp a locale-independent locationKey onto every itinerary day so the
+// route map resolves stops from the data itself, never from translated
+// display text. Explicit keys already present in the data win.
+export function applyItineraryLocationKeys(list: Safari[]): Safari[] {
+  for (const safari of list) {
+    for (const day of safari.itinerary) {
+      if (!day.locationKey) {
+        day.locationKey = inferLocationKey(day.title, day.overnight);
+      }
+    }
+  }
+  return list;
+}
+
+applyItineraryLocationKeys(safaris);
 
 export interface Excursion {
   id: string;

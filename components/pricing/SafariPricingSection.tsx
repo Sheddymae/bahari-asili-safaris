@@ -140,7 +140,7 @@ export function SafariPricingSection({
     <section
       id="pricing"
       aria-labelledby="safari-pricing-heading"
-      className={cn('scroll-mt-24 rounded-2xl border border-border bg-warm/60 p-5 sm:p-7', className)}
+      className={cn('scroll-mt-36 rounded-2xl border border-border bg-warm/60 p-5 sm:p-7 lg:scroll-mt-44', className)}
     >
       <div className="mb-5 flex flex-col gap-2 sm:mb-6">
         <div className="flex items-center gap-2">

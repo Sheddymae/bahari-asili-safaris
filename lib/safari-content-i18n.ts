@@ -36,6 +36,10 @@ export function getLocalizedSafari(safari: Safari, locale: SafariLocale): Locali
   const name = `${c.safari} ${safari.days} ${c.days} — ${parks.join(' & ')}`;
   const itinerary = safari.itinerary.map((day, index) => ({
     day: `${c.safari} ${index + 1}`,
+    // Locale-independent fields must survive localisation so map stop
+    // resolution never depends on translated display text.
+    locationKey: day.locationKey,
+    transfer: day.transfer,
     title: `${parks.join(' & ')}`,
     morning: `${c.morning}: ${c.why}`,
     afternoon: `${c.afternoon}: ${c.why}`,

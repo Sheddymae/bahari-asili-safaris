@@ -26,7 +26,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="mb-6 rounded-2xl border border-border bg-white p-5 shadow-card sm:p-6">
+    <section id={id} aria-labelledby={`${id}-heading`} className="mb-6 scroll-mt-36 rounded-2xl border border-border bg-white p-5 shadow-card sm:p-6 lg:scroll-mt-44">
       <h2 id={`${id}-heading`} className="mb-3 font-sans text-xl font-semibold text-foreground">
         {heading}
       </h2>
@@ -139,7 +139,7 @@ export default function ProgramGuideSections({
         <p className="mt-3 font-sans text-xs text-muted-foreground">{bestTime.sourceNote}</p>
       </Section>
 
-      <div id="who-its-for" className="grid gap-6 md:grid-cols-2 scroll-mt-28">
+      <div id="who-its-for" className="grid gap-6 md:grid-cols-2 scroll-mt-36 lg:scroll-mt-44">
       <Section id="with-children" heading={it ? `${guide.name} è adatto ai bambini?` : `Is the ${guide.name} suitable for children?`}>
         <Capsule>{kids.capsule}</Capsule>
         <ul className="list-disc space-y-2 pl-5">
@@ -155,7 +155,7 @@ export default function ProgramGuideSections({
       </Section>
       </div>
 
-      <details id="prepare" className="mb-6 rounded-2xl border border-border bg-white p-5 shadow-card scroll-mt-28">
+      <details id="prepare" className="mb-6 rounded-2xl border border-border bg-white p-5 shadow-card scroll-mt-36 lg:scroll-mt-44">
         <summary className="cursor-pointer font-sans text-xl font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{it ? 'Prepararsi: bagagli, salute e assicurazione di viaggio' : 'Prepare: packing, health and travel insurance'}</summary>
         <div className="mt-4">
       <Section id="packing" heading={it ? `Cosa mettere in valigia per ${guide.name}?` : `What should I pack for the ${guide.name}?`}>

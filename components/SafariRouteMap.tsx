@@ -1,34 +1,37 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Stop } from "@/lib/kenya-safari-locations";
+import type * as Leaflet from "leaflet";
+import "leaflet/dist/leaflet.css";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { groupStops, type Stop, type StopGroup } from "@/lib/kenya-safari-locations";
 
 type Props = {
   stops: Stop[];
   safariTitle: string;
   activeDay: number | null;
   onSelectDay: (day: number | null) => void;
-  labels?: { day: string; viewDay: string; mapLabel: string; loading: string; errorTitle: string; errorBody: string; pins: string; road: string; partial: string; preparing: string; direct: string; zoom: string };
 };
-
-declare global {
-  interface Window {
-    L?: any;
-  }
-}
-
-const INK = 'hsl(var(--foreground))';
-const MUTED = 'hsl(var(--muted-foreground))';
-const SURFACE = 'hsl(var(--secondary))';
-const ROUTE_URL = "https://router.project-osrm.org/route/v1/driving";
-const LEAFLET_VERSION = "1.9.4";
-// Leaflet renders SVG/canvas paths, where hsl(var(--x)) does not resolve
-// reliably. The route line therefore uses a concrete hex (the brand teal).
-const ROUTE_COLOR = "#0F5560";
-const ROUTE_CACHE_PREFIX = "bahari-route:";
 
 type RouteSegment = { points: [number, number][]; dashed: boolean };
 type RoutingStatus = "loading" | "road" | "partial" | "fallback";
+
+// Concrete hex: hsl(var(--x)) does not resolve reliably in Leaflet SVG/canvas paths.
+const ROUTE_COLOR = "#0F5560";
+// Esri World Street Map basemap: production use allowed with attribution,
+// no API key required. CARTO's CDN now serves watermarked tiles without a
+// key, so it is only the tileerror fallback. Override via
+// NEXT_PUBLIC_MAP_TILE_URL / NEXT_PUBLIC_MAP_TILE_ATTRIBUTION.
+const TILE_URL =
+  process.env.NEXT_PUBLIC_MAP_TILE_URL ||
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
+const TILE_ATTRIBUTION =
+  process.env.NEXT_PUBLIC_MAP_TILE_ATTRIBUTION ||
+  'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community';
+const TILE_FALLBACK_URL =
+  process.env.NEXT_PUBLIC_MAP_TILE_FALLBACK_URL ||
+  "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
+const ROUTE_CACHE_PREFIX = "bahari-route:";
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (char) =>
@@ -46,316 +49,316 @@ function haversineKm(a: [number, number], b: [number, number]): number {
   return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
 }
 
-function loadLeaflet(): Promise<any> {
-  return new Promise((resolve, reject) => {
-    if (typeof window === "undefined") {
-      reject(new Error("Map can only load in a browser."));
-      return;
-    }
+export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelectDay }: Props) {
+  const { t, isRTL } = useLanguage();
+  const rm = t.routeMap;
+  const copy = {
+    day: rm?.day ?? "Day {day}",
+    viewThisDay: rm?.viewThisDay ?? "View this day",
+    loading: rm?.loading ?? "Loading interactive route map…",
+    errorTitle: rm?.errorTitle ?? "The interactive map could not start.",
+    errorBody: rm?.errorBody ?? "Check your connection and reload the page.",
+    legend: rm?.legend ?? "S Start · numbered pins = days · solid = road · dashed = flight/direct",
+    statusRoad: rm?.statusRoad ?? "Road route",
+    statusPartial: rm?.statusPartial ?? "Road route · dashed sections are direct lines",
+    statusFallback: rm?.statusFallback ?? "Direct itinerary line",
+    statusLoading: rm?.statusLoading ?? "Preparing route…",
+    ariaLabel: rm?.ariaLabel ?? "Interactive route map for {title}",
+  };
 
-    const existingCss = document.querySelector<HTMLLinkElement>("link[data-bahari-leaflet]");
-    if (!existingCss) {
-      const css = document.createElement("link");
-      css.rel = "stylesheet";
-      css.href = `https://unpkg.com/leaflet@${LEAFLET_VERSION}/dist/leaflet.css`;
-      css.dataset.bahariLeaflet = "true";
-      document.head.appendChild(css);
-    }
-
-    if (window.L) {
-      resolve(window.L);
-      return;
-    }
-
-    let script = document.querySelector<HTMLScriptElement>("script[data-bahari-leaflet]");
-    if (script) {
-      script.addEventListener("load", () => window.L ? resolve(window.L) : reject(new Error("Leaflet did not initialise.")), { once: true });
-      script.addEventListener("error", () => reject(new Error("Leaflet script failed to load.")), { once: true });
-      return;
-    }
-
-    script = document.createElement("script");
-    script.src = `https://unpkg.com/leaflet@${LEAFLET_VERSION}/dist/leaflet.js`;
-    script.async = true;
-    script.dataset.bahariLeaflet = "true";
-    script.onload = () => window.L ? resolve(window.L) : reject(new Error("Leaflet did not initialise."));
-    script.onerror = () => reject(new Error("Leaflet script failed to load."));
-    document.body.appendChild(script);
-  });
-}
-
-export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelectDay, labels }: Props) {
-  const copy = labels ?? { day: 'Day', viewDay: 'View this day', mapLabel: 'Interactive route map', loading: 'Loading interactive route map…', errorTitle: 'The interactive map could not start.', errorBody: 'Check your connection and reload the page.', pins: 'Numbered pins mark itinerary days', road: 'Road route', partial: 'Road route · dashed sections are direct lines', preparing: 'Preparing route…', direct: 'Direct itinerary line', zoom: 'Zoom in for destination streets and place names' };
   const element = useRef<HTMLDivElement | null>(null);
-  const map = useRef<any>(null);
-  const markers = useRef<Record<number, any>>({});
-  const route = useRef<any>(null);
-  const routeBounds = useRef<any>(null);
+  const map = useRef<Leaflet.Map | null>(null);
+  const markers = useRef<Record<string, Leaflet.Marker>>({});
+  const routeLayer = useRef<Leaflet.LayerGroup | null>(null);
+  const routeBounds = useRef<Leaflet.LatLngBounds | null>(null);
   const routeRequest = useRef<AbortController | null>(null);
   const onSelectRef = useRef(onSelectDay);
   onSelectRef.current = onSelectDay;
+  const isRTLRef = useRef(isRTL);
+  isRTLRef.current = isRTL;
+  const copyRef = useRef(copy);
+  copyRef.current = copy;
   const [ready, setReady] = useState(false);
   const [error, setError] = useState(false);
   const [routingStatus, setRoutingStatus] = useState<RoutingStatus>("loading");
 
-  // Depend on actual route data, not the parent array identity. This prevents
-  // React renders from destroying the map and leaving only the numbered pins.
-  const stopsKey = useMemo(
-    () => JSON.stringify(stops.map((stop) => ({
-      day: stop.day,
-      title: stop.title,
-      location: stop.location,
-      coords: stop.coords,
-      description: stop.description,
-      transferFromPrevious: stop.transferFromPrevious,
-    }))),
+  const validStops = useMemo(
+    () =>
+      stops.filter(
+        (stop) =>
+          Array.isArray(stop.coords) &&
+          stop.coords.length === 2 &&
+          stop.coords.every(Number.isFinite),
+      ),
     [stops],
   );
+  const groups = useMemo(() => groupStops(validStops), [validStops]);
+  const stopsKey = useMemo(
+    () =>
+      JSON.stringify(
+        validStops.map((stop) => ({
+          day: stop.day,
+          kind: stop.kind ?? "day",
+          title: stop.title,
+          location: stop.location,
+          locationKey: stop.locationKey,
+          coords: stop.coords,
+          transferFromPrevious: stop.transferFromPrevious,
+        })),
+      ),
+    [validStops],
+  );
+
+  // Route plan: group centroids in order, consecutive groups closer than
+  // ~2 km merged for routing (pins are unaffected). Legs into a group whose
+  // first stop is a flight transfer stay dashed.
+  const routePlan = useMemo(() => {
+    const points: [number, number][] = [];
+    const transfers: string[] = [];
+    for (const group of groups) {
+      const last = points[points.length - 1];
+      if (last && haversineKm(last, group.coords) < 2) continue;
+      if (last) {
+        transfers.push(group.stops[0]?.transferFromPrevious === "fly" ? "fly" : "road");
+      }
+      points.push(group.coords);
+    }
+    return { points, transfers };
+  }, [groups]);
+
+  const routePlanRef = useRef(routePlan);
+  routePlanRef.current = routePlan;
 
   useEffect(() => {
     let cancelled = false;
-    let mapInstance: any = null;
     let resizeObserver: ResizeObserver | null = null;
-    // Rebuild from the serialised key so the effect only depends on stopsKey.
-    const parsedStops = JSON.parse(stopsKey) as Stop[];
+    const container = element.current;
+    if (!container) return;
+    const c = copyRef.current;
+    const routePoints = routePlanRef.current.points;
+    const routeTransfers = routePlanRef.current.transfers;
 
     async function init() {
       try {
-        const L = await loadLeaflet();
-        if (cancelled || !element.current) return;
+        const L = (await import("leaflet")).default;
+        if (cancelled || !container) return;
 
-        mapInstance = L.map(element.current, {
-          scrollWheelZoom: true,
-          zoomControl: true,
-          preferCanvas: true,
-        }).setView([-0.8, 37.8], 6);
-        map.current = mapInstance;
+    const mapInstance = L.map(container, {
+      scrollWheelZoom: true,
+      preferCanvas: true,
+      zoomControl: false,
+    }).setView([-0.8, 37.8], 6);
+    map.current = mapInstance;
+    L.control
+      .zoom({ position: isRTLRef.current ? "bottomleft" : "topright" })
+      .addTo(mapInstance);
 
-        // Use one standard OpenStreetMap tile source to keep initialization predictable.
-        // Keep the required attribution tiny and unobtrusive; do not remove provider credit.
-        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>',
-          maxZoom: 19,
-          minZoom: 2,
-          updateWhenIdle: true,
-          updateWhenZooming: false,
-          keepBuffer: 1,
-          detectRetina: false,
-          crossOrigin: true,
-        }).addTo(mapInstance);
-
-        const validStops = parsedStops.filter((stop) =>
-          Array.isArray(stop.coords) && stop.coords.length === 2 && stop.coords.every(Number.isFinite),
+    let tileSwitched = false;
+    const tiles = L.tileLayer(TILE_URL, {
+      attribution: TILE_ATTRIBUTION,
+      maxZoom: 20,
+      minZoom: 2,
+      subdomains: "abcd",
+      updateWhenIdle: true,
+      updateWhenZooming: false,
+      keepBuffer: 1,
+      detectRetina: false,
+    }).addTo(mapInstance);
+    tiles.on("tileerror", () => {
+      if (tileSwitched) return;
+      tileSwitched = true;
+      tiles.setUrl(TILE_FALLBACK_URL);
+      if (!process.env.NEXT_PUBLIC_MAP_TILE_ATTRIBUTION) {
+        (tiles as unknown as { setAttribution?: (value: string) => void }).setAttribution?.(
+          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors &copy; <a href="https://www.carto.com/" target="_blank" rel="noreferrer">CARTO</a>',
         );
-        const firstDay = validStops[0]?.day;
-        const lastDay = validStops[validStops.length - 1]?.day;
+      }
+    });
 
-        // The site-wide img { max-width: 100% } rule was resizing Leaflet's
-        // fixed 256px map tiles. The scoped override below restores tile size.
-        const points: [number, number][] = [];
-        for (const stop of parsedStops) {
-          if (!Array.isArray(stop.coords) || stop.coords.length !== 2 || !stop.coords.every(Number.isFinite)) continue;
-          points.push(stop.coords);
+    const dayLabel = (day: number) => c.day.replace("{day}", String(day));
+    const groupLabel = (group: StopGroup) => {
+      if (group.kind === "start") return "S";
+      if (group.kind === "end") return "⌂";
+      return group.days.length > 1
+        ? `${group.days[0]}–${group.days[group.days.length - 1]}`
+        : String(group.days[0]);
+    };
 
-          const isEndpoint =
-            validStops.length > 1 && (stop.day === firstDay || stop.day === lastDay);
-          const pinSize = isEndpoint ? 36 : 30;
-          const icon = L.divIcon({
-            className: "bahari-route-pin-wrap",
-            html: `<span class="bahari-route-pin${isEndpoint ? " bahari-route-pin--endpoint" : ""}" data-day="${stop.day}">${stop.day}</span>`,
-            iconSize: [pinSize, pinSize],
-            iconAnchor: [pinSize / 2, pinSize / 2],
-          });
-          const marker = L.marker(stop.coords, { icon, keyboard: true, zIndexOffset: 1000 })
-            .addTo(mapInstance)
-            .bindPopup(
-              `<div class="bahari-route-popup"><strong>${escapeHtml(copy.day)} ${stop.day}: ${escapeHtml(stop.title)}</strong><br/><span>${escapeHtml(stop.location)}</span><br/><button type="button" data-select-day="${stop.day}" class="bahari-route-popup-button">${escapeHtml(copy.viewDay)}</button></div>`,
-            );
+    groups.forEach((group, groupIndex) => {
+      const isEndpoint =
+        group.kind !== "day" || groupIndex === 0 || groupIndex === groups.length - 1;
+      const pinSize = isEndpoint ? 36 : 30;
+      const icon = L.divIcon({
+        className: "bahari-route-pin-wrap",
+        html: `<span class="bahari-route-pin${isEndpoint ? " bahari-route-pin--endpoint" : ""}" data-days="${group.days.join(",")}">${groupLabel(group)}</span>`,
+        iconSize: [pinSize, pinSize],
+        iconAnchor: [pinSize / 2, pinSize / 2],
+      });
 
-          marker.on("click", () => onSelectRef.current(stop.day));
-          markers.current[stop.day] = marker;
+      const popupLines = group.stops
+        .map(
+          (stop) =>
+            `<br/>${escapeHtml(dayLabel(stop.day))}: ${escapeHtml(stop.title)}`,
+        )
+        .join("");
+      const marker = L.marker(group.coords, { icon, keyboard: true, zIndexOffset: 1000 })
+        .addTo(mapInstance)
+        .bindPopup(
+          `<div class="bahari-route-popup"><strong>${escapeHtml(group.location)}</strong>${popupLines}<br/><button type="button" data-select-day="${group.days[0]}" class="bahari-route-popup-button">${escapeHtml(c.viewThisDay)}</button></div>`,
+        );
+
+      marker.on("click", () => {
+        onSelectRef.current(group.kind === "day" ? group.days[0] : null);
+      });
+      markers.current[group.key] = marker;
+    });
+
+    const drawRoute = (segments: RouteSegment[]) => {
+      if (routeLayer.current) mapInstance.removeLayer(routeLayer.current);
+      const group = L.layerGroup();
+      for (const segment of segments) {
+        if (segment.dashed) {
+          L.polyline(segment.points, {
+            color: ROUTE_COLOR,
+            weight: 4.5,
+            opacity: 1,
+            dashArray: "2 7",
+            lineJoin: "round",
+            lineCap: "round",
+            smoothFactor: 2,
+          }).addTo(group);
+        } else {
+          L.polyline(segment.points, {
+            color: "#ffffff",
+            weight: 8,
+            opacity: 0.9,
+            lineJoin: "round",
+            lineCap: "round",
+            smoothFactor: 2,
+          }).addTo(group);
+          L.polyline(segment.points, {
+            color: ROUTE_COLOR,
+            weight: 4.5,
+            opacity: 1,
+            lineJoin: "round",
+            lineCap: "round",
+            smoothFactor: 2,
+          }).addTo(group);
         }
+      }
+      group.addTo(mapInstance);
+      routeLayer.current = group;
+    };
 
-        // Draw the route as a white casing under a solid coloured line, both
-        // in one layer group so they are removed together. Failed legs are
-        // dashed straight segments inside the same group.
-        function drawRoute(segments: RouteSegment[]) {
-          if (route.current) mapInstance.removeLayer(route.current);
-          const group = L.layerGroup();
-          for (const segment of segments) {
-            if (segment.dashed) {
-              L.polyline(segment.points, {
-                color: ROUTE_COLOR,
-                weight: 4.5,
-                opacity: 1,
-                dashArray: "2 7",
-                lineJoin: "round",
-                lineCap: "round",
-                smoothFactor: 2,
-              }).addTo(group);
-            } else {
-              L.polyline(segment.points, {
-                color: "#ffffff",
-                weight: 8,
-                opacity: 0.9,
-                lineJoin: "round",
-                lineCap: "round",
-                smoothFactor: 2,
-              }).addTo(group);
-              L.polyline(segment.points, {
-                color: ROUTE_COLOR,
-                weight: 4.5,
-                opacity: 1,
-                lineJoin: "round",
-                lineCap: "round",
-                smoothFactor: 2,
-              }).addTo(group);
-            }
-          }
-          group.addTo(mapInstance);
-          route.current = group;
-          // LayerGroup has no getBounds(); track bounds from the points.
-          const allPoints = segments.flatMap((segment) => segment.points);
-          routeBounds.current = allPoints.length > 0 ? L.latLngBounds(allPoints) : null;
-          return group;
-        }
+    const allPoints = groups.map((group) => group.coords);
+    routeBounds.current =
+      allPoints.length > 0 ? L.latLngBounds(allPoints) : null;
 
-        function fitRoute() {
-          if (!routeBounds.current || !mapInstance) return;
-          if (routeBounds.current.isValid()) {
-            mapInstance.fitBounds(routeBounds.current, { padding: [48, 48] });
-          }
-        }
+    const fitAll = () => {
+      if (!routeBounds.current || !routeBounds.current.isValid()) return;
+      if (groups.length === 1) {
+        mapInstance.setView(groups[0].coords, 9);
+      } else {
+        mapInstance.fitBounds(routeBounds.current, { padding: [48, 48], maxZoom: 9 });
+      }
+    };
 
-        // First render a reliable itinerary line immediately. Replace it with
-        // road-following geometry when the routing service responds.
-        if (points.length > 1) {
-          drawRoute([{ points, dashed: true }]);
-          fitRoute();
-        } else if (points.length === 1) {
-          mapInstance.setView(points[0], 9);
-        }
+    // Dashed preview immediately, then swap in server road geometry.
+    const previewSegments: RouteSegment[] = [];
+    for (let i = 0; i < routePoints.length - 1; i += 1) {
+      previewSegments.push({ points: [routePoints[i], routePoints[i + 1]], dashed: true });
+    }
+    if (previewSegments.length > 0) drawRoute(previewSegments);
+    fitAll();
 
-        mapInstance.on("popupopen", (event: any) => {
-          const node = event.popup.getElement()?.querySelector("[data-select-day]") as HTMLButtonElement | null | undefined;
-          if (!node) return;
-          node.onclick = () => onSelectRef.current(Number(node.dataset.selectDay));
+    mapInstance.on("popupopen", (event: Leaflet.PopupEvent) => {
+      const node = event.popup?.getElement()?.querySelector("[data-select-day]") as
+        | HTMLButtonElement
+        | null
+        | undefined;
+      if (!node) return;
+      node.onclick = () => onSelectRef.current(Number(node.dataset.selectDay));
+    });
+
+    setReady(true);
+    setError(false);
+
+    const invalidate = () => {
+      if (cancelled || !container) return;
+      mapInstance.invalidateSize({ pan: false, animate: false });
+    };
+    window.requestAnimationFrame(invalidate);
+    window.setTimeout(invalidate, 100);
+    window.setTimeout(invalidate, 350);
+    window.setTimeout(invalidate, 800);
+    if (typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(() => {
+        invalidate();
+        // Refit after layout settles so a resized container never crops the route.
+        window.requestAnimationFrame(() => {
+          if (!cancelled) fitAll();
         });
+      });
+      resizeObserver.observe(container);
+    }
+    mapInstance.once("load", invalidate);
 
-        setReady(true);
-        setError(false);
-        // Leaflet may initialize while a responsive grid or accordion is still settling.
-        // Recalculate repeatedly and observe size changes to prevent a compressed map.
-        const invalidate = () => {
-          if (!cancelled && mapInstance && element.current) {
-            mapInstance.invalidateSize({ pan: false, animate: false });
-          }
-        };
-        window.requestAnimationFrame(invalidate);
-        window.setTimeout(invalidate, 100);
-        window.setTimeout(invalidate, 350);
-        window.setTimeout(invalidate, 800);
-        resizeObserver = typeof ResizeObserver !== "undefined" && element.current
-          ? new ResizeObserver(invalidate)
-          : null;
-        if (resizeObserver && element.current) resizeObserver.observe(element.current);
-        mapInstance.once("load", invalidate);
-
-        if (validStops.length > 1) {
-          // Dedupe consecutive stops closer than ~2 km for the routing request
-          // only; every stop still gets its pin above.
-          const routeStops: Stop[] = [];
-          for (const stop of validStops) {
-            const last = routeStops[routeStops.length - 1];
-            if (!last || haversineKm(last.coords, stop.coords) >= 2) routeStops.push(stop);
-          }
-
-          if (routeStops.length < 2) {
-            setRoutingStatus("fallback");
+    async function loadRoadGeometry() {
+      if (routePoints.length < 2) {
+        setRoutingStatus("fallback");
+        return;
+      }
+      const cacheKey =
+        ROUTE_CACHE_PREFIX +
+        JSON.stringify({ points: routePoints, transfers: routeTransfers });
+      try {
+        const cached = window.sessionStorage.getItem(cacheKey);
+        if (cached) {
+          const parsed = JSON.parse(cached) as RouteResultShape;
+          if (Array.isArray(parsed.segments) && parsed.segments.length > 0 && !cancelled) {
+            drawRoute(parsed.segments);
+            fitAll();
+            setRoutingStatus(parsed.status);
             return;
           }
-
-          const cacheKey = ROUTE_CACHE_PREFIX + stopsKey;
-          try {
-            const cached = window.sessionStorage.getItem(cacheKey);
-            if (cached) {
-              const parsed = JSON.parse(cached) as { status: RoutingStatus; segments: RouteSegment[] };
-              if (Array.isArray(parsed.segments) && parsed.segments.length > 0 && !cancelled) {
-                drawRoute(parsed.segments);
-                fitRoute();
-                setRoutingStatus(parsed.status === "road" || parsed.status === "partial" ? parsed.status : "fallback");
-              }
-              return;
-            }
-          } catch {
-            // Cache unreadable (private mode, quota) — fall through to fetching.
-          }
-
-          const controller = new AbortController();
-          routeRequest.current = controller;
-          setRoutingStatus("loading");
-          try {
-            // One request per leg so a single failure cannot drop the whole
-            // route: failing legs fall back to a dashed straight segment.
-            const legRequests = [];
-            for (let i = 0; i < routeStops.length - 1; i += 1) {
-              const from = routeStops[i].coords;
-              const to = routeStops[i + 1].coords;
-              legRequests.push(
-                fetch(
-                  `${ROUTE_URL}/${from[1]},${from[0]};${to[1]},${to[0]}?overview=full&geometries=geojson&continue_straight=true`,
-                  { signal: controller.signal },
-                ).then(async (response) => {
-                  if (!response.ok) throw new Error("Road routing request failed.");
-                  const result = await response.json();
-                  const geometry = result?.routes?.[0]?.geometry?.coordinates;
-                  if (!Array.isArray(geometry) || geometry.length < 2) throw new Error("No road route returned.");
-                  const roadPoints: [number, number][] = geometry.map(
-                    (point: [number, number]) => [point[1], point[0]],
-                  );
-                  return roadPoints;
-                }),
-              );
-            }
-
-            const settled = await Promise.allSettled(legRequests);
-            if (cancelled || !mapInstance) return;
-
-            const segments: RouteSegment[] = [];
-            let succeeded = 0;
-            settled.forEach((outcome, i) => {
-              if (outcome.status === "fulfilled") {
-                succeeded += 1;
-                segments.push({ points: outcome.value, dashed: false });
-              } else {
-                segments.push({
-                  points: [routeStops[i].coords, routeStops[i + 1].coords],
-                  dashed: true,
-                });
-              }
-            });
-
-            const status: RoutingStatus =
-              succeeded === settled.length ? "road" : succeeded === 0 ? "fallback" : "partial";
-
-            drawRoute(segments);
-            fitRoute();
-            setRoutingStatus(status);
-
-            try {
-              window.sessionStorage.setItem(cacheKey, JSON.stringify({ status, segments }));
-            } catch {
-              // Cache full or unavailable — the route still renders.
-            }
-          } catch (routingError) {
-            if (routingError instanceof Error && routingError.name === "AbortError") return;
-            // Keep the itinerary connected if the public best-effort router is
-            // temporarily unavailable; do not leave the map blank.
-            if (!cancelled) setRoutingStatus("fallback");
-          }
-        } else {
-          setRoutingStatus("fallback");
         }
+      } catch {
+        // Cache unreadable — fall through to the server.
+      }
+
+      const controller = new AbortController();
+      routeRequest.current = controller;
+      setRoutingStatus("loading");
+      try {
+        const coordsParam = routePoints.map((p) => `${p[0]},${p[1]}`).join(";");
+        const response = await fetch(
+          `/api/route-geometry?coords=${encodeURIComponent(coordsParam)}&transfers=${routeTransfers.join(",")}`,
+          { signal: controller.signal },
+        );
+        if (!response.ok) throw new Error("Route geometry request failed.");
+        const result = (await response.json()) as RouteResultShape & { success?: boolean };
+        if (!result || !Array.isArray(result.segments) || result.segments.length === 0) {
+          throw new Error("No route geometry returned.");
+        }
+        if (cancelled) return;
+        drawRoute(result.segments);
+        fitAll();
+        setRoutingStatus(result.status);
+        try {
+          window.sessionStorage.setItem(
+            cacheKey,
+            JSON.stringify({ segments: result.segments, status: result.status }),
+          );
+        } catch {
+          // Cache full or unavailable — the route still renders.
+        }
+      } catch (routingError) {
+        if (routingError instanceof Error && routingError.name === "AbortError") return;
+        if (!cancelled) setRoutingStatus("fallback");
+      }
+    }
+
+    void loadRoadGeometry();
       } catch {
         if (!cancelled) {
           setError(true);
@@ -364,36 +367,65 @@ export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelect
       }
     }
 
-    // Avoid creating a map without any itinerary coordinates.
-    if (parsedStops.length > 0) void init();
+    void init();
 
     return () => {
       cancelled = true;
       routeRequest.current?.abort();
       routeRequest.current = null;
       resizeObserver?.disconnect();
-      mapInstance?.remove();
-      if (map.current === mapInstance) map.current = null;
+      map.current?.remove();
+      map.current = null;
       markers.current = {};
-      route.current = null;
+      routeLayer.current = null;
       routeBounds.current = null;
     };
+    // Rebuild only when the stop set itself changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stopsKey]);
 
   useEffect(() => {
-    if (!map.current) return;
+    const mapInstance = map.current;
+    if (!mapInstance) return;
+
+    // Highlight the pin group containing the active day.
+    Object.values(markers.current).forEach((marker) => {
+      const el = marker.getElement();
+      const pin = el?.querySelector(".bahari-route-pin");
+      pin?.classList.toggle("is-active", false);
+    });
+
     if (activeDay == null) {
       if (routeBounds.current && routeBounds.current.isValid()) {
-        map.current.fitBounds(routeBounds.current, { padding: [48, 48] });
+        if (groups.length === 1) {
+          mapInstance.setView(groups[0].coords, 9);
+        } else {
+          mapInstance.fitBounds(routeBounds.current, { padding: [48, 48], maxZoom: 9 });
+        }
       }
       return;
     }
-    const marker = markers.current[activeDay];
+
+    const group = groups.find((candidate) => candidate.days.includes(activeDay));
+    if (!group) return;
+    const marker = markers.current[group.key];
     if (marker) {
-      map.current.flyTo(marker.getLatLng(), 10, { duration: 0.65 });
+      const el = marker.getElement();
+      el?.querySelector(".bahari-route-pin")?.classList.add("is-active");
+      mapInstance.flyTo(group.coords, 10, { duration: 0.65 });
       marker.openPopup();
     }
-  }, [activeDay]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeDay, stopsKey]);
+
+  const statusText =
+    routingStatus === "road"
+      ? copy.statusRoad
+      : routingStatus === "partial"
+        ? copy.statusPartial
+        : routingStatus === "loading"
+          ? copy.statusLoading
+          : copy.statusFallback;
 
   return (
     <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-card">
@@ -401,29 +433,28 @@ export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelect
         .bahari-route-pin-wrap { background: transparent; border: 0; }
         .bahari-route-pin {
           display: flex; width: 30px; height: 30px; align-items: center; justify-content: center;
-          border: 2px solid white; border-radius: 999px; background: ${INK}; color: white;
-          font-weight: 600; font-size: 12px; box-shadow: 0 2px 8px hsl(var(--foreground) / .2);
+          border: 2px solid white; border-radius: 999px; background: hsl(var(--foreground)); color: white;
+          font-weight: 600; font-size: 11px; box-shadow: 0 2px 8px hsl(var(--foreground) / .2);
         }
         .bahari-route-pin--endpoint {
-          width: 36px; height: 36px; background: hsl(var(--primary)); font-size: 13px;
+          width: 36px; height: 36px; background: hsl(var(--primary)); font-size: 12px;
         }
-        .bahari-route-pin[data-day="${activeDay}"] { background: hsl(var(--primary)); transform: scale(1.18); }
-        .leaflet-container { width: 100%; height: 100%; background: hsl(var(--secondary)); z-index: 0; }
+        .bahari-route-pin.is-active { background: hsl(var(--primary)); transform: scale(1.18); }
+        .leaflet-container { width: 100%; background: hsl(var(--secondary)); z-index: 0; }
         .leaflet-container .leaflet-tile,
         .leaflet-container .leaflet-tile-container img { max-width: none !important; max-height: none !important; }
         .leaflet-container img { max-width: none !important; }
-        .leaflet-control-attribution { font-size: 7px !important; line-height: 1.15 !important; background: hsl(var(--background) / .55) !important; color: ${MUTED} !important; box-shadow: none !important; padding: 0 2px !important; }
-        .leaflet-control-attribution a { color: ${MUTED} !important; text-decoration: none !important; }
+        .leaflet-control-attribution { font-size: 7px !important; line-height: 1.15 !important; background: hsl(var(--background) / .55) !important; color: hsl(var(--muted-foreground)) !important; box-shadow: none !important; padding: 0 2px !important; }
+        .leaflet-control-attribution a { color: hsl(var(--muted-foreground)) !important; text-decoration: none !important; }
         .bahari-route-popup { line-height: 1.6; min-width: 150px; }
-        .bahari-route-popup-button { display: inline-block; margin-top: 7px; color: ${INK}; font-weight: 700; cursor: pointer; }
+        .bahari-route-popup-button { display: inline-block; margin-top: 7px; color: hsl(var(--foreground)); font-weight: 700; cursor: pointer; }
       `}</style>
       <div className="relative">
         <div
           ref={element}
           role="application"
-          aria-label={`${copy.mapLabel}: ${safariTitle}`}
-          className="!h-[280px] !min-h-[280px] w-full"
-          style={{ height: "280px", minHeight: "280px", width: "100%", display: "block" }}
+          aria-label={copy.ariaLabel.replace("{title}", safariTitle)}
+          className="h-[360px] w-full sm:h-[480px]"
         />
         {!ready && !error && (
           <div className="absolute inset-0 flex items-center justify-center bg-surface/90 text-sm text-muted-foreground" role="status">
@@ -437,19 +468,14 @@ export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelect
           </div>
         )}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-3 text-xs text-muted-foreground">
-        <span>{copy.pins}</span>
-        <span>
-          {routingStatus === "road"
-            ? copy.road
-            : routingStatus === "partial"
-              ? copy.partial
-              : routingStatus === "loading"
-                ? copy.preparing
-                : copy.direct}
-          {" · "}{copy.zoom}
-        </span>
+      {/* Strings come from the i18n catalogue; keep the DOM auto-translator
+          from reverting dynamic status text to its first-rendered value. */}
+      <div data-no-auto-translate="true" className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-3 text-xs text-muted-foreground">
+        <span>{copy.legend}</span>
+        <span>{statusText}</span>
       </div>
     </div>
   );
 }
+
+type RouteResultShape = { segments: RouteSegment[]; status: RoutingStatus };
