@@ -8,6 +8,7 @@ import { MapPin, Plane, CarFront, Clock, Ticket, UserRound, ArrowUpRight, Chevro
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import PageShell from '@/components/PageShell';
+import { Button, ButtonLink } from '@/components/design-system';
 import { BoardingPassLoader } from '@/components/loading';
 import { TRANSFER_PRICES, JKIA_FLY_DRIVE } from '@/lib/pricing-2027';
 import { getPricingCopy } from '@/lib/pricing-i18n';
@@ -136,12 +137,9 @@ export default function TransfersPageClient() {
               <p className="font-sans text-white/80 text-lg leading-relaxed mb-8 max-w-lg">
                 {tr.subtitle}
               </p>
-              <Link
-                href="/transfers"
-                className="btn-pill btn-pill-orange flex items-center gap-2"
-              >
-                {tr.cta} <ChevronRight className="h-4 w-4" />
-              </Link>
+              <ButtonLink href="/transfers" variant="orange" size="lg">
+                {tr.cta} <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+              </ButtonLink>
             </div>
           </div>
         </section>
@@ -224,12 +222,9 @@ export default function TransfersPageClient() {
                 <h2 className="font-sans font-semibold text-2xl text-foreground mb-2">Choose your arrival</h2>
                 <p className="font-sans text-muted-foreground">Private transfers from every coastal gateway and international airport.</p>
               </div>
-              <Link
-                href="/transfers"
-                className="btn-pill btn-pill-outline flex items-center gap-2"
-              >
-                View all options <ChevronRight className="h-4 w-4" />
-              </Link>
+              <ButtonLink href="/transfers" variant="secondary" size="lg">
+                View all options <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+              </ButtonLink>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -269,13 +264,15 @@ export default function TransfersPageClient() {
                     <div className="p-5 flex-1 flex flex-col">
                       <h3 className="font-sans font-semibold text-lg text-foreground mb-2">{dest.name}</h3>
                       <p className="font-sans text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-3">{dest.desc}</p>
-                      <button
+                      <Button
                         type="button"
                         onClick={() => handleBook(dest.bookingValue)}
-                        className="btn-pill btn-pill-orange w-full flex items-center justify-center gap-2"
+                        variant="orange"
+                        size="lg"
+                        className="w-full"
                       >
-                        Book this transfer <ArrowUpRight className="h-3.5 w-3.5" />
-                      </button>
+                        Book this transfer <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
+                      </Button>
                     </div>
                   </article>
                 );
@@ -336,13 +333,14 @@ export default function TransfersPageClient() {
             <div className="max-w-3xl mx-auto text-center">
               <h2 className="font-sans font-semibold text-2xl text-white mb-4">Ready to arrange your transfer?</h2>
               <p className="font-sans text-white/80 mb-8">Tell us your flight details and we&apos;ll have a vehicle waiting.</p>
-              <button
+              <Button
                 type="button"
                 onClick={() => handleBook('Private 4×4 Driver')}
-                className="btn-pill btn-pill-orange flex items-center justify-center gap-2"
+                variant="orange"
+                size="lg"
               >
-                Request your transfer <ChevronRight className="h-4 w-4" />
-              </button>
+                Request your transfer <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+              </Button>
             </div>
           </div>
         </section>

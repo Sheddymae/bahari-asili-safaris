@@ -4,6 +4,7 @@ import { useState, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import { MapPin, Phone, Mail, MessageCircle, ChevronRight } from 'lucide-react';
 import PageShell from '@/components/PageShell';
+import { Button } from '@/components/design-system';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { PHONE_TEL, whatsappHref } from '@/lib/contact-info';
 
@@ -62,12 +63,9 @@ export default function ContactPageClient() {
           </div>
 
           <div className="text-center">
-            <button
-              onClick={openBooking}
-              className="btn-pill btn-pill-teal inline-flex items-center justify-center gap-2"
-            >
-              {t.contact.quoteTitle} <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+            <Button onClick={openBooking} variant="teal" size="lg">
+              {t.contact.quoteTitle} <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            </Button>
           </div>
         </div>
       </section>

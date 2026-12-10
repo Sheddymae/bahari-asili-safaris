@@ -6,8 +6,14 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 /*
-  The only place button styling lives. The primary orange token is used here and nowhere else as a fill.
-  Primary label is near-black (6.7:1 on orange). White would be 2.8:1 and fail accessibility.
+  The only place button styling lives. The orange token is used here and nowhere else as a fill.
+  Orange label is near-black (6.7:1 on orange). White would be 2.8:1 and fail accessibility.
+
+  Variant vocabulary (design brief → this API):
+    primary CTA (safari orange, booking actions)  -> variant="orange"
+    secondary (ocean teal fill)                   -> variant="teal" (alias of "primary")
+    secondary outline                             -> variant="secondary"
+    text action                                   -> variant="ghost" or "link"
 
   The legacy shadcn names (default, outline, destructive, link, default/icon sizes) are kept
   as aliases so existing ui primitives continue to work while pages move to the new API.
@@ -18,6 +24,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary: 'bg-primary text-primary-foreground hover:bg-primary-hover',
+        teal: 'bg-primary text-primary-foreground hover:bg-primary-hover',
         secondary: 'border border-foreground text-foreground hover:bg-foreground hover:text-background',
         ghost: 'text-foreground hover:bg-surface',
         onImage: 'border border-white/40 bg-foreground/70 text-white backdrop-blur-sm hover:bg-foreground hover:text-background focus-visible:ring-white',
@@ -30,7 +37,7 @@ const buttonVariants = cva(
         link: 'text-foreground underline-offset-4 hover:underline',
       },
       size: {
-        sm: 'h-9 px-4 text-sm',
+        sm: 'min-h-11 px-4 text-sm',
         md: 'h-11 px-6 text-[15px]',
         lg: 'h-12 px-8 text-base',
 

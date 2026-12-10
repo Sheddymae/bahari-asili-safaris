@@ -1,4 +1,4 @@
-export { Button, buttonVariants, type ButtonProps } from './Button';
+export { Button, ButtonLink, buttonVariants, type ButtonLinkProps, type ButtonProps } from './Button';
 export { Card, CardBody, CardFooter, CardText, CardTitle } from './Card';
 export { Container, type ContainerProps } from './Container';
 export { FallbackLanguageBanner } from './FallbackLanguageBanner';

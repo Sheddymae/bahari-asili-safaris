@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, MapPin } from 'lucide-react';
 import type { SafariTab } from '@/lib/tours-data';
-import { Container, Section, SectionHeader } from '@/components/design-system';
+import { ButtonLink, Container, Section, SectionHeader } from '@/components/design-system';
 import { useHomeCopy } from './useHomeCopy';
 import { useSafariCatalogue } from './useSafariCatalogue';
 
@@ -40,12 +40,9 @@ export default function HomeFromWatamu() {
               spacing="none"
             />
             <p className="mt-6 font-sans text-sm leading-7 text-muted-foreground">{c.watamu.note}</p>
-            <Link
-              href="/destinations"
-              className="btn-pill btn-pill-teal inline-flex items-center gap-2"
-            >
+            <ButtonLink href="/destinations" variant="teal" size="lg" className="mt-6">
               {c.watamu.cta} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-            </Link>
+            </ButtonLink>
           </div>
           <div className="relative h-[500px] lg:h-[600px] overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
             <Image

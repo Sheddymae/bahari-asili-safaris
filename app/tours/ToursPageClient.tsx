@@ -21,7 +21,7 @@ import {
   getExcursionPriceById,
   excursionStartingPrice,
 } from '@/lib/pricing-2027';
-import { TourCard } from '@/components/design-system';
+import { ButtonLink, TourCard } from '@/components/design-system';
 import { tourDuration } from '@/lib/format';
 import { LionWithJeepLoader, SafariJeepLoader } from '@/components/loading';
 
@@ -116,9 +116,9 @@ function ToursPageInner() {
               <a href="#tour-options" onClick={() => setActiveTab('private')} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/70 px-7 py-3.5 font-sans text-[0.9375rem] font-semibold text-white transition-colors hover:bg-white hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2">
                 {t.tours.private} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <Link href="/contact" className="btn-pill btn-pill-orange flex items-center justify-center gap-2">
-                {t.nav.contact} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              <ButtonLink href="/contact" variant="orange" size="lg">
+                {t.nav.contact} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+              </ButtonLink>
             </div>
           </div>
         </div>
