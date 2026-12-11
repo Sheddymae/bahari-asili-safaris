@@ -107,6 +107,30 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
     return [...overlap, ...popular, ...remaining].slice(0, 3);
   }, [safari]);
 
+  useEffect(() => {
+    if (!safari) return;
+    const mapSection = document.getElementById('route-map');
+    if (!mapSection || typeof IntersectionObserver === 'undefined') { setMapVisible(true); return; }
+    const mapObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setMapVisible(true); mapObserver.disconnect(); }
+    }, { rootMargin: '250px 0px' });
+    mapObserver.observe(mapSection);
+    return () => mapObserver.disconnect();
+  }, [safari]);
+
+  useEffect(() => {
+    if (!safari || typeof IntersectionObserver === 'undefined') return;
+    const sectionIds = ['overview', 'pricing', 'itinerary', 'cost', 'best-time', 'prepare', 'faq', 'route-map'];
+    const nodes = sectionIds.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    if (!nodes.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: '-120px 0px -65% 0px', threshold: [0, 0.2, 0.5] });
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, [safari, locale]);
+
   if (!safari && localeLoading) {
     return (
       <>
@@ -174,26 +198,7 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
     }
   };
 
-  useEffect(() => {
-    const mapSection = document.getElementById('route-map');
-    if (!mapSection || typeof IntersectionObserver === 'undefined') { setMapVisible(true); return; }
-    const mapObserver = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setMapVisible(true); mapObserver.disconnect(); }
-    }, { rootMargin: '250px 0px' });
-    mapObserver.observe(mapSection);
-    return () => mapObserver.disconnect();
-  }, [safari]);
 
-  useEffect(() => {
-    const nodes = sectionLinks.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    if (!nodes.length || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActiveSection(visible.target.id);
-    }, { rootMargin: '-120px 0px -65% 0px', threshold: [0, 0.2, 0.5] });
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, [safari, locale]);
 
   const facts = (
     <div className="flex flex-wrap items-center gap-3 mb-8">
