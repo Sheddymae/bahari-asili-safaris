@@ -1,5 +1,6 @@
 import BookingPageClient from './BookingPageClient';
-import { safaris, excursions } from '@/lib/tours-data';
+import { excursions } from '@/lib/tours-data';
+import { safaris } from '@/lib/safari-catalogue';
 
 interface BookingPageProps {
   searchParams: Promise<{ tour?: string; program?: string; season?: 'low' | 'high' }>;
