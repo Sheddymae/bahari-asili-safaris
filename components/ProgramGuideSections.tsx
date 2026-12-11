@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ProgramGuide, SeasonRating } from '@/lib/program-guide';
+import type { Locale } from '@/lib/i18n';
 
 const RATING_STYLE: Record<SeasonRating, string> = {
   Excellent: 'bg-surface text-foreground border-border',
@@ -42,23 +43,34 @@ export default function ProgramGuideSections({
   guide,
   destinationLinks,
   showOverview = true,
+  locale = 'en',
 }: {
   guide: ProgramGuide;
   destinationLinks: { slug: string; name: string }[];
   showOverview?: boolean;
+  locale?: Locale;
 }) {
   const { cost, bestTime, children: kids, mobility, packing, health } = guide;
+  const it = locale === 'it';
+  const guideLinks = it
+    ? [
+        { href: '/guides/kenya-safari-costs', label: 'Quanto costa un safari in Kenya' },
+        { href: '/guides/best-time-for-a-kenya-safari', label: 'Periodo migliore per un safari in Kenya o una vacanza sulla costa' },
+        { href: '/guides/kenya-safari-with-kids-and-seniors', label: 'Safari con bambini o viaggiatori senior' },
+        { href: '/guides/kenya-safari-packing-list', label: 'Lista di cose da portare per un safari in Kenya' },
+      ]
+    : GUIDE_LINKS;
 
   return (
     <div className="program-guide">
       {showOverview && <section id="overview" aria-labelledby="overview-heading" className="mb-6 rounded-2xl border border-border bg-white p-5 shadow-card sm:p-6">
         <h2 id="overview-heading" className="mb-3 font-sans text-xl font-semibold text-foreground">
-          {guide.name} at a glance
+          {it ? `${guide.name} in breve` : `${guide.name} at a glance`}
         </h2>
         <Capsule>{guide.answerCapsule}</Capsule>
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left font-sans text-sm">
-            <caption className="sr-only">Quick facts for the {guide.name}</caption>
+            <caption className="sr-only">{it ? `Informazioni rapide su ${guide.name}` : `Quick facts for the ${guide.name}`}</caption>
             <tbody>
               {guide.quickFacts.map((fact) => (
                 <tr key={fact.label} className="border-b border-border last:border-0">
@@ -71,30 +83,30 @@ export default function ProgramGuideSections({
         </div>
 </section>}
 
-      <Section id="cost" heading={`How much does the ${guide.name} cost?`}>
+      <Section id="cost" heading={it ? `Quanto costa ${guide.name}?` : `How much does the ${guide.name} cost?`}>
         <Capsule>{cost.capsule}</Capsule>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <h3 className="mb-2 font-sans text-xs font-semibold tracking-normal text-foreground">What is included</h3>
+            <h3 className="mb-2 font-sans text-xs font-semibold tracking-normal text-foreground">Cosa è incluso</h3>
             <ul className="space-y-2">
               {cost.includes.map((item) => <li key={item} className="font-sans text-sm leading-relaxed text-foreground">✓ {item}</li>)}
             </ul>
           </div>
           <div>
-            <h3 className="mb-2 font-sans text-xs font-semibold tracking-normal text-destructive">What is not included</h3>
+            <h3 className="mb-2 font-sans text-xs font-semibold tracking-normal text-destructive">Cosa non è incluso</h3>
             <ul className="space-y-2">
               {cost.excludes.map((item) => <li key={item} className="font-sans text-sm leading-relaxed text-foreground">✕ {item}</li>)}
             </ul>
           </div>
         </div>
-        <h3 className="mb-2 mt-5 font-sans text-sm font-semibold text-foreground">What changes the price</h3>
+        <h3 className="mb-2 mt-5 font-sans text-sm font-semibold text-foreground">Cosa influisce sul prezzo</h3>
         <ul className="list-disc space-y-1.5 pl-5">
           {cost.drivers.map((item) => <li key={item} className="font-sans text-sm leading-relaxed text-foreground">{item}</li>)}
         </ul>
         <p className="mt-4 font-sans text-sm leading-relaxed text-muted-foreground">{cost.highSeasonNote}</p>
 </Section>
 
-      <Section id="best-time" heading={`When is the best time to do the ${guide.name}?`}>
+      <Section id="best-time" heading={it ? `Qual è il periodo migliore per ${guide.name}?` : `When is the best time to do the ${guide.name}?`}>
         <Capsule>{bestTime.capsule}</Capsule>
         <div className="mb-4 grid grid-cols-12 gap-1" role="img" aria-label="Twelve-month seasonal rating bar">
           {bestTime.months.map((month) => (
@@ -106,9 +118,9 @@ export default function ProgramGuideSections({
             <caption className="sr-only">Month-by-month season guide for the {guide.name}</caption>
             <thead>
               <tr className="border-b border-border">
-                <th scope="col" className="py-2 pr-4 font-semibold text-foreground">Month</th>
-                <th scope="col" className="py-2 pr-4 font-semibold text-foreground">Rating</th>
-                <th scope="col" className="py-2 font-semibold text-foreground">What to expect</th>
+                <th scope="col" className="py-2 pr-4 font-semibold text-foreground">{it ? 'Mese' : 'Month'}</th>
+                <th scope="col" className="py-2 pr-4 font-semibold text-foreground">{it ? 'Valutazione' : 'Rating'}</th>
+                <th scope="col" className="py-2 font-semibold text-foreground">{it ? 'Cosa aspettarsi' : 'What to expect'}</th>
               </tr>
             </thead>
             <tbody>
@@ -128,14 +140,14 @@ export default function ProgramGuideSections({
       </Section>
 
       <div id="who-its-for" className="grid gap-6 md:grid-cols-2 scroll-mt-28">
-      <Section id="with-children" heading={`Is the ${guide.name} suitable for children?`}>
+      <Section id="with-children" heading={it ? `${guide.name} è adatto ai bambini?` : `Is the ${guide.name} suitable for children?`}>
         <Capsule>{kids.capsule}</Capsule>
         <ul className="list-disc space-y-2 pl-5">
           {kids.points.map((point) => <li key={point} className="font-sans text-sm leading-relaxed text-foreground">{point}</li>)}
         </ul>
       </Section>
 
-      <Section id="mobility" heading="Is it suitable for older travellers or guests with limited mobility?">
+      <Section id="mobility" heading="È adatto a viaggiatori senior o persone con mobilità ridotta?">
         <Capsule>{mobility.capsule}</Capsule>
         <ul className="list-disc space-y-2 pl-5">
           {mobility.points.map((point) => <li key={point} className="font-sans text-sm leading-relaxed text-foreground">{point}</li>)}
@@ -144,9 +156,9 @@ export default function ProgramGuideSections({
       </div>
 
       <details id="prepare" className="mb-6 rounded-2xl border border-border bg-white p-5 shadow-card scroll-mt-28">
-        <summary className="cursor-pointer font-sans text-xl font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Prepare: packing, health and travel insurance</summary>
+        <summary className="cursor-pointer font-sans text-xl font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Prepararsi: bagagli, salute e assicurazione di viaggio</summary>
         <div className="mt-4">
-      <Section id="packing" heading={`What should I pack for the ${guide.name}?`}>
+      <Section id="packing" heading={it ? `Cosa mettere in valigia per ${guide.name}?` : `What should I pack for the ${guide.name}?`}>
         <Capsule>{packing.capsule}</Capsule>
         <div className="grid gap-5 sm:grid-cols-2">
           {packing.groups.map((group) => (
@@ -158,18 +170,18 @@ export default function ProgramGuideSections({
             </div>
           ))}
         </div>
-        <h3 className="mb-2 mt-5 font-sans text-sm font-semibold text-foreground">What is supplied, and what to check</h3>
+        <h3 className="mb-2 mt-5 font-sans text-sm font-semibold text-foreground">Cosa viene fornito e cosa verificare</h3>
         <ul className="list-disc space-y-1.5 pl-5">
           {packing.supplied.map((item) => <li key={item} className="font-sans text-sm leading-relaxed text-foreground">{item}</li>)}
         </ul>
       </Section>
 
-      <Section id="health-safety" heading={`Is the ${guide.name} safe? Health, vaccinations and insurance`}>
+      <Section id="health-safety" heading={it ? `${guide.name} è sicuro? Salute, vaccinazioni e assicurazione` : `Is the ${guide.name} safe? Health, vaccinations and insurance`}>
         <Capsule>{health.capsule}</Capsule>
         <ul className="list-disc space-y-2 pl-5">
           {health.points.map((point) => <li key={point} className="font-sans text-sm leading-relaxed text-foreground">{point}</li>)}
         </ul>
-        <h3 className="mb-2 mt-4 font-sans text-sm font-semibold text-foreground">Sources</h3>
+        <h3 className="mb-2 mt-4 font-sans text-sm font-semibold text-foreground">{it ? 'Fonti' : 'Sources'}</h3>
         <ul className="space-y-1">
           {health.sources.map((source) => (
             <li key={source.url} className="font-sans text-sm">
@@ -178,13 +190,13 @@ export default function ProgramGuideSections({
           ))}
         </ul>
         <p className="mt-3 font-sans text-xs text-muted-foreground">
-          General guidance only, not medical advice. Confirm vaccinations, malaria tablets and entry requirements with a travel health professional and the official Kenya eTA portal.
+          {it ? 'Indicazioni generali, non consulenza medica. Verifica vaccinazioni, profilassi antimalarica e requisiti di ingresso con un professionista della salute dei viaggi e sul portale ufficiale Kenya eTA.' : 'General guidance only, not medical advice. Confirm vaccinations, malaria tablets and entry requirements with a travel health professional and the official Kenya eTA portal.'}
         </p>
       </Section>
         </div>
       </details>
 
-      <Section id="faq" heading={`${guide.name} — frequently asked questions`}>
+      <Section id="faq" heading={it ? `${guide.name} — domande frequenti` : `${guide.name} — frequently asked questions`}>
         <div className="divide-y divide-border">
           {guide.faqs.map((faq, index) => (
             <details key={faq.q} className="group py-3 first:pt-0 last:pb-0">
@@ -199,9 +211,9 @@ export default function ProgramGuideSections({
       </Section>
 
       <section aria-labelledby="guide-links-heading" className="mb-6 rounded-2xl border border-border bg-surface p-5 sm:p-6">
-        <h2 id="guide-links-heading" className="mb-3 font-sans text-lg font-semibold text-foreground">Plan the rest of your trip</h2>
+        <h2 id="guide-links-heading" className="mb-3 font-sans text-lg font-semibold text-foreground">Organizza il resto del viaggio</h2>
         <ul className="grid gap-2 sm:grid-cols-2">
-          {GUIDE_LINKS.map((link) => (
+          {guideLinks.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className="font-sans text-sm font-semibold text-foreground underline hover:text-foreground">{link.label}</Link>
             </li>
@@ -209,7 +221,7 @@ export default function ProgramGuideSections({
           {destinationLinks.map((destination) => (
             <li key={destination.slug}>
               <Link href={`/destinations/${destination.slug}`} className="font-sans text-sm font-semibold text-foreground underline hover:text-foreground">
-                {destination.name} destination guide
+                {it ? `Guida alla destinazione ${destination.name}` : `${destination.name} destination guide`}
               </Link>
             </li>
           ))}
