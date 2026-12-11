@@ -8,6 +8,7 @@ type Props = {
   safariTitle: string;
   activeDay: number | null;
   onSelectDay: (day: number | null) => void;
+  labels?: { day: string; viewDay: string; mapLabel: string; loading: string; errorTitle: string; errorBody: string; pins: string; road: string; partial: string; preparing: string; direct: string; zoom: string };
 };
 
 declare global {
@@ -83,7 +84,8 @@ function loadLeaflet(): Promise<any> {
   });
 }
 
-export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelectDay }: Props) {
+export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelectDay, labels }: Props) {
+  const copy = labels ?? { day: 'Day', viewDay: 'View this day', mapLabel: 'Interactive route map', loading: '{copy.loading}', errorTitle: 'The interactive map could not start.', errorBody: 'Check your connection and reload the page.', pins: '{copy.pins}', road: 'Road route', partial: 'Road route · dashed sections are direct lines', preparing: 'Preparing route…', direct: 'Direct itinerary line', zoom: 'Zoom in for destination streets and place names' };
   const element = useRef<HTMLDivElement | null>(null);
   const map = useRef<any>(null);
   const markers = useRef<Record<number, any>>({});
@@ -167,7 +169,7 @@ export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelect
           const marker = L.marker(stop.coords, { icon, keyboard: true, zIndexOffset: 1000 })
             .addTo(mapInstance)
             .bindPopup(
-              `<div class="bahari-route-popup"><strong>Day ${stop.day}: ${escapeHtml(stop.title)}</strong><br/><span>${escapeHtml(stop.location)}</span><br/><button type="button" data-select-day="${stop.day}" class="bahari-route-popup-button">View this day</button></div>`,
+              `<div class="bahari-route-popup"><strong>${escapeHtml(copy.day)} ${stop.day}: ${escapeHtml(stop.title)}</strong><br/><span>${escapeHtml(stop.location)}</span><br/><button type="button" data-select-day="${stop.day}" class="bahari-route-popup-button">${escapeHtml(copy.viewDay)}</button></div>`,
             );
 
           marker.on("click", () => onSelectRef.current(stop.day));
@@ -419,9 +421,9 @@ export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelect
         <div
           ref={element}
           role="application"
-          aria-label={`Interactive route map for ${safariTitle}`}
-          className="!h-[360px] !min-h-[360px] w-full sm:!h-[470px] sm:!min-h-[470px]"
-          style={{ height: "360px", minHeight: "360px", width: "100%", display: "block" }}
+          aria-label={`${copy.mapLabel}: ${safariTitle}`}
+          className="!h-[280px] !min-h-[280px] w-full"
+          style={{ height: "280px", minHeight: "280px", width: "100%", display: "block" }}
         />
         {!ready && !error && (
           <div className="absolute inset-0 flex items-center justify-center bg-surface/90 text-sm text-muted-foreground" role="status">
@@ -430,8 +432,8 @@ export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelect
         )}
         {error && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-surface p-6 text-center text-sm text-muted-foreground">
-            <strong>The interactive map could not start.</strong>
-            <span>Check your connection and reload the page.</span>
+            <strong>{copy.errorTitle}</strong>
+            <span>{copy.errorBody}</span>
           </div>
         )}
       </div>
@@ -439,13 +441,13 @@ export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelect
         <span>Numbered pins mark itinerary days</span>
         <span>
           {routingStatus === "road"
-            ? "Road route"
+            ? copy.road
             : routingStatus === "partial"
-              ? "Road route · dashed sections are direct lines"
+              ? copy.partial
               : routingStatus === "loading"
-                ? "Preparing route…"
-                : "Direct itinerary line"}
-          {" · "}Zoom in for destination streets and place names
+                ? copy.preparing
+                : copy.direct}
+          {" · "}{copy.zoom}
         </span>
       </div>
     </div>
