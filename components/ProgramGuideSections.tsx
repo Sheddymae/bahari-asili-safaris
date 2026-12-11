@@ -87,19 +87,19 @@ export default function ProgramGuideSections({
         <Capsule>{cost.capsule}</Capsule>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <h3 className="mb-2 font-sans text-xs font-semibold tracking-normal text-foreground">Cosa è incluso</h3>
+            <h3 className="mb-2 font-sans text-xs font-semibold tracking-normal text-foreground">{it ? 'Cosa è incluso' : 'What is included'}</h3>
             <ul className="space-y-2">
               {cost.includes.map((item) => <li key={item} className="font-sans text-sm leading-relaxed text-foreground">✓ {item}</li>)}
             </ul>
           </div>
           <div>
-            <h3 className="mb-2 font-sans text-xs font-semibold tracking-normal text-destructive">Cosa non è incluso</h3>
+            <h3 className="mb-2 font-sans text-xs font-semibold tracking-normal text-destructive">{it ? 'Cosa non è incluso' : 'What is not included'}</h3>
             <ul className="space-y-2">
               {cost.excludes.map((item) => <li key={item} className="font-sans text-sm leading-relaxed text-foreground">✕ {item}</li>)}
             </ul>
           </div>
         </div>
-        <h3 className="mb-2 mt-5 font-sans text-sm font-semibold text-foreground">Cosa influisce sul prezzo</h3>
+        <h3 className="mb-2 mt-5 font-sans text-sm font-semibold text-foreground">{it ? 'Cosa influisce sul prezzo' : 'What changes the price'}</h3>
         <ul className="list-disc space-y-1.5 pl-5">
           {cost.drivers.map((item) => <li key={item} className="font-sans text-sm leading-relaxed text-foreground">{item}</li>)}
         </ul>
@@ -115,7 +115,7 @@ export default function ProgramGuideSections({
         </div>
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left font-sans text-sm">
-            <caption className="sr-only">Month-by-month season guide for the {guide.name}</caption>
+            <caption className="sr-only">{it ? `Guida stagionale mese per mese per ${guide.name}` : `Month-by-month season guide for the ${guide.name}`}</caption>
             <thead>
               <tr className="border-b border-border">
                 <th scope="col" className="py-2 pr-4 font-semibold text-foreground">{it ? 'Mese' : 'Month'}</th>
@@ -147,7 +147,7 @@ export default function ProgramGuideSections({
         </ul>
       </Section>
 
-      <Section id="mobility" heading="È adatto a viaggiatori senior o persone con mobilità ridotta?">
+      <Section id="mobility" heading={it ? 'È adatto a viaggiatori senior o persone con mobilità ridotta?' : 'Is it suitable for older travellers or guests with limited mobility?'}>
         <Capsule>{mobility.capsule}</Capsule>
         <ul className="list-disc space-y-2 pl-5">
           {mobility.points.map((point) => <li key={point} className="font-sans text-sm leading-relaxed text-foreground">{point}</li>)}
@@ -156,7 +156,7 @@ export default function ProgramGuideSections({
       </div>
 
       <details id="prepare" className="mb-6 rounded-2xl border border-border bg-white p-5 shadow-card scroll-mt-28">
-        <summary className="cursor-pointer font-sans text-xl font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Prepararsi: bagagli, salute e assicurazione di viaggio</summary>
+        <summary className="cursor-pointer font-sans text-xl font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{it ? 'Prepararsi: bagagli, salute e assicurazione di viaggio' : 'Prepare: packing, health and travel insurance'}</summary>
         <div className="mt-4">
       <Section id="packing" heading={it ? `Cosa mettere in valigia per ${guide.name}?` : `What should I pack for the ${guide.name}?`}>
         <Capsule>{packing.capsule}</Capsule>
@@ -170,7 +170,7 @@ export default function ProgramGuideSections({
             </div>
           ))}
         </div>
-        <h3 className="mb-2 mt-5 font-sans text-sm font-semibold text-foreground">Cosa viene fornito e cosa verificare</h3>
+        <h3 className="mb-2 mt-5 font-sans text-sm font-semibold text-foreground">{it ? 'Cosa viene fornito e cosa verificare' : 'What is supplied, and what to check'}</h3>
         <ul className="list-disc space-y-1.5 pl-5">
           {packing.supplied.map((item) => <li key={item} className="font-sans text-sm leading-relaxed text-foreground">{item}</li>)}
         </ul>
