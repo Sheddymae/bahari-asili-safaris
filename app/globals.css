@@ -459,3 +459,21 @@ footer.bg-foreground .bg-white\/10 { color: hsl(var(--background)); }
   color: #073b4c;
   text-decoration: underline;
 }
+
+/* Safari detail page mobile readability and safe-area spacing. */
+.safari-detail-page {
+  padding-bottom: max(7rem, calc(6rem + env(safe-area-inset-bottom)));
+}
+.safari-detail-page :where(p, li, dd, dt, label, input, select, textarea) {
+  font-size: max(1rem, 1em);
+}
+.safari-detail-page :where(button, a, summary) {
+  min-height: 44px;
+}
+.safari-detail-page :where(a, button, summary):focus-visible {
+  outline: 3px solid hsl(var(--foreground));
+  outline-offset: 3px;
+}
+@media (min-width: 768px) {
+  .safari-detail-page { padding-bottom: 2rem; }
+}
