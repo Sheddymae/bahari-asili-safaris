@@ -85,7 +85,7 @@ function loadLeaflet(): Promise<any> {
 }
 
 export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelectDay, labels }: Props) {
-  const copy = labels ?? { day: 'Day', viewDay: 'View this day', mapLabel: 'Interactive route map', loading: '{copy.loading}', errorTitle: 'The interactive map could not start.', errorBody: 'Check your connection and reload the page.', pins: '{copy.pins}', road: 'Road route', partial: 'Road route · dashed sections are direct lines', preparing: 'Preparing route…', direct: 'Direct itinerary line', zoom: 'Zoom in for destination streets and place names' };
+  const copy = labels ?? { day: 'Day', viewDay: 'View this day', mapLabel: 'Interactive route map', loading: 'Loading interactive route map…', errorTitle: 'The interactive map could not start.', errorBody: 'Check your connection and reload the page.', pins: 'Numbered pins mark itinerary days', road: 'Road route', partial: 'Road route · dashed sections are direct lines', preparing: 'Preparing route…', direct: 'Direct itinerary line', zoom: 'Zoom in for destination streets and place names' };
   const element = useRef<HTMLDivElement | null>(null);
   const map = useRef<any>(null);
   const markers = useRef<Record<number, any>>({});
