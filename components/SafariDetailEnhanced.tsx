@@ -31,7 +31,7 @@ import { PricesPolicies } from '@/components/pricing/PricesPolicies';
 const WHATSAPP_NUMBER = '254101923355';
 const BOOKING_BUTTON_CLASS = 'inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 
-function QuoteSidebar({ safari, tt, detail, locale }: { safari: Safari; tt: any; detail: SafariDetailTranslation; locale: string }) {
+function QuoteSidebar({ safari, tt, detail, locale, bookingHref }: { safari: Safari; tt: any; detail: SafariDetailTranslation; locale: string; bookingHref: string }) {
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi! I'm interested in the ${safari.name}`)}`;
   return (
     <aside className="rounded-xl border border-border bg-white p-6 shadow-sm lg:sticky lg:top-24">
@@ -40,8 +40,8 @@ function QuoteSidebar({ safari, tt, detail, locale }: { safari: Safari; tt: any;
         <p className="font-sans text-sm text-muted-foreground mt-1">{safari.days} {durationLabel(safari.days, 'day', locale)} / {safari.nights} {durationLabel(safari.nights, 'night', locale)}</p>
       </div>
       <div className="space-y-3">
-        <Link href={`/book?program=${encodeURIComponent(safari.id)}`} onClick={() => trackConversion('booking_started', { location: 'safari_detail_quote' })} className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-5 py-4 font-sans font-semibold text-white shadow-sm hover:bg-primary-hover transition-all">
-          {detail.quoteTitle}
+        <Link href={bookingHref} onClick={() => trackConversion('booking_started', { location: 'safari_detail_quote' })} className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-5 py-4 font-sans font-semibold text-white shadow-sm hover:bg-primary-hover transition-all">
+          {detail.bookNow}
         </Link>
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-5 py-4 font-sans font-semibold text-foreground shadow-sm hover:bg-secondary transition-colors">
           <MessageCircle className="w-4 h-4" />{detail.whatsappTitle}
@@ -64,6 +64,7 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
   const [selectedSeason, setSelectedSeason] = useState<'low' | 'high'>('low');
   const [activeSection, setActiveSection] = useState('overview');
   const [activeMapDay, setActiveMapDay] = useState<number | null>(null);
+  const [mapVisible, setMapVisible] = useState(false);
   const detail = safariDetailTranslations[locale] || safariDetailTranslations.en;
   const safariLocale: SafariLocale = (['en', 'it', 'fr', 'es', 'de', 'ar', 'zh', 'sw'].includes(locale) ? locale : 'en') as SafariLocale;
 
@@ -174,6 +175,16 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
   };
 
   useEffect(() => {
+    const mapSection = document.getElementById('route-map');
+    if (!mapSection || typeof IntersectionObserver === 'undefined') { setMapVisible(true); return; }
+    const mapObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setMapVisible(true); mapObserver.disconnect(); }
+    }, { rootMargin: '250px 0px' });
+    mapObserver.observe(mapSection);
+    return () => mapObserver.disconnect();
+  }, [safari]);
+
+  useEffect(() => {
     const nodes = sectionLinks.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     if (!nodes.length || typeof IntersectionObserver === 'undefined') return;
     const observer = new IntersectionObserver((entries) => {
@@ -264,7 +275,7 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
               <section id="route-map" className="mb-8 scroll-mt-32">
                 <h2 className="mb-3 font-sans text-xl font-semibold text-foreground">{detail.routeTitle}</h2>
                 <p className="mb-4 text-base leading-relaxed text-muted-foreground">{detail.routeDescription}</p>
-                {itineraryStops.length ? <div className="h-[280px] overflow-hidden rounded-xl border border-border"><SafariRouteMap stops={itineraryStops as Stop[]} safariTitle={safari.name} activeDay={activeMapDay} onSelectDay={setActiveMapDay} labels={{ day: detail.mapDay, viewDay: detail.mapViewDay, mapLabel: detail.routeTitle, loading: detail.mapLoading, errorTitle: detail.mapErrorTitle, errorBody: detail.mapErrorBody, pins: detail.mapPins, road: detail.mapRoad, partial: detail.mapPartial, preparing: detail.mapPreparing, direct: detail.mapDirect, zoom: detail.mapZoom }} /></div> : <div className="flex h-[280px] items-center justify-center rounded-xl border border-border bg-surface text-base text-muted-foreground">{detail.mapUnavailable}</div>}
+                {itineraryStops.length ? <div className="h-[280px] overflow-hidden rounded-xl border border-border">{mapVisible ? <SafariRouteMap stops={itineraryStops as Stop[]} safariTitle={safari.name} activeDay={activeMapDay} onSelectDay={setActiveMapDay} labels={{ day: detail.mapDay, viewDay: detail.mapViewDay, mapLabel: detail.routeTitle, loading: detail.mapLoading, errorTitle: detail.mapErrorTitle, errorBody: detail.mapErrorBody, pins: detail.mapPins, road: detail.mapRoad, partial: detail.mapPartial, preparing: detail.mapPreparing, direct: detail.mapDirect, zoom: detail.mapZoom }} /> : <div className="h-full animate-pulse bg-surface" aria-label={detail.mapLoading} />}</div> : <div className="flex h-[280px] items-center justify-center rounded-xl border border-border bg-surface text-base text-muted-foreground">{detail.mapUnavailable}</div>}
               </section>
 
               <div className="mt-10 bg-white rounded-xl border border-border shadow-sm p-6">
@@ -285,7 +296,7 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
 
             {/* Quote sidebar - desktop */}
             <div className="hidden lg:block">
-              <QuoteSidebar safari={safari} tt={tt} detail={detail} locale={locale} />
+              <QuoteSidebar safari={safari} tt={tt} detail={detail} locale={locale} bookingHref={bookingHref} />
             </div>
 
             {/* Related safaris */}
