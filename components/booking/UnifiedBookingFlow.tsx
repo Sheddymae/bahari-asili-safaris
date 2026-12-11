@@ -234,7 +234,7 @@ function FlowProgress({ steps, current, ariaLabel }: { steps: string[]; current:
 /* flow                                                                        */
 /* -------------------------------------------------------------------------- */
 
-export default function UnifiedBookingFlow({ initialTour = '' }: { initialTour?: string }) {
+export default function UnifiedBookingFlow({ initialTour = '', initialSeason }: { initialTour?: string; initialSeason?: 'low' | 'high' }) {
   const { t, locale } = useLanguage();
   const { user, session } = useAuth();
   const copy = bookingFlowCopy[locale] ?? bookingFlowCopy.en;
@@ -287,7 +287,7 @@ export default function UnifiedBookingFlow({ initialTour = '' }: { initialTour?:
 
   /* ----------------------------- derived state ---------------------------- */
 
-  const month = travelMonth(arrivalDate);
+  const month = initialSeason === 'low' ? 1 : initialSeason === 'high' ? 7 : travelMonth(arrivalDate);
   const estimate = useMemo(() => {
     let total = 0;
     let hasPricedItem = false;
@@ -441,6 +441,7 @@ export default function UnifiedBookingFlow({ initialTour = '' }: { initialTour?:
       name: primaryName,
       title: primaryName,
       type: primary.type,
+      pricing_season: initialSeason || (month >= 1 && month <= 6 ? 'low' : 'high'),
       booking_items: bookingItems,
       payment_choice: {
         mode: paymentMode,
