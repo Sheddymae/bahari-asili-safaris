@@ -241,7 +241,7 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
               </nav>
               <section id="overview" className="mb-8 scroll-mt-32">
                 <h2 className="mb-3 font-sans text-xl font-semibold text-foreground">{tt.whyTitle}</h2>
-                <p className="text-base leading-relaxed text-foreground">{answerCapsule || safari.tagline}</p>
+                <p className="text-base leading-relaxed text-foreground">{safari.tagline || answerCapsule || ''}</p>
                 <div className="mt-5 flex flex-wrap gap-2">{safari.highlights.map((h, i) => <span key={i} className="rounded-full border border-border bg-warm px-3 py-2 text-base text-foreground">{h}</span>)}</div>
               </section>
               {priceRecord && <SafariPricingSection record={priceRecord} locale={locale} className="mb-8" bookHref={bookingHref} bookLabel={detail.bookNow} selectedSeason={selectedSeason} onSeasonChange={setSelectedSeason} seasonLabel={detail.seasonLabel} />}
@@ -331,7 +331,7 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
 
           {/* Quote sidebar - mobile */}
           <div className="lg:hidden mt-10">
-            <QuoteSidebar safari={safari} tt={tt} detail={detail} locale={locale} />
+            <QuoteSidebar safari={safari} tt={tt} detail={detail} locale={locale} bookingHref={bookingHref} />
           </div>
 
           {/* Bottom CTAs */}
