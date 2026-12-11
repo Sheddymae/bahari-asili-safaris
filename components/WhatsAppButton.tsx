@@ -1,6 +1,7 @@
 'use client';
 
 import { useLanguage } from '@/contexts/LanguageContext';
+import { usePathname } from 'next/navigation';
 import { getHomeLanding } from '@/lib/home-landing-i18n';
 import { whatsappHref } from '@/lib/contact-info';
 
@@ -15,6 +16,8 @@ function WhatsAppIcon() {
 
 export default function WhatsAppButton() {
   const { locale, t } = useLanguage();
+  const pathname = usePathname();
+  const safariDetailPage = pathname.startsWith('/safaris/');
   const label = t.homeExtras.finalCta2;
   const href = whatsappHref(getHomeLanding(locale).whatsappMessage);
 
@@ -25,7 +28,7 @@ export default function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label={label}
       title={label}
-      className="fixed bottom-5 end-5 z-[9999] flex h-14 w-14 items-center justify-center rounded-full bg-foreground text-background shadow-[0_8px_24px_rgba(0,0,0,0.22)] transition-colors hover:bg-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2"
+      className={`fixed ${safariDetailPage ? "bottom-[90px]" : "bottom-5"} end-5 z-[9999] flex h-14 w-14 items-center justify-center rounded-full bg-foreground text-background shadow-[0_8px_24px_rgba(0,0,0,0.22)] transition-colors hover:bg-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2`}
     >
       <WhatsAppIcon />
     </a>
