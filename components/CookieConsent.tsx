@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/Button';
 
@@ -21,6 +21,7 @@ export default function CookieConsent() {
   const { locale } = useLanguage();
   const [visible, setVisible] = useState(false);
   const [currentLocale, setCurrentLocale] = useState<Locale>('en');
+  const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const saved = window.localStorage.getItem('bahari-cookie-consent');
@@ -28,6 +29,29 @@ export default function CookieConsent() {
     const candidate = locale as Locale;
     if (candidate in COPY) setCurrentLocale(candidate);
   }, [locale]);
+
+  /*
+    Publish the banner height as --cookie-banner-offset so the sticky booking bar
+    and the WhatsApp button can sit above it instead of underneath it. Cleared as
+    soon as the visitor chooses, so nothing keeps the offset once the banner goes.
+  */
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!visible) {
+      root.style.removeProperty('--cookie-banner-offset');
+      return;
+    }
+    const el = cardRef.current;
+    if (!el) return;
+    const publish = () => root.style.setProperty('--cookie-banner-offset', `${Math.round(el.getBoundingClientRect().height)}px`);
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--cookie-banner-offset');
+    };
+  }, [visible]);
 
   if (!visible) return null;
   const copy = COPY[currentLocale];
@@ -39,16 +63,16 @@ export default function CookieConsent() {
   };
 
   return (
-    <div role="dialog" aria-modal="false" aria-labelledby="cookie-title" className="fixed inset-x-0 bottom-0 z-[200] p-3 sm:p-5">
+    <div ref={cardRef} role="dialog" aria-modal="false" aria-labelledby="cookie-title" className="fixed inset-x-0 bottom-0 z-[200] p-3 sm:p-5">
       <div className="mx-auto max-w-5xl rounded-2xl border border-border bg-white/95 p-4 shadow-2xl backdrop-blur-md sm:p-5">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
           <div className="max-w-3xl">
-            <h2 id="cookie-title" className="font-sans font-semibold text-base text-foreground">{copy.title}</h2>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">{copy.text} <a href="/privacy" className="font-semibold underline underline-offset-2">{copy.privacy}</a></p>
+            <h2 id="cookie-title" className="font-sans font-semibold text-sm text-foreground sm:text-base">{copy.title}</h2>
+            <p className="mt-1 line-clamp-3 font-sans text-xs leading-5 text-muted-foreground sm:line-clamp-none sm:text-sm sm:leading-6">{copy.text} <a href="/privacy" className="font-semibold underline underline-offset-2">{copy.privacy}</a></p>
           </div>
-          <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-            <Button type="button" variant="secondary" size="sm" onClick={() => choose(false)}>{copy.reject}</Button>
-            <Button type="button" variant="primary" size="sm" onClick={() => choose(true)}>{copy.accept}</Button>
+          <div className="flex shrink-0 flex-row gap-2">
+            <Button type="button" variant="secondary" size="sm" className="flex-1 sm:flex-none" onClick={() => choose(false)}>{copy.reject}</Button>
+            <Button type="button" variant="primary" size="sm" className="flex-1 sm:flex-none" onClick={() => choose(true)}>{copy.accept}</Button>
           </div>
         </div>
       </div>

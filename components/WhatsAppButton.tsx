@@ -2,6 +2,7 @@
 
 import { useLanguage } from '@/contexts/LanguageContext';
 import { usePathname } from 'next/navigation';
+import { isLocale } from '@/lib/i18n-routing';
 import { getHomeLanding } from '@/lib/home-landing-i18n';
 import { whatsappHref } from '@/lib/contact-info';
 
@@ -17,9 +18,25 @@ function WhatsAppIcon() {
 export default function WhatsAppButton() {
   const { locale, t } = useLanguage();
   const pathname = usePathname();
-  const safariDetailPage = pathname.startsWith('/safaris/');
+  /*
+    Detail pages carry a sticky booking bar at the bottom, so the button has to
+    sit above it. The locale prefix is stripped first: on /it/safaris/… the old
+    check never matched and the button covered the bar.
+  */
+  const segments = pathname.split('/').filter(Boolean);
+  const route = isLocale(segments[0]) ? `/${segments.slice(1).join('/')}` : pathname;
+  const safariDetail = /^\/safaris\/[^/]+/.test(route);
   const label = t.homeExtras.finalCta2;
   const href = whatsappHref(getHomeLanding(locale).whatsappMessage);
+
+  /*
+    Safari pages render a permanent bar (fixed height), excursion pages publish
+    --sticky-bar-offset only while their bar is mounted, and every page has to
+    clear the cookie banner when it is open.
+  */
+  const bottom = safariDetail
+    ? 'calc(var(--cookie-banner-offset, 0px) + 5.75rem)'
+    : 'calc(var(--cookie-banner-offset, 0px) + var(--sticky-bar-offset, 0px) + 1.25rem)';
 
   return (
     <a
@@ -28,7 +45,8 @@ export default function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label={label}
       title={label}
-      className={`fixed ${safariDetailPage ? "bottom-[90px]" : "bottom-5"} end-5 z-[9999] flex h-14 w-14 items-center justify-center rounded-full bg-foreground text-background shadow-[0_8px_24px_rgba(0,0,0,0.22)] transition-colors hover:bg-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2`}
+      style={{ bottom }}
+      className="fixed end-5 z-[9999] flex h-14 w-14 items-center justify-center rounded-full bg-foreground text-background shadow-[0_8px_24px_rgba(0,0,0,0.22)] transition-colors hover:bg-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2"
     >
       <WhatsAppIcon />
     </a>

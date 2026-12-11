@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, Clock, MapPin, Check, X, Info, Sparkles, BookOpen, ChevronRight } from 'lucide-react';
@@ -9,7 +10,8 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { type Excursion, excursions } from '@/lib/tours-data';
 import { getLocalizedExcursion, type SupportedLocale } from '@/lib/excursion-content-i18n';
 import { excursionExperienceContent } from '@/lib/excursion-experience-content';
-import { getExcursionPriceById, excursionStartingPrice } from '@/lib/pricing-2027';
+import { getExcursionPriceById, excursionStartingPrice, formatUsd } from '@/lib/pricing-2027';
+import { getPricingCopy } from '@/lib/pricing-i18n';
 import { ExcursionPricingPanel } from '@/components/pricing/ExcursionPricingPanel';
 import { PricesPolicies } from '@/components/pricing/PricesPolicies';
 import { TourCard, ButtonLink } from '@/components/design-system';
@@ -37,11 +39,65 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
     : ctaCopy[locale as Exclude<SupportedLocale, 'en'>];
   const related = excursions.filter((e) => e.category === excursion.category && e.id !== excursion.id).slice(0, 3);
   const priceRecord = getExcursionPriceById(excursion.id);
+  const pricing = getPricingCopy(locale);
+  const fromPrice = formatUsd(excursionStartingPrice(priceRecord));
+  const bookingHref = `/booking?tour=${encodeURIComponent(excursion.id)}`;
+
+  /*
+    The sticky mobile bar only appears while no other booking action is on
+    screen: the hero buttons, the pricing card (which carries its own CTA) and
+    the closing CTA block all suppress it, so the page never shows two primary
+    actions at once.
+  */
+  const [showStickyCta, setShowStickyCta] = useState(false);
+  const heroCtasRef = useRef<HTMLDivElement>(null);
+  const closingCtaRef = useRef<HTMLDivElement>(null);
+  const stickyBarRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const targets: Element[] = [];
+    if (heroCtasRef.current) targets.push(heroCtasRef.current);
+    const pricingSection = document.getElementById('pricing');
+    if (pricingSection) targets.push(pricingSection);
+    if (closingCtaRef.current) targets.push(closingCtaRef.current);
+    if (targets.length === 0) return;
+
+    const onScreen = new Map<Element, boolean>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => onScreen.set(entry.target, entry.isIntersecting));
+      setShowStickyCta(!Array.from(onScreen.values()).some(Boolean));
+    });
+
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
+
+  /*
+    Publish the bar height so the WhatsApp button can clear it while it is on
+    screen, and drop the offset the moment the bar goes away.
+  */
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!showStickyCta) {
+      root.style.removeProperty('--sticky-bar-offset');
+      return;
+    }
+    const el = stickyBarRef.current;
+    if (!el) return;
+    const publish = () => root.style.setProperty('--sticky-bar-offset', `${Math.round(el.getBoundingClientRect().height)}px`);
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--sticky-bar-offset');
+    };
+  }, [showStickyCta]);
 
   return (
     <>
       <Navbar />
-      <main className="overflow-x-hidden">
+      <main id="main-content" className="overflow-x-hidden">
         {/* Hero */}
         <header className="relative isolate overflow-hidden bg-foreground">
           <Image
@@ -85,9 +141,9 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
               {content.description}
             </p>
 
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div ref={heroCtasRef} className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <ButtonLink
-                href={`/booking?tour=${encodeURIComponent(excursion.id)}`}
+                href={bookingHref}
                 variant="orange"
                 size="lg"
                 onClick={() => trackConversion('booking_started', { location: 'excursion_detail_hero' })}
@@ -106,7 +162,17 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
           {content.startingLocation && <div className="flex items-center gap-2 mb-8 text-muted-foreground font-sans text-sm"><MapPin className="w-4 h-4 text-muted-foreground" />{content.startingLocation}</div>}
           <div className="flex flex-wrap gap-2 mb-10">{content.highlights.map((h, i) => <span key={i} className="bg-warm text-foreground font-sans text-sm px-3 py-1.5 rounded-full border border-border">{h}</span>)}</div>
 
-          {priceRecord && <ExcursionPricingPanel record={priceRecord} locale={locale} duration={content.duration} className="mb-10" />}
+          {priceRecord && (
+            <ExcursionPricingPanel
+              record={priceRecord}
+              locale={locale}
+              duration={content.duration}
+              className="mb-10"
+              bookingHref={bookingHref}
+              ctaLabel={ee.bookNow}
+              onBookingClick={() => trackConversion('booking_started', { location: 'excursion_detail_pricing' })}
+            />
+          )}
 
           {rich?.story && <div className="mb-12 rounded-xl border border-border bg-white p-6 sm:p-8 shadow-sm">
             <div className="flex items-center gap-2 mb-4"><BookOpen className="w-5 h-5 text-teal" /><h2 className="font-sans font-semibold text-xl text-foreground">The story behind the experience</h2></div>
@@ -133,12 +199,46 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
 
           <PricesPolicies locale={locale} className="mb-12" />
 
-          <div className="bg-teal rounded-xl p-8 sm:p-10 text-center shadow-sm"><h3 className="font-sans font-semibold text-2xl text-white mb-3">{cta.title}</h3><p className="font-sans text-white/90 text-sm mb-6 max-w-lg mx-auto">{cta.description}</p><Link href={`/booking?tour=${encodeURIComponent(excursion.id)}`} onClick={() => trackConversion('booking_started', { location: 'excursion_detail' })} className="btn-pill btn-pill-orange flex items-center justify-center gap-2">{ee.requestThisExcursion} <ChevronRight className="h-4 w-4" aria-hidden="true" /></Link></div>
+          <div ref={closingCtaRef} className="bg-teal rounded-xl p-8 sm:p-10 text-center shadow-sm"><h3 className="font-sans font-semibold text-2xl text-white mb-3">{cta.title}</h3><p className="font-sans text-white/90 text-sm mb-6 max-w-lg mx-auto">{cta.description}</p><ButtonLink href={bookingHref} variant="orange" size="lg" onClick={() => trackConversion('booking_started', { location: 'excursion_detail' })}>{ee.requestThisExcursion} <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" /></ButtonLink></div>
 
           {related.length > 0 && <div className="mt-16"><h3 className="font-sans font-semibold text-xl text-foreground mb-6">{ee.moreLikeThis}</h3><div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{related.map((r) => { const rc = getLocalizedExcursion(r, locale as SupportedLocale); return <TourCard key={r.id} href={`/excursions/${r.id}`} image={r.image} imageAlt={rc.name} title={rc.name} duration={rc.duration} priceAmount={excursionStartingPrice(getExcursionPriceById(r.id))} locale={locale} />; })}</div></div>}
         </div>
       </main>
       <Footer />
+
+      {showStickyCta && (
+        <div
+          ref={stickyBarRef}
+          className="fixed inset-x-0 z-30 border-t border-border bg-white/95 px-4 pt-3 shadow-[0_-8px_28px_rgba(0,0,0,0.12)] backdrop-blur lg:hidden"
+          style={{
+            bottom: 'var(--cookie-banner-offset, 0px)',
+            paddingBottom: 'max(12px, env(safe-area-inset-bottom))',
+          }}
+        >
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="truncate font-sans text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                {pricing.fromPrice.split('{price}')[0].trim()}
+              </p>
+              <p className="truncate font-sans text-lg font-semibold leading-tight tabular-nums text-foreground">
+                {fromPrice}
+                <span className="ms-1 font-sans text-[0.6875rem] font-normal text-muted-foreground">
+                  {pricing.fromPrice.split('{price}')[1]?.trim()}
+                </span>
+              </p>
+            </div>
+            <ButtonLink
+              href={bookingHref}
+              variant="orange"
+              size="sm"
+              className="shrink-0"
+              onClick={() => trackConversion('booking_started', { location: 'excursion_detail_sticky' })}
+            >
+              {ee.requestThisExcursion}
+            </ButtonLink>
+          </div>
+        </div>
+      )}
     </>
   );
 }
