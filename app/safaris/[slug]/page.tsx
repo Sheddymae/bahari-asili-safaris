@@ -9,6 +9,8 @@ import SafariDetailClient from '@/components/SafariDetailEnhanced';
 import ProgramGuideSections from '@/components/ProgramGuideSections';
 import ProgramStructuredData from '@/components/ProgramStructuredData';
 import { cleanMetaDescription, pluralize } from '@/lib/format';
+import { headers } from 'next/headers';
+import { isLocale } from '@/lib/i18n-routing';
 import { findSafariByRouteSlug, safariRouteSlug } from '@/lib/safari-slugs';
 
 export function generateStaticParams() {
@@ -46,6 +48,9 @@ export const dynamicParams = true;
 
 export default async function SafariDetailPage({ params }: PageProps) {
   const { slug } = await params;
+  const requestHeaders = await headers();
+  const localeHeader = requestHeaders.get('x-bahari-locale') || 'en';
+  const locale = isLocale(localeHeader) ? localeHeader : 'en';
   const managed = await getPublicSafaris('en');
   const safari = findSafariByRouteSlug([...managed, ...safaris], slug);
   if (!safari) notFound();
@@ -66,7 +71,7 @@ export default async function SafariDetailPage({ params }: PageProps) {
         safari={safari}
         slug={safari.id}
         answerCapsule={guide.answerCapsule}
-        guideSlot={<ProgramGuideSections guide={guide} destinationLinks={destinationLinks} showOverview={false} />}
+        guideSlot={<ProgramGuideSections guide={guide} destinationLinks={destinationLinks} showOverview={false} locale={locale} />}
       />
     </>
   );
