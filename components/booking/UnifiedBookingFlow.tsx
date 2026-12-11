@@ -17,7 +17,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import NationalitySelect from '@/components/NationalitySelect';
 import { Button, buttonClasses } from '@/components/ui/Button';
 import { isCountry } from '@/lib/countries';
-import { excursions, safaris } from '@/lib/tours-data';
+import { excursions } from '@/lib/tours-data';
+import { safaris } from '@/lib/safari-catalogue';
 import {
   PRICING_SOURCE,
   TRANSFER_PRICES,
