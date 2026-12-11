@@ -13,6 +13,19 @@ export interface SafariDetailTranslation {
   whoItSuits: string;
   faqs: string;
   drivingDisclaimer: string;
+  overviewTitle: string;
+  routeTitle: string;
+  routeDescription: string;
+  routeLabel: string;
+  breadcrumbLabel: string;
+  sectionNavigationLabel: string;
+  noItinerary: string;
+  mapUnavailable: string;
+  bookNow: string;
+  seasonLabel: string;
+  fromPriceLabel: string;
+  perPersonLabel: string;
+  priceOnRequest: string;
 }
 
 export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> = {
@@ -29,6 +42,19 @@ export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> =
     whoItSuits: 'Who it suits',
     faqs: 'FAQs',
     drivingDisclaimer: 'Approximate daily driving hours have not yet been verified for this programme. Please confirm the driving schedule with our team before booking.',
+    overviewTitle: "Overview",
+    routeTitle: "Explore your safari route",
+    routeDescription: "Select a numbered marker to view the corresponding day of your itinerary.",
+    routeLabel: "Route:",
+    breadcrumbLabel: "Breadcrumb",
+    sectionNavigationLabel: "Safari sections",
+    noItinerary: "The itinerary for this safari is not available yet.",
+    mapUnavailable: "Route map unavailable for this programme.",
+    bookNow: "Book now",
+    seasonLabel: "Choose a season",
+    fromPriceLabel: "From",
+    perPersonLabel: "per person",
+    priceOnRequest: "Price on request",
   },
   it: {
     quoteTitle: 'Richiedi un preventivo gratuito',
@@ -43,6 +69,19 @@ export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> =
     whoItSuits: 'A chi è adatto',
     faqs: 'Domande frequenti',
     drivingDisclaimer: 'I tempi di percorrenza giornalieri non sono ancora stati verificati per questo programma. Ti preghiamo di confermare gli orari di viaggio con il nostro team prima di prenotare.',
+    overviewTitle: "Panoramica",
+    routeTitle: "Esplora il percorso del safari",
+    routeDescription: "Seleziona un indicatore numerato per visualizzare il giorno corrispondente dell’itinerario.",
+    routeLabel: "Percorso:",
+    breadcrumbLabel: "Percorso di navigazione",
+    sectionNavigationLabel: "Sezioni del safari",
+    noItinerary: "L’itinerario di questo safari non è ancora disponibile.",
+    mapUnavailable: "Mappa del percorso non disponibile per questo programma.",
+    bookNow: "Prenota ora",
+    seasonLabel: "Scegli la stagione",
+    fromPriceLabel: "A partire da",
+    perPersonLabel: "a persona",
+    priceOnRequest: "Prezzo su richiesta",
   },
   fr: {
     quoteTitle: 'Demander un devis gratuit',
@@ -57,6 +96,19 @@ export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> =
     whoItSuits: 'À qui s’adresse ce safari',
     faqs: 'Questions fréquentes',
     drivingDisclaimer: 'Les temps de trajet quotidiens n’ont pas encore été vérifiés pour ce programme. Merci de confirmer le programme de route avec notre équipe avant de réserver.',
+    overviewTitle: "Aperçu",
+    routeTitle: "Explorez votre itinéraire safari",
+    routeDescription: "Sélectionnez un repère numéroté pour afficher le jour correspondant de l’itinéraire.",
+    routeLabel: "Itinéraire :",
+    breadcrumbLabel: "Fil d’Ariane",
+    sectionNavigationLabel: "Sections du safari",
+    noItinerary: "L’itinéraire de ce safari n’est pas encore disponible.",
+    mapUnavailable: "Carte de l’itinéraire indisponible.",
+    bookNow: "Réserver",
+    seasonLabel: "Choisir une saison",
+    fromPriceLabel: "À partir de",
+    perPersonLabel: "par personne",
+    priceOnRequest: "Prix sur demande",
   },
   es: {
     quoteTitle: 'Solicita un presupuesto gratuito',
@@ -71,6 +123,19 @@ export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> =
     whoItSuits: 'Para quién es',
     faqs: 'Preguntas frecuentes',
     drivingDisclaimer: 'Los tiempos de viaje diarios aún no se han verificado para este programa. Confirma el itinerario de ruta con nuestro equipo antes de reservar.',
+    overviewTitle: "Resumen",
+    routeTitle: "Explora tu ruta de safari",
+    routeDescription: "Selecciona un marcador numerado para ver el día correspondiente del itinerario.",
+    routeLabel: "Ruta:",
+    breadcrumbLabel: "Ruta de navegación",
+    sectionNavigationLabel: "Secciones del safari",
+    noItinerary: "El itinerario de este safari aún no está disponible.",
+    mapUnavailable: "Mapa de ruta no disponible.",
+    bookNow: "Reservar ahora",
+    seasonLabel: "Elige una temporada",
+    fromPriceLabel: "Desde",
+    perPersonLabel: "por persona",
+    priceOnRequest: "Precio a consultar",
   },
   de: {
     quoteTitle: 'Kostenloses Angebot anfragen',
@@ -85,6 +150,19 @@ export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> =
     whoItSuits: 'Für wen geeignet',
     faqs: 'Häufige Fragen',
     drivingDisclaimer: 'Die ungefähren täglichen Fahrzeiten für dieses Programm wurden noch nicht geprüft. Bitte bestätigen Sie den Fahrplan vor der Buchung mit unserem Team.',
+    overviewTitle: "Überblick",
+    routeTitle: "Entdecken Sie Ihre Safari-Route",
+    routeDescription: "Wählen Sie eine nummerierte Markierung, um den entsprechenden Reisetag anzuzeigen.",
+    routeLabel: "Route:",
+    breadcrumbLabel: "Brotkrumennavigation",
+    sectionNavigationLabel: "Safari-Abschnitte",
+    noItinerary: "Der Reiseplan für diese Safari ist noch nicht verfügbar.",
+    mapUnavailable: "Routenkarte für dieses Programm nicht verfügbar.",
+    bookNow: "Jetzt buchen",
+    seasonLabel: "Saison auswählen",
+    fromPriceLabel: "Ab",
+    perPersonLabel: "pro Person",
+    priceOnRequest: "Preis auf Anfrage",
   },
   ar: {
     quoteTitle: 'احصل على عرض مجاني',
@@ -99,6 +177,19 @@ export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> =
     whoItSuits: 'لمن تناسب هذه الرحلة',
     faqs: 'الأسئلة الشائعة',
     drivingDisclaimer: 'لم يتم التحقق بعد من أوقات القيادة اليومية التقريبية لهذا البرنامج. يرجى تأكيد جدول التنقل مع فريقنا قبل الحجز.',
+    overviewTitle: "نظرة عامة",
+    routeTitle: "استكشف مسار السفاري",
+    routeDescription: "اختر علامة مرقمة لعرض اليوم المقابل في خط سير الرحلة.",
+    routeLabel: "المسار:",
+    breadcrumbLabel: "مسار التنقل",
+    sectionNavigationLabel: "أقسام السفاري",
+    noItinerary: "برنامج هذه الرحلة غير متاح بعد.",
+    mapUnavailable: "خريطة المسار غير متاحة.",
+    bookNow: "احجز الآن",
+    seasonLabel: "اختر الموسم",
+    fromPriceLabel: "ابتداءً من",
+    perPersonLabel: "للشخص",
+    priceOnRequest: "السعر عند الطلب",
   },
   zh: {
     quoteTitle: '获取免费报价',
@@ -113,6 +204,19 @@ export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> =
     whoItSuits: '适合人群',
     faqs: '常见问题',
     drivingDisclaimer: '此行程的每日大致行车时间尚未核实。预订前请与我们的团队确认行车安排。',
+    overviewTitle: "概览",
+    routeTitle: "探索您的野生动物之旅路线",
+    routeDescription: "选择编号标记以查看行程中对应的日期。",
+    routeLabel: "路线：",
+    breadcrumbLabel: "面包屑导航",
+    sectionNavigationLabel: "Safari 章节",
+    noItinerary: "此 Safari 行程暂不可用。",
+    mapUnavailable: "此行程暂无路线地图。",
+    bookNow: "立即预订",
+    seasonLabel: "选择季节",
+    fromPriceLabel: "起价",
+    perPersonLabel: "每人",
+    priceOnRequest: "价格请咨询",
   },
   sw: {
     quoteTitle: 'Pata Nukuu ya Bure',
@@ -127,5 +231,18 @@ export const safariDetailTranslations: Record<Locale, SafariDetailTranslation> =
     whoItSuits: 'Inafaa kwa nani',
     faqs: 'Maswali yanayoulizwa mara kwa mara',
     drivingDisclaimer: 'Muda wa kuendesha gari kila siku kwa programu hii bado haujathibitishwa. Tafadhali thibitisha ratiba ya safari na timu yetu kabla ya kuweka nafasi.',
+    overviewTitle: "Muhtasari",
+    routeTitle: "Gundua njia ya safari yako",
+    routeDescription: "Chagua alama yenye nambari ili kuona siku husika ya ratiba.",
+    routeLabel: "Njia:",
+    breadcrumbLabel: "Njia ya urambazaji",
+    sectionNavigationLabel: "Sehemu za safari",
+    noItinerary: "Ratiba ya safari hii bado haipatikani.",
+    mapUnavailable: "Ramani ya njia haipatikani.",
+    bookNow: "Weka nafasi sasa",
+    seasonLabel: "Chagua msimu",
+    fromPriceLabel: "Kuanzia",
+    perPersonLabel: "kwa kila mtu",
+    priceOnRequest: "Bei kwa maombi",
   },
 };
