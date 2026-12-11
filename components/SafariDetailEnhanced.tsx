@@ -264,7 +264,7 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
               <section id="route-map" className="mb-8 scroll-mt-32">
                 <h2 className="mb-3 font-sans text-xl font-semibold text-foreground">{detail.routeTitle}</h2>
                 <p className="mb-4 text-base leading-relaxed text-muted-foreground">{detail.routeDescription}</p>
-                {itineraryStops.length ? <div className="h-[280px] overflow-hidden rounded-xl border border-border"><SafariRouteMap stops={itineraryStops as Stop[]} safariTitle={safari.name} activeDay={activeMapDay} onSelectDay={setActiveMapDay} /></div> : <div className="flex h-[280px] items-center justify-center rounded-xl border border-border bg-surface text-base text-muted-foreground">{detail.mapUnavailable}</div>}
+                {itineraryStops.length ? <div className="h-[280px] overflow-hidden rounded-xl border border-border"><SafariRouteMap stops={itineraryStops as Stop[]} safariTitle={safari.name} activeDay={activeMapDay} onSelectDay={setActiveMapDay} labels={{ day: detail.mapDay, viewDay: detail.mapViewDay, mapLabel: detail.routeTitle, loading: detail.mapLoading, errorTitle: detail.mapErrorTitle, errorBody: detail.mapErrorBody, pins: detail.mapPins, road: detail.mapRoad, partial: detail.mapPartial, preparing: detail.mapPreparing, direct: detail.mapDirect, zoom: detail.mapZoom }} /></div> : <div className="flex h-[280px] items-center justify-center rounded-xl border border-border bg-surface text-base text-muted-foreground">{detail.mapUnavailable}</div>}
               </section>
 
               <div className="mt-10 bg-white rounded-xl border border-border shadow-sm p-6">
