@@ -427,7 +427,7 @@ export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelect
         />
         {!ready && !error && (
           <div className="absolute inset-0 flex items-center justify-center bg-surface/90 text-sm text-muted-foreground" role="status">
-            Loading interactive route map…
+            {copy.loading}
           </div>
         )}
         {error && (
@@ -438,7 +438,7 @@ export default function SafariRouteMap({ stops, safariTitle, activeDay, onSelect
         )}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-3 text-xs text-muted-foreground">
-        <span>Numbered pins mark itinerary days</span>
+        <span>{copy.pins}</span>
         <span>
           {routingStatus === "road"
             ? copy.road
