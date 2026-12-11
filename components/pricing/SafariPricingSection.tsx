@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { CalendarRange, Info, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
@@ -88,10 +89,20 @@ export function SafariPricingSection({
   record,
   locale,
   className,
+  bookHref,
+  bookLabel,
+  selectedSeason,
+  onSeasonChange,
+  seasonLabel,
 }: {
   record: SafariPriceRecord;
   locale: string;
   className?: string;
+  bookHref?: string;
+  bookLabel?: string;
+  selectedSeason?: 'low' | 'high';
+  onSeasonChange?: (season: 'low' | 'high') => void;
+  seasonLabel?: string;
 }) {
   const copy = getPricingCopy(locale);
   const guests: [string, string, string] = [copy.guests2, copy.guests4, copy.guests6];
@@ -144,6 +155,15 @@ export function SafariPricingSection({
         <p className="font-sans text-sm leading-6 text-muted-foreground">{copy.safariPricingLead}</p>
       </div>
 
+      {selectedSeason && onSeasonChange && (
+        <fieldset className="mb-4">
+          <legend className="mb-2 text-sm font-semibold text-foreground">{seasonLabel}</legend>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" aria-pressed={selectedSeason === 'low'} onClick={() => onSeasonChange('low')} className={`min-h-11 rounded-full border px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedSeason === 'low' ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-white text-foreground'}`}>{copy.lowSeason}</button>
+            <button type="button" aria-pressed={selectedSeason === 'high'} onClick={() => onSeasonChange('high')} className={`min-h-11 rounded-full border px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedSeason === 'high' ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-white text-foreground'}`}>{copy.highSeason}</button>
+          </div>
+        </fieldset>
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         <SeasonCard
           title={copy.lowSeason}
@@ -181,6 +201,12 @@ export function SafariPricingSection({
               {residentLine}
             </p>
           )}
+        </div>
+      )}
+
+      {bookHref && bookLabel && (
+        <div className="mt-5">
+          <Link href={bookHref} className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-primary px-5 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto">{bookLabel}</Link>
         </div>
       )}
 
