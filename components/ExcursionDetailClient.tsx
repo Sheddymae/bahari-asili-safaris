@@ -12,7 +12,7 @@ import { excursionExperienceContent } from '@/lib/excursion-experience-content';
 import { getExcursionPriceById, excursionStartingPrice } from '@/lib/pricing-2027';
 import { ExcursionPricingPanel } from '@/components/pricing/ExcursionPricingPanel';
 import { PricesPolicies } from '@/components/pricing/PricesPolicies';
-import { TourCard } from '@/components/design-system';
+import { TourCard, ButtonLink } from '@/components/design-system';
 import { trackConversion } from '@/components/Analytics';
 
 const ctaCopy: Record<Exclude<SupportedLocale, 'en'>, { title: string; description: string }> = {
@@ -43,19 +43,66 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
       <Navbar />
       <main className="overflow-x-hidden">
         {/* Hero */}
-        <div className="relative bg-teal overflow-hidden">
-          <div className="absolute inset-0 bg-[url('/images/excursions/blue-safari-mida-creek.jpg')] bg-cover bg-center opacity-20" aria-hidden="true" />
-          <div className="relative container-premium section-lg">
-            <div className="max-w-4xl">
-              <Link href="/excursions" prefetch className="inline-flex items-center gap-1.5 text-white/80 hover:text-white text-sm font-sans mb-4 transition-colors"><ArrowLeft className="w-4 h-4" /> {ee.backToAll}</Link>
-              <div className="flex items-center gap-3 mb-2"><span className="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm rounded-full px-3 py-1 text-white text-xs font-sans font-semibold"><Clock className="w-3.5 h-3.5" /> {content.duration}</span></div>
-              <h1 className="font-sans font-semibold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">{content.name}</h1>
-              <p className="font-sans text-white/85 text-base mt-2 max-w-2xl">{content.description}</p>
+        <header className="relative isolate overflow-hidden bg-foreground">
+          <Image
+            src={excursion.image}
+            alt={content.name}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          {/* Readability scrim: strongest where the copy sits (bottom). */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-foreground/95 via-foreground/50 to-foreground/25"
+          />
+          <div className="container-premium relative flex min-h-[26rem] flex-col justify-end pb-10 pt-28 sm:min-h-[30rem] sm:pb-12 lg:min-h-[34rem] lg:pb-16">
+            <Link
+              href="/excursions"
+              prefetch
+              className="mb-6 inline-flex min-h-[2.75rem] w-fit items-center gap-1.5 rounded-full font-sans text-sm text-white/90 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-transparent"
+            >
+              <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" /> {ee.backToAll}
+            </Link>
+
+            <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-white/90">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                {ee.heroLocation}
+              </span>
+              <span aria-hidden="true" className="text-white/50">·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                {content.duration}
+              </span>
+            </p>
+
+            <h1 className="max-w-3xl font-sans text-[2rem] font-semibold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-[3.5rem]">
+              {content.name}
+            </h1>
+            <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-white/90 sm:text-lg">
+              {content.description}
+            </p>
+
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <ButtonLink
+                href={`/booking?tour=${encodeURIComponent(excursion.id)}`}
+                variant="orange"
+                size="lg"
+                onClick={() => trackConversion('booking_started', { location: 'excursion_detail_hero' })}
+              >
+                {ee.bookNow}
+                <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+              </ButtonLink>
+              <ButtonLink href="#pricing" variant="onImage" size="lg">
+                {ee.heroSeePrices}
+              </ButtonLink>
             </div>
           </div>
-        </div>
+        </header>
 
-        <div className="container-premium section-lg">
+        <div className="container-premium pb-16 pt-10 sm:pt-12 lg:pb-20 lg:pt-14">
           {content.startingLocation && <div className="flex items-center gap-2 mb-8 text-muted-foreground font-sans text-sm"><MapPin className="w-4 h-4 text-muted-foreground" />{content.startingLocation}</div>}
           <div className="flex flex-wrap gap-2 mb-10">{content.highlights.map((h, i) => <span key={i} className="bg-warm text-foreground font-sans text-sm px-3 py-1.5 rounded-full border border-border">{h}</span>)}</div>
 
