@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Clock, MapPin, Building2, Sun, Sunset, MoonStar, Check, ArrowLeft, PawPrint, MessageCircle, Share2, ChevronRight } from 'lucide-react';
+import { Clock, MapPin, Building2, Sun, Sunset, MoonStar, Check, ArrowLeft, PawPrint, MessageCircle, Share2, ChevronRight, ChevronDown } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { trackConversion } from '@/components/Analytics';
@@ -15,7 +16,8 @@ import { getRegionalSafariDestinationSlugs } from '@/lib/regional-safari-destina
 import { getLocalizedSafari, type SafariLocale } from '@/lib/safari-content-i18n';
 import { getLocalizedSafariDestination } from '@/lib/safari-destination-content-i18n';
 import { safariDetailTranslations, type SafariDetailTranslation } from '@/lib/safari-detail-i18n';
-import ItineraryWithMap from '@/components/ItineraryWithMap';
+import type { Stop } from '@/lib/kenya-safari-locations';
+const SafariRouteMap = dynamic(() => import('@/components/SafariRouteMap'), { ssr: false, loading: () => <div className="h-[280px] w-full animate-pulse rounded-xl bg-surface" aria-label="Loading safari map" /> });
 import { LionWithJeepLoader } from '@/components/loading';
 import { resolveStops } from '@/lib/kenya-safari-locations';
 import { durationLabel, tourDuration } from '@/lib/format';
@@ -27,6 +29,7 @@ import { SafariPricingSection } from '@/components/pricing/SafariPricingSection'
 import { PricesPolicies } from '@/components/pricing/PricesPolicies';
 
 const WHATSAPP_NUMBER = '254101923355';
+const BOOKING_BUTTON_CLASS = 'inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 
 function QuoteSidebar({ safari, tt, detail, locale }: { safari: Safari; tt: any; detail: SafariDetailTranslation; locale: string }) {
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi! I'm interested in the ${safari.name}`)}`;
@@ -58,6 +61,9 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
   const [safari, setSafari] = useState<Safari | null>(initialSafari);
   const [localeLoading, setLocaleLoading] = useState(false);
   const [shareStatus, setShareStatus] = useState<'idle' | 'copied' | 'error'>('idle');
+  const [selectedSeason, setSelectedSeason] = useState<'low' | 'high'>('low');
+  const [activeSection, setActiveSection] = useState('overview');
+  const [activeMapDay, setActiveMapDay] = useState<number | null>(null);
   const detail = safariDetailTranslations[locale] || safariDetailTranslations.en;
   const safariLocale: SafariLocale = (['en', 'it', 'fr', 'es', 'de', 'ar', 'zh', 'sw'].includes(locale) ? locale : 'en') as SafariLocale;
 
@@ -130,6 +136,8 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
   const tt = t.tours;
   const pricingCopy = getPricingCopy(locale);
   const priceRecord = resolveSafariPrice(safari);
+  const startingPrice = safariStartingPrice(priceRecord);
+  const bookingHref = `/booking?program=${encodeURIComponent(safari.id)}&season=${selectedSeason}`;
   const mappedDestinationSlugs = getRegionalSafariDestinationSlugs(safari.id);
   const safariDestinationSlugs: string[] = mappedDestinationSlugs.length > 0 ? mappedDestinationSlugs : safari.tabs;
   const relatedDestinations = destinations.filter(d => safariDestinationSlugs.includes(d.slug)).map(d => getLocalizedSafariDestination(d, locale));
@@ -138,6 +146,16 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
     return safari.parks.flatMap((park) => destination.wildlifeByPark?.[park] || []);
   })));
   const firstPark = safari.parks[0] || '';
+  const sectionLinks = [
+    { id: 'overview', label: detail.overviewTitle },
+    ...(priceRecord ? [{ id: 'pricing', label: pricingCopy.safariPricingTitle }] : []),
+    { id: 'itinerary', label: tt.itinerary },
+    { id: 'cost', label: tt.included },
+    { id: 'best-time', label: tt.bestTimeTitle },
+    { id: 'prepare', label: tt.packing },
+    { id: 'faq', label: detail.faqs },
+    { id: 'route-map', label: detail.routeTitle },
+  ];
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi! I'm interested in the ${safari.name}`)}`;
   const shareSafari = async () => {
     const url = window.location.href;
@@ -155,6 +173,17 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
     }
   };
 
+  useEffect(() => {
+    const nodes = sectionLinks.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    if (!nodes.length || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: '-120px 0px -65% 0px', threshold: [0, 0.2, 0.5] });
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, [safari, locale]);
+
   const facts = (
     <div className="flex flex-wrap items-center gap-3 mb-8">
       <div className="flex items-center gap-1.5 bg-warm rounded-full px-4 py-2 border border-border"><Clock className="w-4 h-4 text-foreground" /><span className="font-sans text-sm text-foreground font-semibold">{safari.days} {durationLabel(safari.days, 'day', locale)} / {safari.nights} {durationLabel(safari.nights, 'night', locale)}</span></div>
@@ -165,33 +194,30 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
   return (
     <>
       <Navbar />
-      <main className="overflow-x-hidden">
-        {/* Hero image */}
-        <div className="relative h-[55vh] min-h-[400px] overflow-hidden">
+      <main className="overflow-x-hidden pb-28 md:pb-8">
+        <div className="relative min-h-[440px] h-[62vh] max-h-[720px] overflow-hidden sm:min-h-[520px]">
           <Image src={safari.image} alt={safari.name} fill priority className="object-cover" sizes="100vw" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-            <nav aria-label="Breadcrumb" className="mb-4">
-              <div className="flex flex-wrap items-center gap-1.5 text-sm font-sans">
-                <Link href="/" className="text-white hover:text-white/90 transition-colors">{detail.home}</Link>
-                <span className="text-white/50">/</span>
-                <Link href="/tours" className="text-white hover:text-white/90 transition-colors">{detail.safaris}</Link>
-                <span className="text-white/50">/</span>
-                <Link href="/tours" className="text-white hover:text-white/90 transition-colors">{firstPark}</Link>
-                <span className="text-white/50">/</span>
-                <span className="text-white font-medium" aria-current="page">{safari.name}</span>
-              </div>
-            </nav>
-            <h1 className="font-sans font-semibold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight mb-2">{safari.name}</h1>
-            <p className="font-sans text-sm text-white/90">{safari.tagline}</p>
-          </div>
-          <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-            <Link href="/tours" prefetch className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-3 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-white">
-              <ArrowLeft className="w-4 h-4" /> {tt.backToAll}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/20" />
+          <div className="absolute left-4 right-4 top-4 z-10 flex items-center justify-between sm:left-8 sm:right-8 sm:top-6">
+            <Link href="/tours" prefetch aria-label={tt.backToAll} className="flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              <ArrowLeft className="h-5 w-5" aria-hidden="true" />
             </Link>
-            <button type="button" onClick={shareSafari} className="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-white px-3 py-3 font-sans text-sm font-semibold text-foreground backdrop-blur-sm hover:bg-primary hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-white" aria-label={detail.shareTitle}>
-              <Share2 className="h-4 w-4" aria-hidden="true" />{detail.shareTitle}
+            <button type="button" onClick={shareSafari} aria-label={detail.shareTitle} className="flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              <Share2 className="h-5 w-5" aria-hidden="true" />
             </button>
+          </div>
+          <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-8 pt-24 sm:px-8 sm:pb-12">
+            <nav aria-label={detail.breadcrumbLabel} className="mb-4 flex flex-wrap items-center gap-2 text-sm text-white/90">
+              <Link href="/" className="min-h-11 inline-flex items-center">{detail.home}</Link><span aria-hidden="true">/</span>
+              <Link href="/tours" className="min-h-11 inline-flex items-center">{detail.safaris}</Link><span aria-hidden="true">/</span>
+              <span>{firstPark}</span>
+            </nav>
+            <h1 className="max-w-4xl text-balance font-sans text-3xl font-semibold leading-tight text-white sm:text-4xl lg:text-5xl">{safari.name}</h1>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/95">{safari.tagline}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-base text-white">
+              <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-black/35 px-4"><Clock className="h-4 w-4" aria-hidden="true" />{safari.days} {durationLabel(safari.days, 'day', locale)} / {safari.nights} {durationLabel(safari.nights, 'night', locale)}</span>
+              <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-black/35 px-4"><MapPin className="h-4 w-4" aria-hidden="true" />{safari.parks.join(' · ')}</span>
+            </div>
           </div>
         </div>
 
@@ -199,52 +225,47 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
           <div className="lg:grid lg:grid-cols-3 lg:gap-10">
             <div className="lg:col-span-2">
               {facts}
-              <nav aria-label="Safari sections" className="sticky top-16 z-30 mb-8 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-white p-2 shadow-sm">
-                <a href="#itinerary" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{tt.itinerary}</a>
-                {priceRecord && (
-                  <a href="#pricing" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{pricingCopy.safariPricingTitle}</a>
-                )}
-                <a href="#cost" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{tt.included}</a>
-                <a href="#best-time" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{tt.bestTimeTitle}</a>
-                <a href="#prepare" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{tt.packing}</a>
-                <a href="#who-its-for" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{detail.whoItSuits}</a>
-                <a href="#faq" className="rounded-lg px-3 py-2 font-sans text-sm font-semibold text-foreground hover:bg-primary hover:text-white transition-colors">{detail.faqs}</a>
+              <nav aria-label={detail.sectionNavigationLabel} className="sticky top-16 z-30 -mx-4 mb-8 flex gap-2 overflow-x-auto border-y border-border bg-white/95 px-4 py-2 shadow-sm backdrop-blur sm:mx-0 sm:rounded-xl sm:border">
+                {sectionLinks.map((item) => <a key={item.id} href={`#${item.id}`} aria-current={activeSection === item.id ? 'location' : undefined} onClick={() => setActiveSection(item.id)} className={`inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${activeSection === item.id ? 'bg-primary text-primary-foreground' : 'bg-surface text-foreground hover:bg-secondary'}`}>{item.label}</a>)}
               </nav>
-              <div className="mb-8"><h2 className="font-sans font-semibold text-xl text-foreground mb-3">{tt.whyTitle}</h2><p className="font-sans text-foreground text-base leading-relaxed">{answerCapsule || safari.tagline}</p></div>
-              <div className="flex flex-wrap gap-2 mb-8">{safari.highlights.map((h, i) => <span key={i} className="bg-warm text-foreground font-sans text-sm px-3 py-1.5 rounded-full border border-border">{h}</span>)}</div>
+              <section id="overview" className="mb-8 scroll-mt-32">
+                <h2 className="mb-3 font-sans text-xl font-semibold text-foreground">{tt.whyTitle}</h2>
+                <p className="text-base leading-relaxed text-foreground">{answerCapsule || safari.tagline}</p>
+                <div className="mt-5 flex flex-wrap gap-2">{safari.highlights.map((h, i) => <span key={i} className="rounded-full border border-border bg-warm px-3 py-2 text-base text-foreground">{h}</span>)}</div>
+              </section>
+              {priceRecord && <SafariPricingSection record={priceRecord} locale={locale} className="mb-8" bookHref={bookingHref} bookLabel={detail.bookNow} selectedSeason={selectedSeason} onSeasonChange={setSelectedSeason} seasonLabel={detail.seasonLabel} />}
 
-              {priceRecord && <SafariPricingSection record={priceRecord} locale={locale} className="mb-10" />}
-
-              <section id="itinerary" className="mb-10 scroll-mt-28">
-                <h2 className="mb-3 font-sans font-semibold text-xl text-foreground">{tt.itinerary}</h2>
-                <p className="mb-4 font-sans text-sm text-muted-foreground">{detail.drivingDisclaimer}</p>
-                <p className="mb-4 font-sans text-sm font-semibold text-foreground">Route: {safari.parks.join(' → ')}</p>
-                {itineraryStops.length > 0 ? (
-                  <ItineraryWithMap stops={itineraryStops} safariTitle={safari.name} />
-                ) : (
-                  <div className="space-y-4">
-                    {safari.itinerary.map((day, i) => (
-                      <div key={i} className="border border-border rounded-xl overflow-hidden">
-                        <div className="bg-teal px-5 py-3"><span className="font-sans font-semibold text-white text-sm">{day.day}</span><span className="font-sans text-white text-sm ml-2">{day.title}</span></div>
-                        <div className="p-4 space-y-3">
-                          {day.morning && (
-                            <div className="flex gap-3"><Sun className="w-4 h-4 text-teal flex-shrink-0 mt-0.5" /><div><div className="font-sans text-xs font-semibold text-muted-foreground mb-0.5">{tt.morning}</div><p className="font-sans text-sm text-foreground leading-relaxed">{day.morning}</p></div></div>
-                          )}
-                          {day.afternoon && (
-                            <div className="flex gap-3"><Sunset className="w-4 h-4 text-foreground flex-shrink-0 mt-0.5" /><div><div className="font-sans text-xs font-semibold text-muted-foreground mb-0.5">{tt.afternoon}</div><p className="font-sans text-sm text-foreground leading-relaxed">{day.afternoon}</p></div></div>
-                          )}
-                          {day.overnight && (
-                            <div className="flex gap-3"><MoonStar className="w-4 h-4 text-foreground flex-shrink-0 mt-0.5" /><div><div className="font-sans text-xs font-semibold text-muted-foreground mb-0.5">{tt.overnight}</div><div className="font-sans text-sm text-foreground">{day.overnight}</div></div></div>
-                          )}
+              <section id="itinerary" className="mb-8 scroll-mt-32">
+                <h2 className="mb-3 font-sans text-xl font-semibold text-foreground">{tt.itinerary}</h2>
+                {detail.drivingDisclaimer && <p className="mb-4 rounded-lg bg-surface px-3 py-2 text-sm leading-relaxed text-muted-foreground">{detail.drivingDisclaimer}</p>}
+                <p className="mb-4 text-base font-semibold text-foreground">{detail.routeLabel}: {safari.parks.join(' → ')}</p>
+                {safari.itinerary.length > 0 ? (
+                  <div className="space-y-3">
+                    {safari.itinerary.map((day, index) => (
+                      <details key={day.day || index} className="overflow-hidden rounded-xl border border-border bg-white" open={index === 0}>
+                        <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 text-base font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface text-sm">{index + 1}</span>
+                          <span className="min-w-0 flex-1">{day.title}</span>
+                          <ChevronDown className="h-5 w-5 shrink-0 transition-transform" aria-hidden="true" />
+                        </summary>
+                        <div className="space-y-4 border-t border-border p-4">
+                          {day.morning && <div className="flex gap-3"><Sun className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden="true" /><div><h3 className="font-semibold text-foreground">{tt.morning}</h3><p className="text-base leading-relaxed text-foreground">{day.morning}</p></div></div>}
+                          {day.afternoon && <div className="flex gap-3"><Sunset className="mt-1 h-5 w-5 shrink-0 text-foreground" aria-hidden="true" /><div><h3 className="font-semibold text-foreground">{tt.afternoon}</h3><p className="text-base leading-relaxed text-foreground">{day.afternoon}</p></div></div>}
+                          {day.overnight && <div className="flex gap-3"><MoonStar className="mt-1 h-5 w-5 shrink-0 text-foreground" aria-hidden="true" /><div><h3 className="font-semibold text-foreground">{tt.overnight}</h3><p className="text-base leading-relaxed text-foreground">{day.overnight}</p></div></div>}
                         </div>
-                      </div>
+                      </details>
                     ))}
                   </div>
-                )}
-                <div className="sr-only">{safari.itinerary.map((day, i) => <p key={i}>{day.title}. {day.morning} {day.afternoon} {day.overnight}</p>)}</div>
+                ) : <p className="rounded-xl border border-border bg-white p-5 text-base text-muted-foreground">{detail.noItinerary}</p>}
               </section>
 
               {guideSlot}
+
+              <section id="route-map" className="mb-8 scroll-mt-32">
+                <h2 className="mb-3 font-sans text-xl font-semibold text-foreground">{detail.routeTitle}</h2>
+                <p className="mb-4 text-base leading-relaxed text-muted-foreground">{detail.routeDescription}</p>
+                {itineraryStops.length ? <div className="h-[280px] overflow-hidden rounded-xl border border-border"><SafariRouteMap stops={itineraryStops as Stop[]} safariTitle={safari.name} activeDay={activeMapDay} onSelectDay={setActiveMapDay} /></div> : <div className="flex h-[280px] items-center justify-center rounded-xl border border-border bg-surface text-base text-muted-foreground">{detail.mapUnavailable}</div>}
+              </section>
 
               <div className="mt-10 bg-white rounded-xl border border-border shadow-sm p-6">
                 <div className="flex items-center gap-1.5 mb-3"><Building2 className="w-4 h-4 text-teal" /><h2 className="font-sans font-semibold text-lg text-foreground">{tt.accommodationTitle}</h2></div>
@@ -304,9 +325,9 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
 
           {/* Bottom CTAs */}
           <PricesPolicies locale={locale} className="mt-12" />
-          <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <Link href={`/book?program=${encodeURIComponent(safari.id)}`} onClick={() => trackConversion('booking_started', { location: 'safari_detail_book' })} className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-5 py-4 font-sans font-semibold text-white shadow-sm hover:bg-primary-hover transition-all">
-              {tt.bookNow} <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href={bookingHref} onClick={() => trackConversion('booking_started', { location: 'safari_detail_book' })} className={`${BOOKING_BUTTON_CLASS} flex-1`}>
+              {detail.bookNow} <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link href="/contact" className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-5 py-4 font-sans font-semibold text-foreground shadow-sm hover:bg-secondary transition-colors">
               {t.nav.contact} <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -315,6 +336,15 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
         </div>
       </main>
       <Footer />
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-white/95 px-4 pt-3 shadow-[0_-8px_28px_rgba(0,0,0,0.12)] backdrop-blur" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-xs font-medium text-muted-foreground">{detail.fromPriceLabel}</p>
+            <p className="truncate text-lg font-bold tabular-nums text-foreground">{startingPrice !== null ? `${startingPrice.toLocaleString('en-US')}` : detail.priceOnRequest}<span className="ml-1 text-xs font-normal text-muted-foreground">{detail.perPersonLabel}</span></p>
+          </div>
+          <Link href={bookingHref} onClick={() => trackConversion('booking_started', { location: 'safari_detail_sticky' })} className={`${BOOKING_BUTTON_CLASS} shrink-0`}>{detail.bookNow}</Link>
+        </div>
+      </div>
     </>
   );
 }
