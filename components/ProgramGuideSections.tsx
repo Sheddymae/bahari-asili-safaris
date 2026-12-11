@@ -186,11 +186,14 @@ export default function ProgramGuideSections({
 
       <Section id="faq" heading={`${guide.name} — frequently asked questions`}>
         <div className="divide-y divide-border">
-          {guide.faqs.map((faq) => (
-            <div key={faq.q} className="py-4 first:pt-0 last:pb-0">
-              <h3 className="mb-1.5 font-sans text-base font-semibold text-foreground">{faq.q}</h3>
-              <p className="font-sans text-sm leading-relaxed text-muted-foreground">{faq.a}</p>
-            </div>
+          {guide.faqs.map((faq, index) => (
+            <details key={faq.q} className="group py-3 first:pt-0 last:pb-0">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-left font-sans text-base font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                <span>{faq.q}</span>
+                <span aria-hidden="true" className="shrink-0 text-xl text-muted-foreground transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="pt-2 font-sans text-base leading-relaxed text-muted-foreground">{faq.a}</p>
+            </details>
           ))}
         </div>
       </Section>
