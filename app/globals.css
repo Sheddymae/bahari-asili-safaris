@@ -477,3 +477,9 @@ footer.bg-foreground .bg-white\/10 { color: hsl(var(--background)); }
 @media (min-width: 768px) {
   .safari-detail-page { padding-bottom: 2rem; }
 }
+body:has(.safari-detail-page) {
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  body:has(.safari-detail-page) { padding-bottom: 0; }
+}
