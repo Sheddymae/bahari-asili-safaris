@@ -138,7 +138,7 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
   const pricingCopy = getPricingCopy(locale);
   const priceRecord = resolveSafariPrice(safari);
   const startingPrice = safariStartingPrice(priceRecord);
-  const bookingHref = `/booking?program=${encodeURIComponent(safari.id)}&season=${selectedSeason}`;
+  const bookingHref = `/booking?program=${encodeURIComponent(safari.id)}&programName=${encodeURIComponent(safari.name)}&season=${selectedSeason}`;
   const mappedDestinationSlugs = getRegionalSafariDestinationSlugs(safari.id);
   const safariDestinationSlugs: string[] = mappedDestinationSlugs.length > 0 ? mappedDestinationSlugs : safari.tabs;
   const relatedDestinations = destinations.filter(d => safariDestinationSlugs.includes(d.slug)).map(d => getLocalizedSafariDestination(d, locale));
@@ -205,8 +205,8 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
   return (
     <>
       <Navbar />
-      <main className="safari-detail-page overflow-x-hidden pb-28 md:pb-8">
-        <div className="relative min-h-[440px] h-[62vh] max-h-[720px] overflow-hidden sm:min-h-[520px]">
+      <main className="safari-detail-page overflow-x-hidden pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-8">
+        <div className="relative min-h-[520px] h-[68vh] max-h-[760px] overflow-hidden sm:min-h-[520px]">
           <Image src={safari.image} alt={safari.name} fill priority className="object-cover" sizes="100vw" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/20" />
           <div className="absolute left-4 right-4 top-4 z-10 flex items-center justify-between sm:left-8 sm:right-8 sm:top-6">
@@ -284,6 +284,8 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
                 <p className="mb-4 text-base leading-relaxed text-muted-foreground">{detail.routeDescription}</p>
                 {itineraryStops.length ? <div className="h-[280px] overflow-hidden rounded-xl border border-border">{mapVisible ? <SafariRouteMap stops={itineraryStops as Stop[]} safariTitle={safari.name} activeDay={activeMapDay} onSelectDay={setActiveMapDay} labels={{ day: detail.mapDay, viewDay: detail.mapViewDay, mapLabel: detail.routeTitle, loading: detail.mapLoading, errorTitle: detail.mapErrorTitle, errorBody: detail.mapErrorBody, pins: detail.mapPins, road: detail.mapRoad, partial: detail.mapPartial, preparing: detail.mapPreparing, direct: detail.mapDirect, zoom: detail.mapZoom }} /> : <div className="h-full animate-pulse bg-surface" aria-label={detail.mapLoading} />}</div> : <div className="flex h-[280px] items-center justify-center rounded-xl border border-border bg-surface text-base text-muted-foreground">{detail.mapUnavailable}</div>}
               </section>
+
+
 
               <div className="mt-10 bg-white rounded-xl border border-border shadow-sm p-6">
                 <div className="flex items-center gap-1.5 mb-3"><Building2 className="w-4 h-4 text-teal" /><h2 className="font-sans font-semibold text-lg text-foreground">{tt.accommodationTitle}</h2></div>
