@@ -205,7 +205,7 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
   return (
     <>
       <Navbar />
-      <main className="overflow-x-hidden pb-28 md:pb-8">
+      <main className="safari-detail-page overflow-x-hidden pb-28 md:pb-8">
         <div className="relative min-h-[440px] h-[62vh] max-h-[720px] overflow-hidden sm:min-h-[520px]">
           <Image src={safari.image} alt={safari.name} fill priority className="object-cover" sizes="100vw" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/20" />
@@ -236,6 +236,13 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
           <div className="lg:grid lg:grid-cols-3 lg:gap-10">
             <div className="lg:col-span-2">
               {facts}
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-white p-4 shadow-sm">
+                <div>
+                  <p className="text-xs font-medium text-muted-foreground">{detail.fromPriceLabel}</p>
+                  <p className="text-xl font-bold tabular-nums text-foreground">{startingPrice !== null ? `${startingPrice.toLocaleString('en-US')}` : detail.priceOnRequest}<span className="ml-1 text-sm font-normal text-muted-foreground">{detail.perPersonLabel}</span></p>
+                </div>
+                <Link href={bookingHref} onClick={() => trackConversion('booking_started', { location: 'safari_detail_intro' })} className={BOOKING_BUTTON_CLASS}>{detail.bookNow}</Link>
+              </div>
               <nav aria-label={detail.sectionNavigationLabel} className="sticky top-16 z-30 -mx-4 mb-8 flex gap-2 overflow-x-auto border-y border-border bg-white/95 px-4 py-2 shadow-sm backdrop-blur sm:mx-0 sm:rounded-xl sm:border">
                 {sectionLinks.map((item) => <a key={item.id} href={`#${item.id}`} aria-current={activeSection === item.id ? 'location' : undefined} onClick={() => setActiveSection(item.id)} className={`inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${activeSection === item.id ? 'bg-primary text-primary-foreground' : 'bg-surface text-foreground hover:bg-secondary'}`}>{item.label}</a>)}
               </nav>
