@@ -58,6 +58,8 @@ interface SubmitResult {
   bookingRef: string;
   invoiceDataUrl: string | null;
   invoiceFilename: string | null;
+  voucherDataUrl: string | null;
+  voucherFilename: string | null;
   emailSent: boolean;
 }
 
@@ -492,12 +494,31 @@ export default function UnifiedBookingFlow({ initialTour = '', initialSeason }: 
         throw new Error(typeof data.error === 'string' ? data.error : copy.errorGeneric);
       }
 
+      const voucherDataUrl = typeof data.voucherDataUrl === 'string' ? data.voucherDataUrl : null;
+      const voucherFilename = typeof data.voucherFilename === 'string'
+        ? data.voucherFilename
+        : `Bahari-Asili-Booking-Voucher-${data.bookingRef}.pdf`;
+
       setResult({
         bookingRef: String(data.bookingRef),
         invoiceDataUrl: data.invoiceDataUrl || null,
         invoiceFilename: data.invoiceFilename || null,
+        voucherDataUrl,
+        voucherFilename: voucherDataUrl ? voucherFilename : null,
         emailSent: data.emailSent === true,
       });
+
+      // Start the voucher download from the successful form submission.
+      // Keep the visible download link below as a fallback if the browser blocks it.
+      if (voucherDataUrl) {
+        const voucherLink = document.createElement('a');
+        voucherLink.href = voucherDataUrl;
+        voucherLink.download = voucherFilename;
+        voucherLink.style.display = 'none';
+        document.body.appendChild(voucherLink);
+        voucherLink.click();
+        voucherLink.remove();
+      }
     } catch (error) {
       setSubmitError(error instanceof Error && error.message ? error.message : copy.errorGeneric);
     } finally {
@@ -526,6 +547,16 @@ export default function UnifiedBookingFlow({ initialTour = '', initialSeason }: 
           </div>
 
           <div className="space-y-3">
+            {result.voucherDataUrl && (
+              <a
+                href={result.voucherDataUrl}
+                download={result.voucherFilename || `Bahari-Asili-Booking-Voucher-${result.bookingRef}.pdf`}
+                className={buttonClasses('orange', 'lg', 'w-full')}
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Download booking voucher (PDF)
+              </a>
+            )}
             {result.invoiceDataUrl && (
               <a
                 href={result.invoiceDataUrl}
