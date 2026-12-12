@@ -932,6 +932,7 @@ export async function POST(req: NextRequest) {
       filename: string;
       content: string;
     }[] = [];
+    let voucherBase64 = '';
 
     try {
       const voucherBooking: Booking = {
@@ -958,6 +959,7 @@ export async function POST(req: NextRequest) {
         await generateVoucherPDF(
           voucherBooking,
         );
+      voucherBase64 = base64;
 
       attachment = [
         {
@@ -1118,6 +1120,8 @@ export async function POST(req: NextRequest) {
         needsAccount: !userId,
         invoiceFilename: invoiceGenerated ? invoiceFilename : null,
         invoiceDataUrl: invoiceGenerated ? `data:application/pdf;base64,${invoiceBase64}` : null,
+        voucherFilename: voucherBase64 ? `Bahari-Asili-Booking-Voucher-${bookingRef}.pdf` : null,
+        voucherDataUrl: voucherBase64 ? `data:application/pdf;base64,${voucherBase64}` : null,
       },
       { status: 200 },
     );
