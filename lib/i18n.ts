@@ -3401,3 +3401,16 @@ const tourCardCopy: Record<Locale, TourCardCopy> = {
 export function getTourCardCopy(locale: string): TourCardCopy {
   return tourCardCopy[(locale as Locale) in tourCardCopy ? (locale as Locale) : 'en'];
 }
+
+
+// Labels used by the safari programme guide sections.
+export const programGuideTranslations: Record<Locale, { organizeRest: string }> = {
+  en: { organizeRest: 'Plan the rest of your trip' },
+  it: { organizeRest: 'Organizza il resto del viaggio' },
+  fr: { organizeRest: 'Organisez la suite de votre voyage' },
+  es: { organizeRest: 'Organiza el resto de tu viaje' },
+  de: { organizeRest: 'Planen Sie den Rest Ihrer Reise' },
+  ar: { organizeRest: 'خطط لبقية رحلتك' },
+  zh: { organizeRest: '规划旅程的其余部分' },
+  sw: { organizeRest: 'Panga sehemu iliyobaki ya safari yako' },
+};
