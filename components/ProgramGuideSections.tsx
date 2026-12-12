@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ProgramGuide, SeasonRating } from '@/lib/program-guide';
-import type { Locale } from '@/lib/i18n';
+import { programGuideTranslations, type Locale } from '@/lib/i18n';
 
 const RATING_STYLE: Record<SeasonRating, string> = {
   Excellent: 'bg-surface text-foreground border-border',
@@ -211,7 +211,7 @@ export default function ProgramGuideSections({
       </Section>
 
       <section aria-labelledby="guide-links-heading" className="mb-6 rounded-2xl border border-border bg-surface p-5 sm:p-6">
-        <h2 id="guide-links-heading" className="mb-3 font-sans text-lg font-semibold text-foreground">Organizza il resto del viaggio</h2>
+        <h2 id="guide-links-heading" className="mb-3 font-sans text-lg font-semibold text-foreground">{programGuideTranslations[locale].organizeRest}</h2>
         <ul className="grid gap-2 sm:grid-cols-2">
           {guideLinks.map((link) => (
             <li key={link.href}>
