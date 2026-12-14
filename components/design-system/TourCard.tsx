@@ -196,7 +196,11 @@ export function TourCard({
               );
             })}
 
-            <span className="ms-auto inline-flex shrink-0 items-center gap-1 font-semibold text-primary">
+            {/* Own line at lg: at ~285px the facts plus this CTA exceed the footer
+                width on longer labels, so an inline CTA wrapped unpredictably.
+                Giving it its own right-aligned line keeps every card identical
+                without truncating the facts. Inline below lg, where cards are wide. */}
+            <span className="ms-auto inline-flex shrink-0 items-center gap-1 font-semibold text-primary lg:basis-full lg:justify-end">
               {i18n.explore}
               <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
             </span>
