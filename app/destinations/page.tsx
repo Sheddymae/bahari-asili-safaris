@@ -8,11 +8,13 @@ import { getLocalizedDestination } from '@/lib/destination-translations';
 import { getExpandedLocalizedDestination } from '@/lib/expanded-destination-translations';
 import { destinationPageLabels } from '@/lib/destination-page-i18n';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { SectionHeader, TourCard } from '@/components/design-system';
+import { DestinationCard, SectionHeader } from '@/components/design-system';
+import { getTourCardI18n } from '@/lib/tour-card-i18n';
 
 export default function DestinationsPage() {
   const { t, locale } = useLanguage();
   const pageLabels = destinationPageLabels[locale];
+  const cardCopy = getTourCardI18n(locale);
 
   return (
     <PageShell>
@@ -60,18 +62,19 @@ export default function DestinationsPage() {
           <div className="container-premium">
             <SectionHeader title={t.destinationsPage.title} description={t.destinationsPage.description} />
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {destinations.map((d) => {
                 const content = getExpandedLocalizedDestination(getLocalizedDestination(d, locale), locale);
                 return (
-                  <TourCard
+                  <DestinationCard
                     key={d.slug}
                     href={`/destinations/${d.slug}`}
                     image={d.heroImage}
                     imageAlt={content.name}
-                    title={content.name}
-                    subtitle={content.tagline}
-                    locale={locale}
+                    name={content.name}
+                    kicker={cardCopy.travelTo}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="h-56 lg:h-64"
                   />
                 );
               })}

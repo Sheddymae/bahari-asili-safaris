@@ -7,7 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import type { Excursion } from '@/lib/tours-data';
 import { getLocalizedExcursion, type SupportedLocale } from '@/lib/excursion-content-i18n';
 import { getExcursionPriceById, excursionStartingPrice } from '@/lib/pricing-2027';
-import { TourCard } from '@/components/design-system';
+import { TourCard, excursionCardMeta } from '@/components/design-system';
 
 function fromPrice(excursion: { id: string }): number | null {
   return excursionStartingPrice(getExcursionPriceById(excursion.id));
@@ -85,18 +85,22 @@ export default function ExcursionsCatalogueClient({ excursions }: { excursions: 
                 <p className="mt-2 font-sans text-sm text-muted-foreground">{t.excursions.subtitle}</p>
               </div>
             ) : (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {excursions.map((e) => {
                   const content = getLocalizedExcursion(e, locale as SupportedLocale);
+                  const { badge, meta } = excursionCardMeta(e, locale);
                   return (
                     <TourCard
                       key={e.id}
                       href={`/excursions/${e.id}`}
                       image={e.image}
                       imageAlt={content.name}
+                      kicker={content.startingLocation || content.duration}
                       title={content.name}
                       subtitle={content.description}
                       duration={content.duration}
+                      meta={meta}
+                      badge={badge}
                       priceAmount={fromPrice(e)}
                       locale={locale}
                     />

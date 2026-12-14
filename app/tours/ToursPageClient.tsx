@@ -21,7 +21,7 @@ import {
   getExcursionPriceById,
   excursionStartingPrice,
 } from '@/lib/pricing-2027';
-import { ButtonLink, TourCard } from '@/components/design-system';
+import { ButtonLink, TourCard, safariCardMeta, excursionCardMeta } from '@/components/design-system';
 import { tourDuration } from '@/lib/format';
 import { LionWithJeepLoader, SafariJeepLoader } from '@/components/loading';
 
@@ -194,19 +194,23 @@ function ToursPageInner() {
                 </Link>
               </div>
             ) : (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {programs.slice(0, 8).map((s) => {
                   const content = getLocalizedSafari(s, locale as SafariLocale);
+                  const { badge, meta } = safariCardMeta(s, locale);
                   return (
                     <TourCard
                       key={s.id}
                       href={`/safaris/${safariRouteSlug(s)}`}
                       image={s.image}
                       imageAlt={content.name}
+                      kicker={content.parks.slice(0, 3).join(' · ')}
                       title={content.name}
-                      subtitle={content.parks.slice(0, 3).join(' · ')}
+                      subtitle={content.tagline}
                       rating={s.rating}
                       duration={tourDuration(locale, s.days, s.nights)}
+                      meta={meta}
+                      badge={badge}
                       priceAmount={safariFromPrice(s)}
                       locale={locale}
                     />
@@ -222,17 +226,22 @@ function ToursPageInner() {
             {dayTrips.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-border bg-white px-5 py-16 text-center font-sans text-sm text-muted-foreground">{t.tours.noOpenDepartures}</div>
             ) : (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {dayTrips.map((e) => {
                   const content = getLocalizedExcursion(e, locale as SupportedLocale);
+                  const { badge, meta } = excursionCardMeta(e, locale);
                   return (
                     <TourCard
                       key={e.id}
                       href={`/excursions/${e.id}`}
                       image={e.image}
                       imageAlt={content.name}
+                      kicker={content.startingLocation || content.duration}
                       title={content.name}
+                      subtitle={content.description}
                       duration={content.duration}
+                      meta={meta}
+                      badge={badge}
                       priceAmount={excursionFromPrice(e)}
                       locale={locale}
                     />

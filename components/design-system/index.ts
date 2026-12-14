@@ -1,8 +1,11 @@
 export { Button, ButtonLink, buttonVariants, type ButtonLinkProps, type ButtonProps } from './Button';
 export { Card, CardBody, CardFooter, CardText, CardTitle } from './Card';
+export { CardRail, type CardRailProps } from './CardRail';
 export { Container, type ContainerProps } from './Container';
+export { DestinationCard, type DestinationCardProps } from './DestinationCard';
 export { FallbackLanguageBanner } from './FallbackLanguageBanner';
 export { Section, type SectionProps, type SectionTone } from './Section';
 export { SectionHeader, type SectionHeaderProps } from './SectionHeader';
 export { StepList, type Step, type StepListProps } from './StepList';
-export { TourCard, type TourCardProps } from './TourCard';
+export { TourCard, type TourCardMetaIcon, type TourCardMetaItem, type TourCardProps } from './TourCard';
+export { excursionCardMeta, safariCardMeta } from './tour-card-meta';

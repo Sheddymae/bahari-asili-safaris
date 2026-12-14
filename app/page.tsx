@@ -12,6 +12,8 @@ import { safaris, excursions } from '@/lib/tours-data';
 import type { HeroBookingSelection } from '@/components/HeroBookingModal';
 
 const HomePopularSafaris = dynamic(() => import('@/components/home/HomePopularSafaris'), { loading: () => <div className="h-64 bg-surface" /> });
+const HomeDestinations = dynamic(() => import('@/components/home/HomeDestinations'), { loading: () => <div className="h-64 bg-white" /> });
+const HomeExplore = dynamic(() => import('@/components/home/HomeExplore'), { loading: () => <div className="h-64 bg-surface" /> });
 const HomeFromWatamu = dynamic(() => import('@/components/home/HomeFromWatamu'), { loading: () => <div className="h-64 bg-white" /> });
 const HomeCoast = dynamic(() => import('@/components/home/HomeCoast'), { loading: () => <div className="h-64 bg-surface" /> });
 const BuildSafariPromo = dynamic(() => import('@/components/BuildSafariPromo'), { loading: () => <div className="h-64 bg-foreground" /> });
@@ -40,10 +42,12 @@ export default function Home() {
         <HeroSection onBook={openHeroBooking} />
         <HomeIntro />
         <AnimateOnScroll direction="up"><HomePopularSafaris /></AnimateOnScroll>
+        <AnimateOnScroll direction="up"><HomeDestinations /></AnimateOnScroll>
         <AnimateOnScroll direction="up"><HomeFromWatamu /></AnimateOnScroll>
         <AnimateOnScroll direction="up"><HomeCoast /></AnimateOnScroll>
         <AnimateOnScroll direction="up"><BuildSafariPromo /></AnimateOnScroll>
         <HowToBook />
+        <AnimateOnScroll direction="up"><HomeExplore /></AnimateOnScroll>
         <AnimateOnScroll direction="up"><ReviewsSection /></AnimateOnScroll>
         <AnimateOnScroll direction="up"><HomeTeam /></AnimateOnScroll>
         <FinalCtaSection onBook={() => openHeroBooking()} />

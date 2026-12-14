@@ -4,16 +4,25 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Plane } from 'lucide-react';
 import { excursions, type Excursion } from '@/lib/tours-data';
-import { Container, Section, SectionHeader, TourCard } from '@/components/design-system';
+import { CardRail, Container, Section, SectionHeader, TourCard } from '@/components/design-system';
 import { useHomeCopy } from './useHomeCopy';
 import { getExcursionPriceById, excursionStartingPrice } from '@/lib/pricing-2027';
 import { getLocalizedExcursion, type SupportedLocale } from '@/lib/excursion-content-i18n';
 import { getTourCardCopy } from '@/lib/i18n';
+import { excursionCardMeta } from '@/components/design-system/tour-card-meta';
 
 const fromPrice = (excursion: { id: string }) =>
   excursionStartingPrice(getExcursionPriceById(excursion.id));
 
-const FEATURED_IDS = ['safari-blu-mida', 'dolphin-turtle-swim', 'malindi-tour', 'gede-ruins'];
+const FEATURED_IDS = [
+  'safari-blu-mida',
+  'dolphin-turtle-swim',
+  'malindi-tour',
+  'gede-ruins',
+  'isola-amore',
+  'sunset-dhow-cruise',
+];
+const CARD_COUNT = 6;
 const STATIC_AVAILABLE = excursions.filter((e) => !e.id.startsWith('safari-blu-'));
 
 export default function HomeCoast() {
@@ -40,37 +49,40 @@ export default function HomeCoast() {
   const featured = [
     ...FEATURED_IDS.map((id) => byId.get(id)).filter((e): e is Excursion => Boolean(e)),
     ...available.filter((e) => !FEATURED_IDS.includes(e.id)),
-  ].slice(0, 4);
+  ].slice(0, CARD_COUNT);
 
   return (
     <Section id="excursions" className="border-t border-border">
       <Container>
         <SectionHeader title={c.coast.title} description={c.coast.sub} />
 
-        <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+        <CardRail label={c.coast.title} locale={locale}>
           {featured.map((excursion) => {
             const content = getLocalizedExcursion(excursion, locale as SupportedLocale);
+            const { badge, meta } = excursionCardMeta(excursion, locale);
             return (
-              <div key={excursion.id} className="w-[78%] shrink-0 snap-start sm:w-auto">
-                <TourCard
-                  href={`/excursions/${excursion.id}`}
-                  image={excursion.image}
-                  imageAlt={content.name}
-                  title={content.name}
-                  subtitle={content.description}
-                  duration={content.duration}
-                  priceAmount={fromPrice(excursion)}
-                  locale={locale}
-                />
-              </div>
+              <TourCard
+                key={excursion.id}
+                href={`/excursions/${excursion.id}`}
+                image={excursion.image}
+                imageAlt={content.name}
+                kicker={content.startingLocation || content.duration}
+                title={content.name}
+                subtitle={content.description}
+                duration={content.duration}
+                meta={meta}
+                badge={badge}
+                priceAmount={fromPrice(excursion)}
+                locale={locale}
+              />
             );
           })}
-        </div>
+        </CardRail>
 
         <div className="mt-10 flex justify-center">
           <Link
             href="/excursions"
-            className="inline-flex items-center justify-center rounded-full border border-border bg-white px-8 py-2.5 font-sans text-sm font-semibold text-foreground transition-colors hover:border-foreground hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center justify-center rounded-full border border-border bg-white px-8 py-2.5 font-sans text-sm font-semibold text-foreground transition-colors hover:border-foreground hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             {copy.seeAll}
           </Link>
@@ -92,7 +104,7 @@ export default function HomeCoast() {
           </div>
           <Link
             href="/transfers"
-            className="inline-flex items-center justify-center gap-2 self-start rounded-full bg-accent px-7 py-3 font-sans text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:self-auto"
+            className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full bg-accent px-7 py-3 font-sans text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:self-auto"
           >
             {c.coast.seeTransfers}
             <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />

@@ -5,6 +5,8 @@ import { cn } from '@/lib/utils';
 export interface SectionHeaderProps {
   title: ReactNode;
   description?: ReactNode;
+  /** Small uppercase teal line above the title. */
+  kicker?: ReactNode;
   align?: 'start' | 'center';
   as?: 'h1' | 'h2' | 'h3';
   /** `none` drops the default bottom margin, for headers placed inside a row. */
@@ -15,6 +17,7 @@ export interface SectionHeaderProps {
 export function SectionHeader({
   title,
   description,
+  kicker,
   align = 'start',
   as: Heading = 'h2',
   spacing = 'default',
@@ -29,6 +32,16 @@ export function SectionHeader({
         className
       )}
     >
+      {kicker ? (
+        <p
+          className={cn(
+            'mb-3 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-primary',
+            align === 'center' && 'mx-auto'
+          )}
+        >
+          {kicker}
+        </p>
+      ) : null}
       <Heading
         className={cn(
           'font-sans text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl',
