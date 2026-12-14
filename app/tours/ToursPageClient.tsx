@@ -22,6 +22,8 @@ import {
   excursionStartingPrice,
 } from '@/lib/pricing-2027';
 import { ButtonLink, TourCard, safariCardMeta, excursionCardMeta } from '@/components/design-system';
+import { groupSafarisByCountry, type SafariCountry } from '@/lib/safari-countries';
+import { getTourCardI18n } from '@/lib/tour-card-i18n';
 import { tourDuration } from '@/lib/format';
 import { LionWithJeepLoader, SafariJeepLoader } from '@/components/loading';
 
@@ -55,6 +57,7 @@ function staggerDelay(index: number) {
 function ToursPageInner() {
   const { t, locale } = useLanguage();
   const groupLabels = groupDepartureLabels[locale];
+  const cardCopy = getTourCardI18n(locale);
   const [programs, setPrograms] = useState<typeof safaris>([]);
   const [managedExcursions, setManagedExcursions] = useState<typeof excursions>(excursions);
   const searchParams = useSearchParams();
@@ -63,6 +66,7 @@ function ToursPageInner() {
   const [groupTours, setGroupTours] = useState<GroupTour[] | null>(null);
   const [selectedTour, setSelectedTour] = useState<string | null>(null);
   const [programsLoading, setProgramsLoading] = useState(true);
+  const [countryFilter, setCountryFilter] = useState<'all' | SafariCountry | 'other'>('all');
 
   useEffect(() => {
     let active = true;
@@ -91,6 +95,18 @@ function ToursPageInner() {
   }, [locale]);
 
   const dayTrips = useMemo(() => managedExcursions.filter((e) => isDayTrip(e.duration)), [managedExcursions]);
+
+  // Private safaris: grouped by the country of the parks each package visits.
+  // The filter bar narrows to one country; 'All' keeps the grouped sections.
+  const countryGroups = useMemo(() => groupSafarisByCountry(programs), [programs]);
+  const visibleGroups = useMemo(
+    () => (countryFilter === 'all' ? countryGroups : countryGroups.filter((g) => g.key === countryFilter)),
+    [countryGroups, countryFilter],
+  );
+  const countryLabel = useCallback(
+    (key: SafariCountry | 'other') => (key === 'other' ? cardCopy.otherCountry : cardCopy.countries[key]),
+    [cardCopy],
+  );
   const openBooking = useCallback((name: string) => setSelectedTour(name), []);
   const closeBooking = useCallback(() => setSelectedTour(null), []);
 
@@ -194,29 +210,69 @@ function ToursPageInner() {
                 </Link>
               </div>
             ) : (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {programs.map((s) => {
-                  const content = getLocalizedSafari(s, locale as SafariLocale);
-                  const { badge, meta } = safariCardMeta(s, locale);
-                  return (
-                    <TourCard
-                      key={s.id}
-                      href={`/safaris/${safariRouteSlug(s)}`}
-                      image={s.image}
-                      imageAlt={content.name}
-                      kicker={content.parks.slice(0, 3).join(' · ')}
-                      title={content.name}
-                      subtitle={content.tagline}
-                      rating={s.rating}
-                      duration={tourDuration(locale, s.days, s.nights)}
-                      meta={meta}
-                      badge={badge}
-                      priceAmount={safariFromPrice(s)}
-                      locale={locale}
-                    />
-                  );
-                })}
-              </div>
+              <>
+                <div role="group" aria-label={cardCopy.countryFilterLabel} className="mb-10 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    aria-pressed={countryFilter === 'all'}
+                    onClick={() => setCountryFilter('all')}
+                    className={`inline-flex min-h-[2.75rem] items-center rounded-full border px-4 py-2 font-sans text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                      countryFilter === 'all'
+                        ? 'border-primary bg-primary text-primary-foreground'
+                        : 'border-border bg-white text-foreground hover:bg-warm'
+                    }`}
+                  >
+                    {cardCopy.allCountries} ({programs.length})
+                  </button>
+                  {countryGroups.map((group) => (
+                    <button
+                      key={group.key}
+                      type="button"
+                      aria-pressed={countryFilter === group.key}
+                      onClick={() => setCountryFilter(group.key)}
+                      className={`inline-flex min-h-[2.75rem] items-center rounded-full border px-4 py-2 font-sans text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                        countryFilter === group.key
+                          ? 'border-primary bg-primary text-primary-foreground'
+                          : 'border-border bg-white text-foreground hover:bg-warm'
+                      }`}
+                    >
+                      {countryLabel(group.key)} ({group.items.length})
+                    </button>
+                  ))}
+                </div>
+
+                {visibleGroups.map((group) => (
+                  <section key={group.key} aria-label={countryLabel(group.key)} className="mb-14 last:mb-0">
+                    <h2 className="font-sans text-2xl font-semibold text-foreground">
+                      {countryLabel(group.key)}{' '}
+                      <span className="text-base font-normal text-muted-foreground">({group.items.length})</span>
+                    </h2>
+                    <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                      {group.items.map((s) => {
+                        const content = getLocalizedSafari(s, locale as SafariLocale);
+                        const { badge, meta } = safariCardMeta(s, locale);
+                        return (
+                          <TourCard
+                            key={s.id}
+                            href={`/safaris/${safariRouteSlug(s)}`}
+                            image={s.image}
+                            imageAlt={content.name}
+                            kicker={content.parks.slice(0, 3).join(' · ')}
+                            title={content.name}
+                            subtitle={content.tagline}
+                            rating={s.rating}
+                            duration={tourDuration(locale, s.days, s.nights)}
+                            meta={meta}
+                            badge={badge}
+                            priceAmount={safariFromPrice(s)}
+                            locale={locale}
+                          />
+                        );
+                      })}
+                    </div>
+                  </section>
+                ))}
+              </>
             )
           }
           </TabsContent>

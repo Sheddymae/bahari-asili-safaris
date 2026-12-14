@@ -26,6 +26,11 @@ export interface TourCardI18n {
   destinationsTitle: string;
   destinationsBody: string;
   allDestinations: string;
+  /** Country filter above the safari catalogue. */
+  allCountries: string;
+  countryFilterLabel: string;
+  countries: Record<'Kenya' | 'Tanzania' | 'Uganda' | 'Rwanda', string>;
+  otherCountry: string;
   readyTitle: string;
   readyBody: string;
   exploreKicker: string;
@@ -51,6 +56,10 @@ const en: TourCardI18n = {
   destinationsBody:
     'Six regions we know intimately, from the red dust of Tsavo to the high forests of Mount Kenya.',
   allDestinations: 'All destinations',
+  allCountries: 'All',
+  countryFilterLabel: 'Filter safaris by country',
+  countries: { Kenya: 'Kenya', Tanzania: 'Tanzania', Uganda: 'Uganda', Rwanda: 'Rwanda' },
+  otherCountry: 'More safaris',
   readyTitle: 'Ready for more?',
   readyBody: 'Compare every region, season and park before you choose.',
   exploreKicker: 'Explore',
@@ -76,6 +85,10 @@ const overrides: Record<string, Partial<TourCardI18n>> = {
     destinationsBody:
       'Sei regioni che conosciamo bene, dalla polvere rossa dello Tsavo alle foreste del Monte Kenya.',
     allDestinations: 'Tutte le destinazioni',
+    allCountries: 'Tutti',
+    countryFilterLabel: 'Filtra i safari per paese',
+    countries: { Kenya: 'Kenya', Tanzania: 'Tanzania', Uganda: 'Uganda', Rwanda: 'Ruanda' },
+    otherCountry: 'Altri safari',
     readyTitle: 'Vuoi di più?',
     readyBody: 'Confronta regioni, stagioni e parchi prima di scegliere.',
     exploreKicker: 'Esplora',
@@ -99,6 +112,10 @@ const overrides: Record<string, Partial<TourCardI18n>> = {
     destinationsBody:
       'Six régions que nous connaissons bien, de la poussière rouge du Tsavo aux forêts du mont Kenya.',
     allDestinations: 'Toutes les destinations',
+    allCountries: 'Tous',
+    countryFilterLabel: 'Filtrer les safaris par pays',
+    countries: { Kenya: 'Kenya', Tanzania: 'Tanzanie', Uganda: 'Ouganda', Rwanda: 'Rwanda' },
+    otherCountry: 'Autres safaris',
     readyTitle: 'Envie de plus ?',
     readyBody: 'Comparez régions, saisons et parcs avant de choisir.',
     exploreKicker: 'Explorer',
@@ -122,6 +139,10 @@ const overrides: Record<string, Partial<TourCardI18n>> = {
     destinationsBody:
       'Seis regiones que conocemos bien, del polvo rojo de Tsavo a los bosques del Monte Kenia.',
     allDestinations: 'Todos los destinos',
+    allCountries: 'Todos',
+    countryFilterLabel: 'Filtrar safaris por país',
+    countries: { Kenya: 'Kenia', Tanzania: 'Tanzania', Uganda: 'Uganda', Rwanda: 'Ruanda' },
+    otherCountry: 'Más safaris',
     readyTitle: '¿Quieres más?',
     readyBody: 'Compara regiones, estaciones y parques antes de elegir.',
     exploreKicker: 'Explora',
@@ -145,6 +166,10 @@ const overrides: Record<string, Partial<TourCardI18n>> = {
     destinationsBody:
       'Sechs Regionen, die wir gut kennen, vom roten Staub des Tsavo bis zu den Wäldern des Mount Kenya.',
     allDestinations: 'Alle Reiseziele',
+    allCountries: 'Alle',
+    countryFilterLabel: 'Safaris nach Land filtern',
+    countries: { Kenya: 'Kenia', Tanzania: 'Tansania', Uganda: 'Uganda', Rwanda: 'Ruanda' },
+    otherCountry: 'Weitere Safaris',
     readyTitle: 'Lust auf mehr?',
     readyBody: 'Vergleiche Regionen, Jahreszeiten und Parks, bevor du wählst.',
     exploreKicker: 'Entdecken',
@@ -167,6 +192,10 @@ const overrides: Record<string, Partial<TourCardI18n>> = {
     destinationsTitle: 'إلى أين ستذهب بعد ذلك؟',
     destinationsBody: 'ست مناطق نعرفها جيدًا، من غبار تسافو الأحمر إلى غابات جبل كينيا.',
     allDestinations: 'كل الوجهات',
+    allCountries: 'الكل',
+    countryFilterLabel: 'تصفية رحلات السفاري حسب الدولة',
+    countries: { Kenya: 'كينيا', Tanzania: 'تنزانيا', Uganda: 'أوغندا', Rwanda: 'رواندا' },
+    otherCountry: 'رحلات سفاري أخرى',
     readyTitle: 'تريد المزيد؟',
     readyBody: 'قارن بين المناطق والمواسم والحدائق قبل الاختيار.',
     exploreKicker: 'استكشف',
@@ -189,6 +218,10 @@ const overrides: Record<string, Partial<TourCardI18n>> = {
     destinationsTitle: '下一站去哪里？',
     destinationsBody: '六个我们非常熟悉的地区，从察沃的红土到肯尼亚山的高山森林。',
     allDestinations: '全部目的地',
+    allCountries: '全部',
+    countryFilterLabel: '按国家筛选狩猎行程',
+    countries: { Kenya: '肯尼亚', Tanzania: '坦桑尼亚', Uganda: '乌干达', Rwanda: '卢旺达' },
+    otherCountry: '其他狩猎行程',
     readyTitle: '想要更多？',
     readyBody: '在选择前比较地区、季节和国家公园。',
     exploreKicker: '探索',
@@ -212,6 +245,10 @@ const overrides: Record<string, Partial<TourCardI18n>> = {
     destinationsBody:
       'Maeneo sita tunayoyafahamu vyema, kutoka vumbi jekundu la Tsavo hadi misitu ya Mount Kenya.',
     allDestinations: 'Maeneo yote',
+    allCountries: 'Yote',
+    countryFilterLabel: 'Chuja safari kwa nchi',
+    countries: { Kenya: 'Kenya', Tanzania: 'Tanzania', Uganda: 'Uganda', Rwanda: 'Rwanda' },
+    otherCountry: 'Safari zaidi',
     readyTitle: 'Unataka zaidi?',
     readyBody: 'Linganisha maeneo, misimu na mbuga kabla ya kuchagua.',
     exploreKicker: 'Gundua',
