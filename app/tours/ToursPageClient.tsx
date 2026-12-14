@@ -195,7 +195,7 @@ function ToursPageInner() {
               </div>
             ) : (
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {programs.slice(0, 8).map((s) => {
+                {programs.map((s) => {
                   const content = getLocalizedSafari(s, locale as SafariLocale);
                   const { badge, meta } = safariCardMeta(s, locale);
                   return (
