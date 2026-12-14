@@ -194,7 +194,7 @@ function ToursPageInner() {
                 </Link>
               </div>
             ) : (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {programs.slice(0, 8).map((s) => {
                   const content = getLocalizedSafari(s, locale as SafariLocale);
                   const { badge, meta } = safariCardMeta(s, locale);
@@ -226,7 +226,7 @@ function ToursPageInner() {
             {dayTrips.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-border bg-white px-5 py-16 text-center font-sans text-sm text-muted-foreground">{t.tours.noOpenDepartures}</div>
             ) : (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {dayTrips.map((e) => {
                   const content = getLocalizedExcursion(e, locale as SupportedLocale);
                   const { badge, meta } = excursionCardMeta(e, locale);

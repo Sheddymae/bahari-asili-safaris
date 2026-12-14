@@ -336,14 +336,14 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
               <QuoteSidebar safari={safari} tt={tt} detail={detail} locale={locale} bookingHref={bookingHref} />
             </div>
 
-            {/* Related safaris */}
+            {/* Related safaris - spans all three columns of the page grid */}
             {relatedSafaris.length > 0 && (
-              <section className="mt-12">
+              <section className="mt-12 lg:col-span-3">
                 <div className="flex items-end justify-between gap-4 mb-5">
                   <h2 className="font-sans font-semibold text-xl sm:text-2xl text-foreground">{detail.youMightAlsoLike}</h2>
                   <Link href="/tours" className="font-sans text-sm font-semibold text-teal hover:text-primary transition-colors">{tt.backToAll} →</Link>
                 </div>
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                   {relatedSafaris.map((item) => {
                     const localized = getLocalizedSafari(item, safariLocale);
                     return (

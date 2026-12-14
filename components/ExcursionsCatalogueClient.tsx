@@ -85,7 +85,7 @@ export default function ExcursionsCatalogueClient({ excursions }: { excursions: 
                 <p className="mt-2 font-sans text-sm text-muted-foreground">{t.excursions.subtitle}</p>
               </div>
             ) : (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {excursions.map((e) => {
                   const content = getLocalizedExcursion(e, locale as SupportedLocale);
                   const { badge, meta } = excursionCardMeta(e, locale);

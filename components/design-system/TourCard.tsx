@@ -87,7 +87,7 @@ export function TourCard({
   return (
     <article
       className={cn(
-        'group relative h-full rounded-2xl focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2',
+        'group relative flex h-full flex-col rounded-2xl focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2',
         className,
       )}
     >
@@ -120,7 +120,7 @@ export function TourCard({
         />
       </div>
 
-      <div className="relative z-10 -mt-14 rounded-2xl border border-border bg-white p-4 shadow-card sm:p-5">
+      <div className="relative z-10 -mt-14 flex flex-1 flex-col rounded-2xl border border-border bg-white p-4 shadow-card sm:p-5">
         {hasRating ? (
           <span
             role="img"
@@ -173,28 +173,34 @@ export function TourCard({
           className="mt-3"
         />
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border pt-3 font-sans text-xs text-muted-foreground">
-          {duration ? (
-            <span className="inline-flex min-w-0 items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="truncate">{duration}</span>
-            </span>
-          ) : null}
-
-          {facts.map((fact) => {
-            const Icon = META_ICONS[fact.icon] ?? Activity;
-            return (
-              <span key={`${fact.icon}-${fact.label}`} className="inline-flex min-w-0 items-center gap-1.5">
-                <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span className="truncate">{fact.label}</span>
+        {/* mt-auto keeps the hairline footer on the same line across a row of cards */}
+        <div className="mt-auto pt-3">
+          {/* At lg the cards are ~285px, so the longest facts wrap to a second line.
+              A reserved two-line band keeps the hairline on the same line in every
+              card of a row instead of letting each footer size to its own content. */}
+          <div className="flex flex-wrap content-start items-center gap-x-3 gap-y-1.5 border-t border-border pt-3 font-sans text-xs text-muted-foreground lg:min-h-[52px]">
+            {duration ? (
+              <span className="inline-flex min-w-0 items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="truncate">{duration}</span>
               </span>
-            );
-          })}
+            ) : null}
 
-          <span className="ms-auto inline-flex shrink-0 items-center gap-1 font-semibold text-primary">
-            {i18n.explore}
-            <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
-          </span>
+            {facts.map((fact) => {
+              const Icon = META_ICONS[fact.icon] ?? Activity;
+              return (
+                <span key={`${fact.icon}-${fact.label}`} className="inline-flex min-w-0 items-center gap-1.5">
+                  <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{fact.label}</span>
+                </span>
+              );
+            })}
+
+            <span className="ms-auto inline-flex shrink-0 items-center gap-1 font-semibold text-primary">
+              {i18n.explore}
+              <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
+            </span>
+          </div>
         </div>
       </div>
 
