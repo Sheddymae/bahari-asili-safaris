@@ -167,37 +167,97 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
               record={priceRecord}
               locale={locale}
               duration={content.duration}
-              className="mb-10"
               bookingHref={bookingHref}
               ctaLabel={ee.bookNow}
               onBookingClick={() => trackConversion('booking_started', { location: 'excursion_detail_pricing' })}
             />
           )}
 
-          {rich?.story && <div className="mb-12 rounded-xl border border-border bg-white p-6 sm:p-8 shadow-sm">
-            <div className="flex items-center gap-2 mb-4"><BookOpen className="w-5 h-5 text-teal" /><h2 className="font-sans font-semibold text-xl text-foreground">The story behind the experience</h2></div>
-            <p className="font-sans text-foreground text-base leading-8">{rich.story}</p>
-          </div>}
+          {/*
+            Body: one reading column plus a booking-facts sidebar. Sections are
+            separated by hairline rules instead of five identical white cards, so
+            the page reads as an article rather than a stack of panels.
+          */}
+          <div className="mt-12 grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-0">
+            <div className="lg:col-span-7">
+              <section aria-labelledby="what-to-expect-heading">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
+                  <h2 id="what-to-expect-heading" className="font-sans text-xl font-semibold tracking-tight text-foreground lg:text-2xl">
+                    {ee.whatToExpect}
+                  </h2>
+                </div>
+                <hr className="mt-4 border-border" />
+                <ul className="mt-5 max-w-[68ch] space-y-3">
+                  {whatToExpect.map((line, i) => (
+                    <li key={i} className="flex gap-3 font-sans text-[0.9375rem] leading-7 text-foreground sm:text-base sm:leading-8">
+                      <span className="mt-[0.6875rem] h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+              </section>
 
-          <div className="mb-12">
-            <div className="flex items-center gap-2 mb-4"><Sparkles className="w-5 h-5 text-teal" /><h2 className="font-sans font-semibold text-xl text-foreground">{ee.whatToExpect}</h2></div>
-            <ul className="space-y-3">{whatToExpect.map((line, i) => <li key={i} className="font-sans text-foreground text-base leading-relaxed flex gap-3"><span className="w-1.5 h-1.5 mt-2.5 bg-teal rounded-full flex-shrink-0" />{line}</li>)}</ul>
+              {rich?.story && (
+                <section aria-labelledby="story-heading" className="mt-10 border-t border-border pt-10">
+                  <div className="flex items-center gap-2">
+                    <BookOpen className="h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
+                    <h2 id="story-heading" className="font-sans text-xl font-semibold tracking-tight text-foreground lg:text-2xl">
+                      The story behind the experience
+                    </h2>
+                  </div>
+                  <p className="mt-5 max-w-[68ch] font-sans text-[0.9375rem] leading-8 text-foreground sm:text-base">
+                    {rich.story}
+                  </p>
+                </section>
+              )}
+
+              <section aria-labelledby="good-to-know-heading" className="mt-10 border-t border-border pt-10">
+                <div className="flex items-center gap-2">
+                  <Info className="h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
+                  <h2 id="good-to-know-heading" className="font-sans text-xl font-semibold tracking-tight text-foreground lg:text-2xl">
+                    {ee.goodToKnow}
+                  </h2>
+                </div>
+                <ul className="mt-5 max-w-[68ch] space-y-2.5">
+                  {goodToKnow.map((line, i) => (
+                    <li key={i} className="flex gap-3 font-sans text-sm leading-6 text-muted-foreground sm:text-[0.9375rem] sm:leading-7">
+                      <span className="mt-[0.625rem] h-1 w-1 shrink-0 rounded-full bg-muted-foreground" aria-hidden="true" />
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+
+            <aside className="lg:col-span-5">
+              <div className="rounded-2xl border border-border bg-white p-6 sm:p-7">
+                <h2 className="font-sans text-lg font-semibold tracking-tight text-foreground">{ee.includedTitle}</h2>
+                <ul className="mt-4 space-y-3">
+                  {content.included.map((item, i) => (
+                    <li key={i} className="flex items-start gap-2.5 font-sans text-sm leading-6 text-foreground">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-5 rounded-2xl border border-border bg-warm/50 p-6 sm:p-7">
+                <h2 className="font-sans text-lg font-semibold tracking-tight text-foreground">{ee.notIncludedTitle}</h2>
+                <ul className="mt-4 space-y-3">
+                  {content.notIncluded.map((item, i) => (
+                    <li key={i} className="flex items-start gap-2.5 font-sans text-sm leading-6 text-muted-foreground">
+                      <X className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-5 mb-12">
-            <div className="p-6 rounded-xl border border-border bg-white flex flex-col items-start transition-all duration-300 hover:border-primary hover:shadow-sm">
-              <h3 className="font-sans font-semibold text-base text-foreground mb-4">{ee.includedTitle}</h3>
-              <ul className="space-y-2.5">{content.included.map((item, i) => <li key={i} className="flex items-start gap-2.5 font-sans text-sm text-foreground"><Check className="w-4 h-4 text-teal mt-0.5 flex-shrink-0" />{item}</li>)}</ul>
-            </div>
-            <div className="p-6 rounded-xl border border-border bg-white flex flex-col items-start transition-all duration-300 hover:border-primary hover:shadow-sm">
-              <h3 className="font-sans font-semibold text-base text-foreground mb-4">{ee.notIncludedTitle}</h3>
-              <ul className="space-y-2.5">{content.notIncluded.map((item, i) => <li key={i} className="flex items-start gap-2.5 font-sans text-sm text-muted-foreground"><X className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />{item}</li>)}</ul>
-            </div>
-          </div>
-
-          <div className="mb-12 p-6 rounded-xl border border-border bg-white shadow-sm"><div className="flex items-center gap-2 mb-3"><Info className="w-5 h-5 text-teal" /><h3 className="font-sans font-semibold text-base text-foreground">{ee.goodToKnow}</h3></div><ul className="space-y-2">{goodToKnow.map((line, i) => <li key={i} className="font-sans text-sm text-foreground leading-relaxed">{line}</li>)}</ul></div>
-
-          <PricesPolicies locale={locale} className="mb-12" />
+          <PricesPolicies locale={locale} className="mt-12" />
 
           <div ref={closingCtaRef} className="bg-teal rounded-xl p-8 sm:p-10 text-center shadow-sm"><h3 className="font-sans font-semibold text-2xl text-white mb-3">{cta.title}</h3><p className="font-sans text-white/90 text-sm mb-6 max-w-lg mx-auto">{cta.description}</p><ButtonLink href={bookingHref} variant="orange" size="lg" onClick={() => trackConversion('booking_started', { location: 'excursion_detail' })}>{ee.requestThisExcursion} <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" /></ButtonLink></div>
 
