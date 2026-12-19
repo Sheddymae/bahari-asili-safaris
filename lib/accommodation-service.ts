@@ -22,10 +22,14 @@ import {
  * result instead of breaking the safari detail page.
  */
 
+// Note: accommodation_images is deliberately NOT embedded here. There is no
+// direct FK from safari_accommodations to accommodation_images (images hang
+// off accommodations, which has two FKs to images), so a PostgREST embed
+// errors and would silently return nothing. Images are fetched separately
+// below and attached per accommodation.
 const SAFARI_ACCOMMODATION_SELECT = `
   id, safari_slug, safari_locale, accommodation_id, role, room_type, notes, sort_order,
-  accommodations ( * ),
-  accommodation_images ( * )
+  accommodations ( * )
 `;
 
 async function tryQuery<T>(label: string, run: () => unknown): Promise<T | null> {
@@ -56,9 +60,31 @@ const getCachedSafariAccommodations = unstable_cache(
         .eq('safari_locale', locale)
         .order('sort_order', { ascending: true }),
     );
-    if (!rows) return [];
+    if (!rows || rows.length === 0) return [];
+
+    const accommodationIds = Array.from(new Set(rows.map((row) => row.accommodation_id)));
+    const imageRows = await tryQuery<AccommodationImageRow[]>('safari accommodation images', () =>
+      admin
+        .from('accommodation_images')
+        .select('*')
+        .in('accommodation_id', accommodationIds)
+        .eq('verification_status', 'verified')
+        .order('sort_order', { ascending: true }),
+    );
+    const imagesByAccommodation = new Map<string, AccommodationImageRow[]>();
+    for (const image of imageRows ?? []) {
+      const list = imagesByAccommodation.get(image.accommodation_id) ?? [];
+      list.push(image);
+      imagesByAccommodation.set(image.accommodation_id, list);
+    }
+
     return rows
-      .map(rowToSafariAccommodation)
+      .map((row) =>
+        rowToSafariAccommodation({
+          ...row,
+          accommodation_images: imagesByAccommodation.get(row.accommodation_id) ?? [],
+        }),
+      )
       .filter((item): item is SafariAccommodation => item !== null && item.accommodation.isActive);
   },
   ['safari-accommodations'],

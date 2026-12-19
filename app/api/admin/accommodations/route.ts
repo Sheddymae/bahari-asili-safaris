@@ -96,14 +96,43 @@ export async function GET(req: NextRequest) {
       .from('safari_accommodations')
       .select(
         `id, safari_slug, safari_locale, accommodation_id, role, room_type, notes, sort_order,
-         accommodations ( * ), accommodation_images ( * )`,
+         accommodations ( * )`,
       )
       .eq('safari_slug', safariSlug)
       .eq('safari_locale', locale)
       .order('sort_order', { ascending: true });
     if (error) throw new Error(error.message);
 
-    return NextResponse.json({ success: true, links: data ?? [] });
+    // Fetch images in a second query: safari_accommodations has no direct FK
+    // to accommodation_images, so a PostgREST embed would fail.
+    const links = data ?? [];
+    const accommodationIds = Array.from(new Set(links.map((row) => row.accommodation_id)));
+    let images: Record<string, unknown>[] = [];
+    if (accommodationIds.length > 0) {
+      const { data: imageRows, error: imageError } = await admin
+        .from('accommodation_images')
+        .select('*')
+        .in('accommodation_id', accommodationIds)
+        .order('category', { ascending: true })
+        .order('sort_order', { ascending: true });
+      if (imageError) throw new Error(imageError.message);
+      images = imageRows ?? [];
+    }
+    const imagesByAccommodation = new Map<string, Record<string, unknown>[]>();
+    for (const image of images) {
+      const key = String(image.accommodation_id);
+      const list = imagesByAccommodation.get(key) ?? [];
+      list.push(image);
+      imagesByAccommodation.set(key, list);
+    }
+
+    return NextResponse.json({
+      success: true,
+      links: links.map((link) => ({
+        ...link,
+        accommodation_images: imagesByAccommodation.get(link.accommodation_id) ?? [],
+      })),
+    });
   } catch (error) {
     return NextResponse.json(
       { success: false, error: error instanceof Error ? error.message : 'Failed to load accommodation' },

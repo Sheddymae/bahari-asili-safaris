@@ -141,7 +141,9 @@ export interface SafariAccommodationRow {
   notes: string | null;
   sort_order: number;
   accommodations: AccommodationRow | null;
-  accommodation_images: AccommodationImageRow[] | null;
+  /** Attached by the service after a separate lookup (no direct FK from
+   *  safari_accommodations to accommodation_images exists). */
+  accommodation_images?: AccommodationImageRow[] | null;
 }
 
 const asStringArray = (value: unknown): string[] =>
