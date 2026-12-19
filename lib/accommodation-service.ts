@@ -49,9 +49,19 @@ async function tryQuery<T>(label: string, run: () => unknown): Promise<T | null>
   }
 }
 
+function safeAdmin(): ReturnType<typeof getSupabaseAdmin> | null {
+  try {
+    return getSupabaseAdmin();
+  } catch (error) {
+    console.error('[accommodations] admin client unavailable:', error);
+    return null;
+  }
+}
+
 const getCachedSafariAccommodations = unstable_cache(
   async (safariSlug: string, locale: string): Promise<SafariAccommodation[]> => {
-    const admin = getSupabaseAdmin();
+    const admin = safeAdmin();
+    if (!admin) return [];
     const rows = await tryQuery<SafariAccommodationRow[]>('safari accommodations', () =>
       admin
         .from('safari_accommodations')
@@ -109,7 +119,8 @@ export async function getSafariAccommodations(
 
 const getCachedAccommodation = unstable_cache(
   async (slug: string): Promise<{ accommodation: Accommodation; images: AccommodationImage[] } | null> => {
-    const admin = getSupabaseAdmin();
+    const admin = safeAdmin();
+    if (!admin) return null;
     const accommodationRow = await tryQuery<AccommodationRow | null>('accommodation by slug', () =>
       admin
         .from('accommodations')
@@ -146,7 +157,8 @@ export async function getAccommodationBySlug(
 
 const getCachedActiveAccommodations = unstable_cache(
   async (): Promise<Accommodation[]> => {
-    const admin = getSupabaseAdmin();
+    const admin = safeAdmin();
+    if (!admin) return [];
     const rows = await tryQuery<AccommodationRow[]>('active accommodations', () =>
       admin.from('accommodations').select('*').eq('is_active', true).order('name', { ascending: true }),
     );

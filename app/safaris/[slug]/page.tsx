@@ -12,6 +12,7 @@ import { cleanMetaDescription, pluralize } from '@/lib/format';
 import { headers } from 'next/headers';
 import { isLocale } from '@/lib/i18n-routing';
 import { findSafariByRouteSlug, safariRouteSlug } from '@/lib/safari-slugs';
+import { getSafariAccommodations } from '@/lib/accommodation-service';
 
 export function generateStaticParams() {
   return safaris.map((s) => {
@@ -63,6 +64,7 @@ export default async function SafariDetailPage({ params }: PageProps) {
   const destinationLinks = destinations
     .filter((d) => destinationSlugs.includes(d.slug))
     .map((d) => ({ slug: d.slug, name: d.name }));
+  const accommodations = await getSafariAccommodations(safari.id, locale);
 
   return (
     <>
@@ -71,6 +73,8 @@ export default async function SafariDetailPage({ params }: PageProps) {
         safari={safari}
         slug={safari.id}
         answerCapsule={guide.answerCapsule}
+        initialAccommodations={accommodations}
+        initialLocale={locale}
         guideSlot={<ProgramGuideSections guide={guide} destinationLinks={destinationLinks} showOverview={false} locale={locale} />}
       />
     </>

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Clock, MapPin, Building2, Sun, Sunset, MoonStar, Check, ArrowLeft, PawPrint, MessageCircle, Share2, ChevronRight, ChevronDown } from 'lucide-react';
+import { Clock, MapPin, Sun, Sunset, MoonStar, Check, ArrowLeft, PawPrint, MessageCircle, Share2, ChevronRight, ChevronDown } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { trackConversion } from '@/components/Analytics';
@@ -27,8 +27,11 @@ import { TourCard } from '@/components/design-system';
 import { getPricingCopy } from '@/lib/pricing-i18n';
 import { SafariPricingSection } from '@/components/pricing/SafariPricingSection';
 import { PricesPolicies } from '@/components/pricing/PricesPolicies';
+import SafariAccommodationSection from '@/components/SafariAccommodationSection';
+import type { SafariAccommodation } from '@/lib/accommodation-types';
 
 const WHATSAPP_NUMBER = '254101923355';
+const NO_ACCOMMODATIONS: SafariAccommodation[] = [];
 const BOOKING_BUTTON_CLASS = 'inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 
 function QuoteSidebar({ safari, tt, detail, locale, bookingHref }: { safari: Safari; tt: any; detail: SafariDetailTranslation; locale: string; bookingHref: string }) {
@@ -56,7 +59,7 @@ function QuoteSidebar({ safari, tt, detail, locale, bookingHref }: { safari: Saf
   );
 }
 
-export default function SafariDetailEnhanced({ safari: initialSafari, slug, guideSlot, answerCapsule }: { safari: Safari | null; slug?: string; guideSlot?: ReactNode; answerCapsule?: string }) {
+export default function SafariDetailEnhanced({ safari: initialSafari, slug, guideSlot, answerCapsule, initialAccommodations = NO_ACCOMMODATIONS, initialLocale = 'en' }: { safari: Safari | null; slug?: string; guideSlot?: ReactNode; answerCapsule?: string; initialAccommodations?: SafariAccommodation[]; initialLocale?: string }) {
   const { t, locale } = useLanguage();
   const [safari, setSafari] = useState<Safari | null>(initialSafari);
   const [localeLoading, setLocaleLoading] = useState(false);
@@ -315,10 +318,12 @@ export default function SafariDetailEnhanced({ safari: initialSafari, slug, guid
 
 
 
-              <div className="mt-10 bg-white rounded-xl border border-border shadow-sm p-6">
-                <div className="flex items-center gap-1.5 mb-3"><Building2 className="w-4 h-4 text-teal" /><h2 className="font-sans font-semibold text-lg text-foreground">{tt.accommodationTitle}</h2></div>
-                <div className="flex flex-wrap gap-1.5">{safari.lodges.map((lodge, i) => <span key={i} className="bg-warm text-foreground font-sans text-sm px-3 py-1.5 rounded-lg border border-border">{lodge}</span>)}</div>
-              </div>
+              <SafariAccommodationSection
+                safariSlug={slug ?? safari.id}
+                lodges={safari.lodges}
+                initialAccommodations={initialAccommodations}
+                initialLocale={initialLocale}
+              />
 
               {wildlifeHighlights.length > 0 && (
                 <div className="mt-6 bg-white rounded-xl border border-border shadow-sm p-6">
