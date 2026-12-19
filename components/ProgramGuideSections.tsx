@@ -39,17 +39,23 @@ function Capsule({ children }: { children: React.ReactNode }) {
   return <p className="mb-4 border-l-4 border-border pl-3 font-sans text-base leading-relaxed text-foreground">{children}</p>;
 }
 
+export type ProgramGuidePart = 'overview' | 'cost' | 'best-time' | 'who' | 'prepare' | 'faq' | 'links';
+
 export default function ProgramGuideSections({
   guide,
   destinationLinks,
   showOverview = true,
   locale = 'en',
+  parts,
 }: {
   guide: ProgramGuide;
   destinationLinks: { slug: string; name: string }[];
   showOverview?: boolean;
   locale?: Locale;
+  /** Render only these parts (used by the tabbed detail pages). Omit for the full guide. */
+  parts?: ProgramGuidePart[];
 }) {
+  const show = (part: ProgramGuidePart) => (parts ? parts.includes(part) : part !== 'overview' || showOverview);
   const { cost, bestTime, children: kids, mobility, packing, health } = guide;
   const it = locale === 'it';
   const guideLinks = it
@@ -63,7 +69,7 @@ export default function ProgramGuideSections({
 
   return (
     <div className="program-guide">
-      {showOverview && <section id="overview" aria-labelledby="overview-heading" className="mb-6 rounded-2xl border border-border bg-white p-5 shadow-card sm:p-6">
+      {show('overview') && <section id="overview" aria-labelledby="overview-heading" className="mb-6 rounded-2xl border border-border bg-white p-5 shadow-card sm:p-6">
         <h2 id="overview-heading" className="mb-3 font-sans text-xl font-semibold text-foreground">
           {it ? `${guide.name} in breve` : `${guide.name} at a glance`}
         </h2>
@@ -83,7 +89,7 @@ export default function ProgramGuideSections({
         </div>
 </section>}
 
-      <Section id="cost" heading={it ? `Quanto costa ${guide.name}?` : `How much does the ${guide.name} cost?`}>
+      {show('cost') && <Section id="cost" heading={it ? `Quanto costa ${guide.name}?` : `How much does the ${guide.name} cost?`}>
         <Capsule>{cost.capsule}</Capsule>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
@@ -104,9 +110,9 @@ export default function ProgramGuideSections({
           {cost.drivers.map((item) => <li key={item} className="font-sans text-sm leading-relaxed text-foreground">{item}</li>)}
         </ul>
         <p className="mt-4 font-sans text-sm leading-relaxed text-muted-foreground">{cost.highSeasonNote}</p>
-</Section>
+</Section>}
 
-      <Section id="best-time" heading={it ? `Qual è il periodo migliore per ${guide.name}?` : `When is the best time to do the ${guide.name}?`}>
+      {show('best-time') && <Section id="best-time" heading={it ? `Qual è il periodo migliore per ${guide.name}?` : `When is the best time to do the ${guide.name}?`}>
         <Capsule>{bestTime.capsule}</Capsule>
         <div className="mb-4 grid grid-cols-12 gap-1" role="img" aria-label="Twelve-month seasonal rating bar">
           {bestTime.months.map((month) => (
@@ -137,9 +143,9 @@ export default function ProgramGuideSections({
           </table>
         </div>
         <p className="mt-3 font-sans text-xs text-muted-foreground">{bestTime.sourceNote}</p>
-      </Section>
+      </Section>}
 
-      <div id="who-its-for" className="grid gap-6 md:grid-cols-2 scroll-mt-36 lg:scroll-mt-44">
+      {show('who') && <div id="who-its-for" className="grid gap-6 md:grid-cols-2 scroll-mt-36 lg:scroll-mt-44">
       <Section id="with-children" heading={it ? `${guide.name} è adatto ai bambini?` : `Is the ${guide.name} suitable for children?`}>
         <Capsule>{kids.capsule}</Capsule>
         <ul className="list-disc space-y-2 pl-5">
@@ -153,9 +159,9 @@ export default function ProgramGuideSections({
           {mobility.points.map((point) => <li key={point} className="font-sans text-sm leading-relaxed text-foreground">{point}</li>)}
         </ul>
       </Section>
-      </div>
+      </div>}
 
-      <details id="prepare" className="mb-6 rounded-2xl border border-border bg-white p-5 shadow-card scroll-mt-36 lg:scroll-mt-44">
+      {show('prepare') && <details id="prepare" className="mb-6 rounded-2xl border border-border bg-white p-5 shadow-card scroll-mt-36 lg:scroll-mt-44">
         <summary className="cursor-pointer font-sans text-xl font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{it ? 'Prepararsi: bagagli, salute e assicurazione di viaggio' : 'Prepare: packing, health and travel insurance'}</summary>
         <div className="mt-4">
       <Section id="packing" heading={it ? `Cosa mettere in valigia per ${guide.name}?` : `What should I pack for the ${guide.name}?`}>
@@ -194,9 +200,9 @@ export default function ProgramGuideSections({
         </p>
       </Section>
         </div>
-      </details>
+      </details>}
 
-      <Section id="faq" heading={it ? `${guide.name} — domande frequenti` : `${guide.name} — frequently asked questions`}>
+      {show('faq') && <Section id="faq" heading={it ? `${guide.name} — domande frequenti` : `${guide.name} — frequently asked questions`}>
         <div className="divide-y divide-border">
           {guide.faqs.map((faq, index) => (
             <details key={faq.q} className="group py-3 first:pt-0 last:pb-0">
@@ -208,9 +214,9 @@ export default function ProgramGuideSections({
             </details>
           ))}
         </div>
-      </Section>
+      </Section>}
 
-      <section aria-labelledby="guide-links-heading" className="mb-6 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      {show('links') && <section aria-labelledby="guide-links-heading" className="mb-6 rounded-2xl border border-border bg-surface p-5 sm:p-6">
         <h2 id="guide-links-heading" className="mb-3 font-sans text-lg font-semibold text-foreground">{programGuideTranslations[locale].organizeRest}</h2>
         <ul className="grid gap-2 sm:grid-cols-2">
           {guideLinks.map((link) => (
@@ -226,7 +232,7 @@ export default function ProgramGuideSections({
             </li>
           ))}
         </ul>
-      </section>
+      </section>}
     </div>
   );
 }

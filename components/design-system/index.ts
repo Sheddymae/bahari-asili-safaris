@@ -9,3 +9,4 @@ export { SectionHeader, type SectionHeaderProps } from './SectionHeader';
 export { StepList, type Step, type StepListProps } from './StepList';
 export { TourCard, type TourCardMetaIcon, type TourCardMetaItem, type TourCardProps } from './TourCard';
 export { excursionCardMeta, safariCardMeta } from './tour-card-meta';
+export { DetailTabs, type DetailTab } from './DetailTabs';

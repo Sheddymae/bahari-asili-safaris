@@ -14,7 +14,7 @@ import { getExcursionPriceById, excursionStartingPrice, formatUsd } from '@/lib/
 import { getPricingCopy } from '@/lib/pricing-i18n';
 import { ExcursionPricingPanel } from '@/components/pricing/ExcursionPricingPanel';
 import { PricesPolicies } from '@/components/pricing/PricesPolicies';
-import { TourCard, ButtonLink } from '@/components/design-system';
+import { TourCard, ButtonLink, DetailTabs, type DetailTab } from '@/components/design-system';
 import { trackConversion } from '@/components/Analytics';
 
 const ctaCopy: Record<Exclude<SupportedLocale, 'en'>, { title: string; description: string }> = {
@@ -57,9 +57,7 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
   useEffect(() => {
     const targets: Element[] = [];
     if (heroCtasRef.current) targets.push(heroCtasRef.current);
-    const pricingSection = document.getElementById('pricing');
-    if (pricingSection) targets.push(pricingSection);
-    if (closingCtaRef.current) targets.push(closingCtaRef.current);
+        if (closingCtaRef.current) targets.push(closingCtaRef.current);
     if (targets.length === 0) return;
 
     const onScreen = new Map<Element, boolean>();
@@ -94,10 +92,108 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
     };
   }, [showStickyCta]);
 
+  const tabLabels: Record<string, { overview: string; pricing: string; included: string; know: string }> = {
+    en: { overview: 'Overview', pricing: 'Pricing', included: 'Included', know: 'Good to know' },
+    it: { overview: 'Panoramica', pricing: 'Prezzi', included: 'Incluso', know: 'Da sapere' },
+    fr: { overview: 'Aperçu', pricing: 'Tarifs', included: 'Inclus', know: 'Bon à savoir' },
+    es: { overview: 'Resumen', pricing: 'Precios', included: 'Incluido', know: 'Conviene saber' },
+    de: { overview: 'Überblick', pricing: 'Preise', included: 'Inklusive', know: 'Gut zu wissen' },
+    ar: { overview: 'نظرة عامة', pricing: 'الأسعار', included: 'ما يشمله', know: 'معلومات مفيدة' },
+    zh: { overview: '概览', pricing: '价格', included: '包含内容', know: '须知' },
+    sw: { overview: 'Muhtasari', pricing: 'Bei', included: 'Vilivyojumuishwa', know: 'Mambo ya kujua' },
+  };
+  const tl = tabLabels[locale] || tabLabels.en;
+
+  const tabs: DetailTab[] = [
+    {
+      id: 'overview',
+      label: tl.overview,
+      content: (
+        <div className="max-w-[68ch] space-y-8">
+          {content.startingLocation && <p className="flex items-center gap-2 font-sans text-sm text-muted-foreground"><MapPin className="h-4 w-4" aria-hidden="true" />{content.startingLocation}</p>}
+          <div className="flex flex-wrap gap-2">{content.highlights.map((h, i) => <span key={i} className="rounded-full border border-border bg-warm px-3 py-1.5 font-sans text-sm text-foreground">{h}</span>)}</div>
+          <section aria-labelledby="what-to-expect-heading">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
+              <h2 id="what-to-expect-heading" className="font-sans text-xl font-semibold tracking-tight text-foreground">{ee.whatToExpect}</h2>
+            </div>
+            <ul className="mt-4 space-y-3">
+              {whatToExpect.map((line, i) => (
+                <li key={i} className="flex gap-3 font-sans text-[0.9375rem] leading-7 text-foreground sm:text-base"><span className="mt-[0.6875rem] h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />{line}</li>
+              ))}
+            </ul>
+          </section>
+          {rich?.story && (
+            <section aria-labelledby="story-heading" className="border-t border-border pt-8">
+              <div className="flex items-center gap-2">
+                <BookOpen className="h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
+                <h2 id="story-heading" className="font-sans text-xl font-semibold tracking-tight text-foreground">The story behind the experience</h2>
+              </div>
+              <p className="mt-4 font-sans text-[0.9375rem] leading-8 text-foreground sm:text-base">{rich.story}</p>
+            </section>
+          )}
+        </div>
+      ),
+    },
+    {
+      id: 'pricing',
+      label: tl.pricing,
+      content: (
+        <div className="space-y-6">
+          {priceRecord && (
+            <ExcursionPricingPanel record={priceRecord} locale={locale} duration={content.duration} bookingHref={bookingHref} ctaLabel={ee.bookNow} onBookingClick={() => trackConversion('booking_started', { location: 'excursion_detail_pricing' })} />
+          )}
+          <PricesPolicies locale={locale} />
+        </div>
+      ),
+    },
+    {
+      id: 'included',
+      label: tl.included,
+      content: (
+        <div className="grid gap-5 md:grid-cols-2">
+          <div className="rounded-2xl border border-border bg-white p-6">
+            <h2 className="font-sans text-lg font-semibold tracking-tight text-foreground">{ee.includedTitle}</h2>
+            <ul className="mt-4 space-y-3">
+              {content.included.map((item, i) => (
+                <li key={i} className="flex items-start gap-2.5 font-sans text-sm leading-6 text-foreground"><Check className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-border bg-warm/50 p-6">
+            <h2 className="font-sans text-lg font-semibold tracking-tight text-foreground">{ee.notIncludedTitle}</h2>
+            <ul className="mt-4 space-y-3">
+              {content.notIncluded.map((item, i) => (
+                <li key={i} className="flex items-start gap-2.5 font-sans text-sm leading-6 text-muted-foreground"><X className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: 'good-to-know',
+      label: tl.know,
+      content: (
+        <section aria-labelledby="good-to-know-heading" className="max-w-[68ch]">
+          <div className="flex items-center gap-2">
+            <Info className="h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
+            <h2 id="good-to-know-heading" className="font-sans text-xl font-semibold tracking-tight text-foreground">{ee.goodToKnow}</h2>
+          </div>
+          <ul className="mt-4 space-y-2.5">
+            {goodToKnow.map((line, i) => (
+              <li key={i} className="flex gap-3 font-sans text-sm leading-6 text-muted-foreground sm:text-[0.9375rem] sm:leading-7"><span className="mt-[0.625rem] h-1 w-1 shrink-0 rounded-full bg-muted-foreground" aria-hidden="true" />{line}</li>
+            ))}
+          </ul>
+        </section>
+      ),
+    },
+  ];
+
   return (
     <>
       <Navbar />
-      <main id="main-content" className="overflow-x-hidden">
+      <main id="main-content" className="overflow-x-clip">
         {/* Hero */}
         <header className="relative isolate overflow-hidden bg-foreground">
           <Image
@@ -113,7 +209,7 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-foreground/95 via-foreground/50 to-foreground/25"
           />
-          <div className="container-premium relative flex min-h-[26rem] flex-col justify-end pb-10 pt-28 sm:min-h-[30rem] sm:pb-12 lg:min-h-[34rem] lg:pb-16">
+          <div className="container-premium relative flex min-h-[22rem] flex-col justify-end pb-8 pt-24 sm:min-h-[26rem] sm:pb-10 lg:min-h-[28rem]">
             <Link
               href="/excursions"
               prefetch
@@ -159,107 +255,9 @@ export default function ExcursionDetailClient({ excursion }: { excursion: Excurs
         </header>
 
         <div className="container-premium pb-16 pt-10 sm:pt-12 lg:pb-20 lg:pt-14">
-          {content.startingLocation && <div className="flex items-center gap-2 mb-8 text-muted-foreground font-sans text-sm"><MapPin className="w-4 h-4 text-muted-foreground" />{content.startingLocation}</div>}
-          <div className="flex flex-wrap gap-2 mb-10">{content.highlights.map((h, i) => <span key={i} className="bg-warm text-foreground font-sans text-sm px-3 py-1.5 rounded-full border border-border">{h}</span>)}</div>
+          <DetailTabs tabs={tabs} label={content.name} />
 
-          {priceRecord && (
-            <ExcursionPricingPanel
-              record={priceRecord}
-              locale={locale}
-              duration={content.duration}
-              bookingHref={bookingHref}
-              ctaLabel={ee.bookNow}
-              onBookingClick={() => trackConversion('booking_started', { location: 'excursion_detail_pricing' })}
-            />
-          )}
-
-          {/*
-            Body: one reading column plus a booking-facts sidebar. Sections are
-            separated by hairline rules instead of five identical white cards, so
-            the page reads as an article rather than a stack of panels.
-          */}
-          <div className="mt-12 grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-0">
-            <div className="lg:col-span-7">
-              <section aria-labelledby="what-to-expect-heading">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
-                  <h2 id="what-to-expect-heading" className="font-sans text-xl font-semibold tracking-tight text-foreground lg:text-2xl">
-                    {ee.whatToExpect}
-                  </h2>
-                </div>
-                <hr className="mt-4 border-border" />
-                <ul className="mt-5 max-w-[68ch] space-y-3">
-                  {whatToExpect.map((line, i) => (
-                    <li key={i} className="flex gap-3 font-sans text-[0.9375rem] leading-7 text-foreground sm:text-base sm:leading-8">
-                      <span className="mt-[0.6875rem] h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
-                      {line}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              {rich?.story && (
-                <section aria-labelledby="story-heading" className="mt-10 border-t border-border pt-10">
-                  <div className="flex items-center gap-2">
-                    <BookOpen className="h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
-                    <h2 id="story-heading" className="font-sans text-xl font-semibold tracking-tight text-foreground lg:text-2xl">
-                      The story behind the experience
-                    </h2>
-                  </div>
-                  <p className="mt-5 max-w-[68ch] font-sans text-[0.9375rem] leading-8 text-foreground sm:text-base">
-                    {rich.story}
-                  </p>
-                </section>
-              )}
-
-              <section aria-labelledby="good-to-know-heading" className="mt-10 border-t border-border pt-10">
-                <div className="flex items-center gap-2">
-                  <Info className="h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
-                  <h2 id="good-to-know-heading" className="font-sans text-xl font-semibold tracking-tight text-foreground lg:text-2xl">
-                    {ee.goodToKnow}
-                  </h2>
-                </div>
-                <ul className="mt-5 max-w-[68ch] space-y-2.5">
-                  {goodToKnow.map((line, i) => (
-                    <li key={i} className="flex gap-3 font-sans text-sm leading-6 text-muted-foreground sm:text-[0.9375rem] sm:leading-7">
-                      <span className="mt-[0.625rem] h-1 w-1 shrink-0 rounded-full bg-muted-foreground" aria-hidden="true" />
-                      {line}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </div>
-
-            <aside className="lg:col-span-5">
-              <div className="rounded-2xl border border-border bg-white p-6 sm:p-7">
-                <h2 className="font-sans text-lg font-semibold tracking-tight text-foreground">{ee.includedTitle}</h2>
-                <ul className="mt-4 space-y-3">
-                  {content.included.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2.5 font-sans text-sm leading-6 text-foreground">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-5 rounded-2xl border border-border bg-warm/50 p-6 sm:p-7">
-                <h2 className="font-sans text-lg font-semibold tracking-tight text-foreground">{ee.notIncludedTitle}</h2>
-                <ul className="mt-4 space-y-3">
-                  {content.notIncluded.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2.5 font-sans text-sm leading-6 text-muted-foreground">
-                      <X className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </aside>
-          </div>
-
-          <PricesPolicies locale={locale} className="mt-12" />
-
-          <div ref={closingCtaRef} className="bg-teal rounded-xl p-8 sm:p-10 text-center shadow-sm"><h3 className="font-sans font-semibold text-2xl text-white mb-3">{cta.title}</h3><p className="font-sans text-white/90 text-sm mb-6 max-w-lg mx-auto">{cta.description}</p><ButtonLink href={bookingHref} variant="orange" size="lg" onClick={() => trackConversion('booking_started', { location: 'excursion_detail' })}>{ee.requestThisExcursion} <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" /></ButtonLink></div>
+          <div ref={closingCtaRef} className="mt-12 bg-teal rounded-xl p-8 sm:p-10 text-center shadow-sm"><h3 className="font-sans font-semibold text-2xl text-white mb-3">{cta.title}</h3><p className="font-sans text-white/90 text-sm mb-6 max-w-lg mx-auto">{cta.description}</p><ButtonLink href={bookingHref} variant="orange" size="lg" onClick={() => trackConversion('booking_started', { location: 'excursion_detail' })}>{ee.requestThisExcursion} <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" /></ButtonLink></div>
 
           {related.length > 0 && <div className="mt-16"><h3 className="font-sans font-semibold text-xl text-foreground mb-6">{ee.moreLikeThis}</h3><div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{related.map((r) => { const rc = getLocalizedExcursion(r, locale as SupportedLocale); return <TourCard key={r.id} href={`/excursions/${r.id}`} image={r.image} imageAlt={rc.name} title={rc.name} duration={rc.duration} priceAmount={excursionStartingPrice(getExcursionPriceById(r.id))} locale={locale} />; })}</div></div>}
         </div>

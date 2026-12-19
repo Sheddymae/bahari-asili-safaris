@@ -75,7 +75,11 @@ export default async function SafariDetailPage({ params }: PageProps) {
         answerCapsule={guide.answerCapsule}
         initialAccommodations={accommodations}
         initialLocale={locale}
-        guideSlot={<ProgramGuideSections guide={guide} destinationLinks={destinationLinks} showOverview={false} locale={locale} />}
+        guideSlots={{
+          cost: <ProgramGuideSections guide={guide} destinationLinks={destinationLinks} locale={locale} parts={['cost']} />,
+          plan: <ProgramGuideSections guide={guide} destinationLinks={destinationLinks} locale={locale} parts={['best-time', 'who', 'prepare', 'links']} />,
+          faq: <ProgramGuideSections guide={guide} destinationLinks={destinationLinks} locale={locale} parts={['faq']} />,
+        }}
       />
     </>
   );
