@@ -4,7 +4,7 @@ import { ADMIN_COOKIE_NAME, verifyAdminSession } from '@/lib/admin-auth';
 
 const BUCKET = 'bahari-media';
 const MAX_BYTES = 10 * 1024 * 1024;
-const CATEGORIES = ['safaris', 'excursions', 'safari_blu', 'blog', 'gallery', 'general'] as const;
+const CATEGORIES = ['safaris', 'excursions', 'safari_blu', 'blog', 'gallery', 'general', 'lodges'] as const;
 type Category = typeof CATEGORIES[number];
 
 function safeFilename(value: string) {

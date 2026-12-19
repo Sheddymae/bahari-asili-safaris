@@ -6,7 +6,7 @@ import { Check, Copy, Image as ImageIcon, Search, Trash2, Upload, X } from 'luci
 import AdminShell from '@/components/admin/AdminShell';
 import { useAdminData } from '@/components/admin/useAdminData';
 
-type Category = 'safaris' | 'excursions' | 'safari_blu' | 'blog' | 'gallery' | 'general';
+type Category = 'safaris' | 'excursions' | 'safari_blu' | 'blog' | 'gallery' | 'general' | 'lodges';
 type Media = { id: string; filename: string; storage_path: string; public_url: string; mime_type: string; size_bytes: number; category: Category; alt_text?: string | null; uploaded_by?: string | null; created_at: string };
 
 const categories: { value: Category; label: string }[] = [
@@ -16,6 +16,7 @@ const categories: { value: Category; label: string }[] = [
   { value: 'blog', label: 'Blog' },
   { value: 'gallery', label: 'Gallery' },
   { value: 'general', label: 'General' },
+  { value: 'lodges', label: 'Lodges' },
 ];
 
 function formatSize(bytes: number) {
