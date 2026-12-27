@@ -153,7 +153,8 @@ export default function LanguageSwitcher({ tone = 'dark' }: { tone?: 'light' | '
   return (
     <div
       ref={wrapperRef}
-      className="relative"
+      data-no-auto-translate="true"
+      className="relative z-[70] shrink-0"
       onKeyDown={handleKeyDown}
       onBlur={handleBlur}
       onMouseEnter={() => openMenu(false)}
@@ -167,14 +168,15 @@ export default function LanguageSwitcher({ tone = 'dark' }: { tone?: 'light' | '
         aria-controls={open ? 'navbar-language-options' : undefined}
         aria-label={`${t.nav.switchLanguage}: ${current.native}`}
         onClick={() => (open ? closeMenu() : openMenu(true))}
-        className={`inline-flex h-10 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2.5 transition-colors motion-reduce:transition-none ${FOCUS_RING} ${triggerTone}`}
+        className={`inline-flex h-11 min-w-[76px] items-center justify-center gap-2 rounded-full border border-current/15 px-3 text-sm font-semibold transition-colors motion-reduce:transition-none ${FOCUS_RING} ${triggerTone}`}
       >
         <span
           className={`fi fi-${current.flag} fis h-[22px] w-[22px] overflow-hidden rounded-full`}
           aria-hidden="true"
         />
+        <span className="text-[11px] font-semibold uppercase tracking-[0.12em]">{current.code}</span>
         <ChevronDown
-          className={`h-3.5 w-3.5 transition-transform motion-reduce:transition-none ${
+          className={`h-4 w-4 transition-transform motion-reduce:transition-none ${
             open ? 'rotate-180' : ''
           }`}
           aria-hidden="true"
@@ -186,7 +188,7 @@ export default function LanguageSwitcher({ tone = 'dark' }: { tone?: 'light' | '
           id="navbar-language-options"
           role="listbox"
           aria-label={t.nav.switchLanguage}
-          className="absolute right-0 top-full z-[60] mt-2 w-56 max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-line bg-card p-1.5 shadow-xl"
+          className="absolute end-0 top-full z-[80] mt-2 max-h-[min(65dvh,26rem)] w-56 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-card p-2 shadow-[0_16px_40px_rgba(0,0,0,0.18)]"
         >
           {LANGUAGES.map((language, index) => {
             const selected = language.code === locale;
@@ -201,14 +203,14 @@ export default function LanguageSwitcher({ tone = 'dark' }: { tone?: 'light' | '
                 aria-selected={selected}
                 tabIndex={index === activeIndex ? 0 : -1}
                 onClick={() => selectLanguage(language.code)}
-                className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-start font-sans text-sm transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                className={`flex min-h-12 w-full items-center gap-3 rounded-xl px-3 py-2 text-start font-sans text-sm transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   selected
                     ? 'bg-surface font-semibold text-foreground'
                     : 'text-foreground hover:bg-surface focus-visible:bg-surface'
                 }`}
               >
                 <span
-                  className={`fi fi-${language.flag} fis h-5 w-5 overflow-hidden rounded-full`}
+                  className={`fi fi-${language.flag} fis h-5 w-5 shrink-0 overflow-hidden rounded-full`}
                   aria-hidden="true"
                 />
                 <span className="flex-1">{language.native}</span>
