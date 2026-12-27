@@ -66,6 +66,8 @@ export default function Navbar() {
 
   useEffect(() => {
     setMenuOpen(false);
+    setSafarisOpen(false);
+    setExcursionsOpen(false);
     setExperiencesOpen(false);
     setAccountOpen(false);
   }, [pathname]);
@@ -118,6 +120,8 @@ export default function Navbar() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       setMenuOpen(false);
+      setSafarisOpen(false);
+      setExcursionsOpen(false);
       setExperiencesOpen(false);
       setAccountOpen(false);
     };
