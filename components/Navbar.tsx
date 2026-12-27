@@ -572,7 +572,7 @@ export default function Navbar() {
                     {t.nav.contact}
                   </Link>
                   <a
-                    href={`https://wa.me/${t.footer.phone.replace(/[^\\d]/g, '')}`}
+                    href={`https://wa.me/${t.footer.phone.replace(/\D/g, '')}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={closeMobile}
