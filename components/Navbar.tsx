@@ -306,7 +306,7 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
-            <LanguageSwitcher tone={tone} />
+            {!menuOpen && <LanguageSwitcher tone={tone} />}
 
             <div
               ref={accountRef}
@@ -442,11 +442,21 @@ export default function Navbar() {
             className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain bg-[#FAF9F6] px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-5 text-[#171717] shadow-[0_18px_40px_rgba(0,0,0,0.12)] lg:hidden"
           >
             <div className="mx-auto flex min-h-full w-full max-w-xl flex-col">
-              <div className="mb-4 flex items-center justify-between">
+              <div className="mb-4 flex items-center justify-between gap-3">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#77736D]">
                   Explore Kenya
                 </p>
-                <span className="text-xs font-medium text-[#8B8780]">Watamu · Kenya</span>
+                <div className="flex items-center gap-2">
+                  <LanguageSwitcher tone="dark" />
+                  <button
+                    type="button"
+                    onClick={closeMobile}
+                    aria-label={t.nav.closeMenu}
+                    className="grid h-11 w-11 place-items-center rounded-full text-[#171717] transition-colors hover:bg-[#EEEAE3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <X className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
 
               <nav aria-label="Mobile primary navigation" className="flex-1">
