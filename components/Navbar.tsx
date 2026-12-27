@@ -438,13 +438,13 @@ export default function Navbar() {
             ref={mobileMenuRef}
             role="dialog"
             aria-modal="true"
-            aria-label={t.nav.openMenu}
+            aria-label="Main navigation"
             className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain bg-[#FAF9F6] px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-5 text-[#171717] shadow-[0_18px_40px_rgba(0,0,0,0.12)] lg:hidden"
           >
             <div className="mx-auto flex min-h-full w-full max-w-xl flex-col">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#77736D]">
-                  Explore Kenya
+                  {t.nav.destinations}
                 </p>
                 <div className="flex items-center gap-2">
                   <LanguageSwitcher tone="dark" />
@@ -565,7 +565,7 @@ export default function Navbar() {
 
               <div className="mt-7 border-t border-[#E7E3DC] pt-5">
                 <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#77736D]">
-                  Plan your journey
+                  {t.nav.planMySafari}
                 </p>
                 <Link
                   href={PLAN_HREF}
@@ -594,7 +594,6 @@ export default function Navbar() {
 
                 <div className="mt-4 flex items-center justify-between border-t border-[#E7E3DC] pt-4 text-xs text-[#77736D]">
                   <span>Bahari Asili Safaris</span>
-                  <span>Born in Watamu. Built around Kenya.</span>
                 </div>
               </div>
             </div>
