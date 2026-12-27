@@ -35,6 +35,8 @@ export default function Navbar() {
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [safarisOpen, setSafarisOpen] = useState(false);
+  const [excursionsOpen, setExcursionsOpen] = useState(false);
   const [experiencesOpen, setExperiencesOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [authModal, setAuthModal] = useState<{ open: boolean; mode: AuthMode }>({
@@ -44,6 +46,8 @@ export default function Navbar() {
 
   const experiencesRef = useRef<HTMLLIElement>(null);
   const accountRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let ticking = false;
@@ -67,9 +71,46 @@ export default function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const menu = mobileMenuRef.current;
+    const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const focusFirst = () => menu?.querySelector<HTMLElement>(focusableSelector)?.focus();
+    const frame = window.requestAnimationFrame(focusFirst);
+
+    const trapFocus = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab' || !menu) return;
+      const items = Array.from(menu.querySelectorAll<HTMLElement>(focusableSelector)).filter(
+        (item) => item.offsetParent !== null
+      );
+      if (!items.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !menu.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !menu.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', trapFocus);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      document.removeEventListener('keydown', trapFocus);
+      menuTriggerRef.current?.focus();
     };
   }, [menuOpen]);
 
@@ -144,7 +185,11 @@ export default function Navbar() {
     setAuthModal({ open: true, mode });
   };
 
-  const closeMobile = useCallback(() => setMenuOpen(false), []);
+  const closeMobile = useCallback(() => {
+    setMenuOpen(false);
+    setSafarisOpen(false);
+    setExcursionsOpen(false);
+  }, []);
 
   return (
     <>
@@ -374,10 +419,11 @@ export default function Navbar() {
             </Link>
 
             <button
+              ref={menuTriggerRef}
               type="button"
               aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={menuOpen}
-              aria-controls={menuOpen ? 'mobile-menu' : undefined}
+              aria-controls="mobile-menu"
               onClick={() => setMenuOpen((open) => !open)}
               className={`grid h-10 w-10 place-items-center rounded-lg transition-colors motion-reduce:transition-none lg:hidden ${iconTone} ${focusRing}`}
             >
@@ -389,121 +435,159 @@ export default function Navbar() {
         {menuOpen && (
           <div
             id="mobile-menu"
-            className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-white px-4 pb-8 pt-2 lg:hidden"
+            ref={mobileMenuRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t.nav.openMenu}
+            className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain bg-[#FAF9F6] px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-5 text-[#171717] shadow-[0_18px_40px_rgba(0,0,0,0.12)] lg:hidden"
           >
-            <ul className="divide-y divide-line">
-              {primary.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    prefetch
-                    onClick={closeMobile}
-                    className={`block py-4 font-sans text-lg font-medium text-foreground ${FOCUS_RING}`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-              <li className="py-2">
-                <Link
-                  href="/services"
-                  prefetch
-                  onClick={closeMobile}
-                  className={`block py-2 font-sans text-lg font-medium text-foreground ${FOCUS_RING}`}
-                >
-                  {t.nav.services}
-                </Link>
-                <ul className="pb-2 pl-4">
-                  {experiences.map((item) => (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        prefetch
-                        onClick={closeMobile}
-                        className={`block py-2 font-sans text-base text-muted-foreground ${FOCUS_RING}`}
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-              {secondary.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    prefetch
-                    onClick={closeMobile}
-                    className={`block py-4 font-sans text-lg font-medium text-foreground ${FOCUS_RING}`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="mx-auto flex min-h-full w-full max-w-xl flex-col">
+              <div className="mb-4 flex items-center justify-between">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#77736D]">
+                  Explore Kenya
+                </p>
+                <span className="text-xs font-medium text-[#8B8780]">Watamu · Kenya</span>
+              </div>
 
-            <div className="mt-6">
-              <a
-                href={phoneHref}
-                className={`inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-line font-sans text-sm font-semibold text-foreground ${FOCUS_RING}`}
-              >
-                <Phone className="h-4 w-4" aria-hidden="true" />
-                {t.nav.callUs} · {t.footer.phone}
-              </a>
-            </div>
-
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              {!loading &&
-                (user ? (
-                  <>
+              <nav aria-label="Mobile primary navigation" className="flex-1">
+                <ul className="divide-y divide-[#E7E3DC] border-y border-[#E7E3DC]">
+                  <li>
                     <Link
-                      href="/dashboard"
+                      href="/"
                       prefetch
                       onClick={closeMobile}
-                      className={`col-span-2 inline-flex h-12 items-center justify-center rounded-xl border border-line font-sans text-sm font-semibold text-foreground ${FOCUS_RING}`}
+                      aria-current={normalizedPath === '/' ? 'page' : undefined}
+                      className="flex min-h-[62px] items-center gap-4 py-3 text-[21px] font-semibold tracking-[-0.035em] text-[#171717] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
-                      {t.authSession.myDashboard}
+                      <span className="w-6 text-[10px] font-medium tabular-nums text-[#99948C]">01</span>
+                      <span className="flex-1">{t.nav.home}</span>
+                      <span aria-hidden="true" className="text-lg font-normal text-[#99948C]">↗</span>
                     </Link>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        closeMobile();
-                        void signOut();
-                      }}
-                      className={`col-span-2 inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-destructive/30 font-sans text-sm font-semibold text-destructive ${FOCUS_RING}`}
-                    >
-                      <LogOut className="h-4 w-4" aria-hidden="true" />
-                      {t.nav.signOut}
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => openAuth('signin')}
-                      className={`inline-flex h-12 items-center justify-center rounded-xl border border-line font-sans text-sm font-semibold text-foreground ${FOCUS_RING}`}
-                    >
-                      {t.nav.signIn}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => openAuth('signup')}
-                      className={`inline-flex h-12 items-center justify-center rounded-xl border border-line font-sans text-sm font-semibold text-foreground ${FOCUS_RING}`}
-                    >
-                      {t.nav.register}
-                    </button>
-                  </>
-                ))}
-            </div>
+                  </li>
 
-            <Link
-              href={PLAN_HREF}
-              prefetch
-              onClick={closeMobile}
-              className={`mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-primary font-sans text-sm font-semibold text-primary-foreground transition-colors motion-reduce:transition-none hover:bg-primary-hover ${FOCUS_RING}`}
-            >
-              {t.nav.planMySafari}
-            </Link>
+                  <li className="py-1">
+                    <button
+                      type="button"
+                      aria-expanded={safarisOpen}
+                      aria-controls="mobile-safaris-submenu"
+                      onClick={() => {
+                        setSafarisOpen((open) => !open);
+                        setExcursionsOpen(false);
+                      }}
+                      className="flex min-h-[62px] w-full items-center gap-4 py-3 text-left text-[21px] font-semibold tracking-[-0.035em] text-[#171717] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                      <span className="w-6 text-[10px] font-medium tabular-nums text-[#99948C]">02</span>
+                      <span className="flex-1">{t.nav.tours}</span>
+                      <ChevronDown className={`h-5 w-5 text-[#77736D] transition-transform motion-reduce:transition-none ${safarisOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                    </button>
+                    {safarisOpen && (
+                      <ul id="mobile-safaris-submenu" className="mb-3 ml-10 space-y-1 border-l border-[#D8D2C8] pl-4">
+                        <li>
+                          <Link href="/tours" prefetch onClick={closeMobile} className="flex min-h-11 items-center text-sm font-medium text-[#5F5B55] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            {t.tours.all}
+                          </Link>
+                        </li>
+                      </ul>
+                    )}
+                  </li>
+
+                  <li className="py-1">
+                    <button
+                      type="button"
+                      aria-expanded={excursionsOpen}
+                      aria-controls="mobile-excursions-submenu"
+                      onClick={() => {
+                        setExcursionsOpen((open) => !open);
+                        setSafarisOpen(false);
+                      }}
+                      className="flex min-h-[62px] w-full items-center gap-4 py-3 text-left text-[21px] font-semibold tracking-[-0.035em] text-[#171717] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                      <span className="w-6 text-[10px] font-medium tabular-nums text-[#99948C]">03</span>
+                      <span className="flex-1">{t.nav.excursions}</span>
+                      <ChevronDown className={`h-5 w-5 text-[#77736D] transition-transform motion-reduce:transition-none ${excursionsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                    </button>
+                    {excursionsOpen && (
+                      <ul id="mobile-excursions-submenu" className="mb-3 ml-10 space-y-1 border-l border-[#D8D2C8] pl-4">
+                        {experiences.map((item) => (
+                          <li key={item.href}>
+                            <Link href={item.href} prefetch onClick={closeMobile} className="flex min-h-11 items-center text-sm font-medium text-[#5F5B55] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                              {item.label}
+                            </Link>
+                          </li>
+                        ))}
+                        <li>
+                          <Link href="/services" prefetch onClick={closeMobile} className="flex min-h-11 items-center text-sm font-medium text-[#5F5B55] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            {t.nav.services}
+                          </Link>
+                        </li>
+                      </ul>
+                    )}
+                  </li>
+
+                  <li>
+                    <Link
+                      href="/destinations"
+                      prefetch
+                      onClick={closeMobile}
+                      aria-current={isActive('/destinations') ? 'page' : undefined}
+                      className="flex min-h-[62px] items-center gap-4 py-3 text-[21px] font-semibold tracking-[-0.035em] text-[#171717] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                      <span className="w-6 text-[10px] font-medium tabular-nums text-[#99948C]">04</span>
+                      <span className="flex-1">{t.nav.destinations}</span>
+                      <span aria-hidden="true" className="text-lg font-normal text-[#99948C]">↗</span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/about"
+                      prefetch
+                      onClick={closeMobile}
+                      aria-current={isActive('/about') ? 'page' : undefined}
+                      className="flex min-h-[62px] items-center gap-4 py-3 text-[21px] font-semibold tracking-[-0.035em] text-[#171717] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                      <span className="w-6 text-[10px] font-medium tabular-nums text-[#99948C]">05</span>
+                      <span className="flex-1">{t.nav.about}</span>
+                      <span aria-hidden="true" className="text-lg font-normal text-[#99948C]">↗</span>
+                    </Link>
+                  </li>
+                </ul>
+              </nav>
+
+              <div className="mt-7 border-t border-[#E7E3DC] pt-5">
+                <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#77736D]">
+                  Plan your journey
+                </p>
+                <Link
+                  href={PLAN_HREF}
+                  prefetch
+                  onClick={closeMobile}
+                  className="inline-flex min-h-14 w-full items-center justify-between rounded-full bg-[#FF7A00] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#E96F00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] focus-visible:ring-offset-2"
+                >
+                  {t.nav.planMySafari}
+                  <span aria-hidden="true" className="text-lg">↗</span>
+                </Link>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm font-medium text-[#55514B]">
+                  <Link href="/contact" prefetch onClick={closeMobile} className="min-h-11 inline-flex items-center hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    {t.nav.contact}
+                  </Link>
+                  <a
+                    href={`https://wa.me/${t.footer.phone.replace(/[^\\d]/g, '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={closeMobile}
+                    className="min-h-11 inline-flex items-center gap-2 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    WhatsApp <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between border-t border-[#E7E3DC] pt-4 text-xs text-[#77736D]">
+                  <span>Bahari Asili Safaris</span>
+                  <span>Born in Watamu. Built around Kenya.</span>
+                </div>
+              </div>
+            </div>
           </div>
         )}
       </header>
