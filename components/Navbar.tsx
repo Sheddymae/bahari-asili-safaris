@@ -436,14 +436,15 @@ export default function Navbar() {
           </div>
         </div>
 
-        {menuOpen && (
+      </header>
+      {menuOpen && (
           <div
             id="mobile-menu"
             ref={mobileMenuRef}
             role="dialog"
             aria-modal="true"
             aria-label="Main navigation"
-            className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain bg-[#FAF9F6] px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-5 text-[#171717] shadow-[0_18px_40px_rgba(0,0,0,0.12)] lg:hidden"
+            className="fixed inset-x-0 top-16 z-[60] h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-[#FAF9F6] px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-5 text-[#171717] shadow-[0_18px_40px_rgba(0,0,0,0.12)] lg:hidden"
           >
             <div className="mx-auto flex min-h-full w-full max-w-xl flex-col">
               <div className="mb-4 flex items-center justify-between gap-3">
@@ -602,8 +603,7 @@ export default function Navbar() {
               </div>
             </div>
           </div>
-        )}
-      </header>
+      )}
       <AuthModal
         isOpen={authModal.open}
         onClose={() => setAuthModal({ open: false, mode: 'signin' })}
